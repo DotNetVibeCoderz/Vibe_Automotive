@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Allocation-free physical quantities with conversion, parsing and JSON support.</Description>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Component catalogue, revisions, bills of materials and engineering materials.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Core\Automotive.Net.Core.csproj" />
+    <ProjectReference Include="..\Automotive.Net.Units\Automotive.Net.Units.csproj" />
+  </ItemGroup>
+</Project>

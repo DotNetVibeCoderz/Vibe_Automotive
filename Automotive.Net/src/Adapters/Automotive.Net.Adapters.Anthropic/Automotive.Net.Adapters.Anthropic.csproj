@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Claude as the language model behind the Automotive.Net diagnostic assistant.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Intelligence\Automotive.Net.AI\Automotive.Net.AI.csproj" />
+    <PackageReference Include="Anthropic" />
+  </ItemGroup>
+</Project>

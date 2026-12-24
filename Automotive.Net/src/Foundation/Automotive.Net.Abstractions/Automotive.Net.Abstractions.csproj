@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Core contracts: domain events, repositories, operation modes, safety policy and audit trail.</Description>
+  </PropertyGroup>
+</Project>

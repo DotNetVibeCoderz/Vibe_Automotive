@@ -1,0 +1,64 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject GalleryCatalog Catalog
+@inject NavigationManager Navigation
+
+<a class="skip" href="@Here#content">@W.T("Skip to content", "Lompat ke isi")</a>
+<header class="bar">
+    <a class="brand" href="/"><img src="logo.svg" alt="" width="30" height="30" /><span>Automotive.Net</span></a>
+    <nav class="tools" aria-label="@W.T("Settings", "Pengaturan")">
+        <a href="/language/@(W.Language == "id" ? "en" : "id")?back=@Uri.EscapeDataString(Here)" data-enhance-nav="false" target="_top" lang="@(W.Language == "id" ? "en" : "id")">@(W.Language == "id" ? "English" : "Bahasa Indonesia")</a>
+        <button type="button" data-theme-switch>@W.T("Light or dark", "Terang atau gelap")</button>
+    </nav>
+</header>
+<div class="shell">
+    <details class="menu">
+        <summary>@W.T("Samples", "Contoh")</summary>
+        <label class="search">
+            <span class="hidden">@W.T("Search samples", "Cari contoh")</span>
+            <input type="search" placeholder="@W.T("Search samples", "Cari contoh")" @bind="_query" @bind:event="oninput" />
+        </label>
+        <nav aria-label="@W.T("Samples", "Contoh")">
+            @foreach (var group in Groups)
+            {
+                <details class="group" open="@(_query.Length > 0 || group.Key == Current?.Workspace)" @key="group.Key.Id + (group.Key == Current?.Workspace) + (_query.Length > 0)">
+                    <summary>@W.T(group.Key.Name)</summary>
+                    <ul>
+                        @foreach (var s in group)
+                        {
+                            <li><NavLink href="@($"/sample/{s.Id}")">@W.T(s.Title)</NavLink></li>
+                        }
+                    </ul>
+                </details>
+            }
+            @if (!Groups.Any())
+            {
+                <p class="none">@W.T("No sample matches. Try another word, for example battery or CAN.", "Tidak ada contoh yang cocok. Coba kata lain, misalnya baterai atau CAN.")</p>
+            }
+        </nav>
+    </details>
+    <main id="content" tabindex="-1">
+        @Body
+        <footer>
+            <p>@W.T(AutomotiveNet.Credits, AutomotiveNet.CreditsId)</p>
+            <p>@W.T("Simulated data. Results support engineering work and are not a certification.", "Data simulasi. Hasilnya membantu pekerjaan rekayasa dan bukan sertifikasi.")</p>
+        </footer>
+    </main>
+</div>
+<div id="blazor-error-ui">@W.T("The connection to the gallery was lost.", "Koneksi ke galeri terputus.") <a href="@Here">@W.T("Reload the page", "Muat ulang halaman")</a></div>
+
+@code {
+    [CascadingParameter] private Words W { get; set; } = default!;
+    private string _query = "";
+
+    private string Here => "/" + Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0];
+    private GallerySample? Current => Here.StartsWith("/sample/", StringComparison.Ordinal) ? Catalog.Find(Here[8..].Split('?')[0]) : null;
+
+    private IEnumerable<IGrouping<Workspace, GallerySample>> Groups => Catalog.All
+        .Where(s => _query.Trim().Length == 0 || $"{s.Id} {W.T(s.Title)} {W.T(s.Summary)} {W.T(s.Workspace.Name)}".Contains(_query.Trim(), StringComparison.OrdinalIgnoreCase))
+        .GroupBy(s => s.Workspace);
+
+    protected override void OnInitialized() => Navigation.LocationChanged += Moved;
+    private void Moved(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+    public void Dispose() => Navigation.LocationChanged -= Moved;
+}

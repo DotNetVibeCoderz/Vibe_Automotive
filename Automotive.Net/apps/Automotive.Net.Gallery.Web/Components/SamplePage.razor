@@ -1,0 +1,217 @@
+@page "/sample/{Id}"
+@inject GalleryCatalog Catalog
+@inject NavigationManager Navigation
+@inject IJSRuntime Js
+@inject ILogger<SamplePage> Log
+@implements IAsyncDisposable
+
+@if (_sample is null)
+{
+    <PageTitle>Automotive.Net Gallery</PageTitle>
+    <div class="page"><h1 tabindex="-1">@W.T("There is no sample with this name", "Tidak ada contoh dengan nama ini")</h1><p class="lead"><a href="/">@W.T("Browse all samples", "Lihat semua contoh")</a></p></div>
+}
+else
+{
+    <PageTitle>@W.T(_sample.Title) - Automotive.Net Gallery</PageTitle>
+    <div class="page sample">
+        <div class="heading">
+            <h1 tabindex="-1">@W.T(_sample.Title)</h1>
+            <p class="lead">@W.T(_sample.Summary)</p>
+        </div>
+
+        <aside class="inputs" aria-label="@W.T("Inputs", "Input")">
+            <h2>@W.T("Inputs", "Input")</h2>
+            @foreach (var p in _sample.Parameters)
+            {
+                <div class="field" @key="_sample.Id + p.Id">
+                    <label for="p-@p.Id">@W.T(p.Label)</label>
+                    @if (p is NumberParameter n)
+                    {
+                        <output for="p-@p.Id">@_input![p.Id] @n.Unit</output>
+                        <input id="p-@p.Id" type="range" min="@Text(n.Min)" max="@Text(n.Max)" step="@Text(n.Step)" value="@_input[p.Id]" @oninput="e => Set(p, e.Value)" style="--at: @Text(100 * (_input.Number(p.Id) - n.Min) / (n.Max - n.Min))%" />
+                    }
+                    else if (p is ChoiceParameter c)
+                    {
+                        <select id="p-@p.Id" value="@_input![p.Id]" @onchange="e => Set(p, e.Value)">
+                            @foreach (var (value, name) in c.Options)
+                            {
+                                <option value="@value">@W.T(name)</option>
+                            }
+                        </select>
+                    }
+                </div>
+            }
+            <button type="button" @onclick="Reset">@W.T("Reset inputs", "Kembalikan input")</button>
+        </aside>
+
+        <div class="results" aria-busy="@(_output is null ? "true" : "false")">
+            @if (_error is not null)
+            {
+                <p class="problem" role="alert">@_error</p>
+            }
+            <div class="stage" @ref="_stage" hidden="@(_output?.Scene is null)">
+                <canvas role="img" aria-label="@W.T("3D view. Drag to turn, scroll to zoom.", "Tampilan 3D. Seret untuk memutar, gulir untuk memperbesar.")"></canvas>
+                <p class="fallback">@W.T("Your browser cannot show 3D graphics. Turn on hardware acceleration to see this view. The numbers and charts below still work.", "Browser Anda tidak dapat menampilkan grafik 3D. Aktifkan akselerasi perangkat keras untuk melihatnya. Angka dan grafik di bawah tetap berfungsi.")</p>
+                <div class="player">
+                    <button type="button" data-play="@W.T("Play", "Putar")" data-pause="@W.T("Pause", "Jeda")">@W.T("Play", "Putar")</button>
+                    <input type="range" min="0" max="1000" value="0" data-seek aria-label="@W.T("Position in the replay", "Posisi pemutaran")" />
+                    <span data-time></span>
+                </div>
+                <button type="button" class="reset-view" data-reset-view>@W.T("Reset view", "Atur ulang tampilan")</button>
+            </div>
+            @if (_output is { } o)
+            {
+                <dl class="metrics" aria-live="polite">
+                    @foreach (var m in o.Metrics)
+                    {
+                        <div><dt>@m.Label</dt><dd>@m.Value <small>@m.Unit</small></dd></div>
+                    }
+                </dl>
+                @if (o.Image is { } image)
+                {
+                    <figure class="picture">
+                        <div>
+                            <img src="data:image/png;base64,@Convert.ToBase64String(image.Png)" alt="@image.Description" width="@image.Width" height="@image.Height" />
+                            <svg viewBox="0 0 @image.Width @image.Height" aria-hidden="true">
+                                @foreach (var m in image.Marks)
+                                {
+                                    <rect x="@(m.X - 4)" y="@(m.Y - 4)" width="@(m.Width + 8)" height="@(m.Height + 8)" rx="2" />
+                                }
+                            </svg>
+                        </div>
+                        <figcaption>@image.Description</figcaption>
+                    </figure>
+                }
+                @if (o.Charts.Count > 0)
+                {
+                    <div class="charts" data-count="@o.Charts.Count">
+                        @foreach (var chart in o.Charts)
+                        {
+                            <ChartView Chart="chart" />
+                        }
+                    </div>
+                }
+                @if (o.Document is { } document)
+                {
+                    <article class="document">@((MarkupString)Markdig.Markdown.ToHtml(document, Pipeline))</article>
+                }
+                @foreach (var table in o.Tables.Where(t => t.Rows.Count > 0))
+                {
+                    <DataTable Table="table" />
+                }
+                @if (o.Note is { } note)
+                {
+                    <p class="note">@note</p>
+                }
+            }
+            <section class="code" aria-labelledby="code-title">
+                <div><h2 id="code-title">@W.T("The code that ran", "Kode yang dijalankan")</h2>
+                <button type="button" data-copy="code" data-label="@W.T("Copy code", "Salin kode")" data-done="@W.T("Copied", "Tersalin")" data-failed="@W.T("Select the code and copy it", "Pilih kode lalu salin")">@W.T("Copy code", "Salin kode")</button></div>
+                <pre tabindex="0"><code id="code">@foreach (var (text, kind) in CodeHighlighter.Split(_code)) {if (kind == CodeKind.Plain) {@text} else {<span class="@Css(kind)">@text</span>}}</code></pre>
+            </section>
+        </div>
+    </div>
+}
+
+@code {
+    private static readonly Markdig.MarkdownPipeline Pipeline = Markdig.MarkdownExtensions.DisableHtml(Markdig.MarkdownExtensions.UsePipeTables(new Markdig.MarkdownPipelineBuilder())).Build();
+
+    [CascadingParameter] private Words W { get; set; } = default!;
+    [Parameter] public string Id { get; set; } = "";
+
+    private GallerySample? _sample;
+    private SampleInput? _input;
+    private Dictionary<string, string> _values = [];
+    private SampleOutput? _output;
+    private SceneModel? _shown;
+    private string? _error;
+    private string _code = "";
+    private ElementReference _stage;
+    private IJSObjectReference? _viewer, _pageModule;
+    private CancellationTokenSource? _running;
+
+    private static string Text(double v) => v.ToString("0.######", CultureInfo.InvariantCulture);
+    private static string Css(CodeKind kind) => "c-" + kind.ToString().ToLowerInvariant();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (_sample?.Id == Id) return;
+        await StopViewer();
+        _sample = Catalog.Find(Id); _output = null; _error = null;
+        if (_sample is null) return;
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(new Uri(Navigation.Uri).Query);
+        _values = query.Where(q => _sample.Parameters.Any(p => p.Id == q.Key)).ToDictionary(q => q.Key, q => q.Value.ToString());
+        await Run(TimeSpan.Zero);
+    }
+
+    private async Task Set(Parameter p, object? value)
+    {
+        _values[p.Id] = p.Normalize(value?.ToString());
+        await Run(TimeSpan.FromMilliseconds(90));
+        await Address();
+    }
+
+    private async Task Reset()
+    {
+        _values.Clear();
+        await Run(TimeSpan.Zero);
+        await Address();
+    }
+
+    /// <summary>Runs the sample. A newer change cancels an older run, so dragging a slider stays smooth.</summary>
+    private async Task Run(TimeSpan delay)
+    {
+        _running?.Cancel();
+        var source = _running = new CancellationTokenSource();
+        var sample = _sample!;
+        _input = sample.Input(_values, W.Language);
+        _code = sample.CodeFor(_input);
+        try
+        {
+            if (delay > TimeSpan.Zero) await Task.Delay(delay, source.Token);
+            var output = await sample.Run(_input, source.Token);
+            if (source.IsCancellationRequested) return;
+            (_output, _error) = (output, null);
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception e)
+        {
+            Log.LogError(e, "Sample {Sample} failed", sample.Id);
+            _error = W.T($"These inputs do not work together: {e.Message} Change one of them or reset the inputs.", $"Kombinasi input ini tidak dapat dihitung: {e.Message} Ubah salah satunya atau kembalikan input.");
+        }
+    }
+
+    private async Task Address()
+    {
+        var changed = _sample!.Parameters.Where(p => _input![p.Id] != p.Default).ToDictionary(p => p.Id, p => (string?)_input![p.Id]);
+        string url = Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString($"/sample/{Id}", changed);
+        try { _pageModule ??= await Js.InvokeAsync<IJSObjectReference>("import", "./js/page.js"); await _pageModule.InvokeVoidAsync("address", url); }
+        catch (JSDisconnectedException) { }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_output?.Scene is not { } scene || ReferenceEquals(scene, _shown)) return;
+        _shown = scene;
+        try
+        {
+            _viewer ??= await Js.InvokeAsync<IJSObjectReference>("import", "./js/viewer.js");
+            await _viewer.InvokeAsync<bool>("show", _stage, scene.ToJson(), new { });
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    private async Task StopViewer()
+    {
+        _shown = null;
+        if (_viewer is null) return;
+        try { await _viewer.InvokeVoidAsync("dispose", _stage); } catch (JSDisconnectedException) { }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _running?.Cancel();
+        await StopViewer();
+        try { if (_viewer is not null) await _viewer.DisposeAsync(); if (_pageModule is not null) await _pageModule.DisposeAsync(); } catch (JSDisconnectedException) { }
+    }
+}

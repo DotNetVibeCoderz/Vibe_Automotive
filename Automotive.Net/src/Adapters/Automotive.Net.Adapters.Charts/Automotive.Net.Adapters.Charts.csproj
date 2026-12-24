@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Renders Automotive.Net charts to PNG, SVG and PDF with Matplotlib.Net.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Visualization\Automotive.Net.Visualization\Automotive.Net.Visualization.csproj" />
+    <PackageReference Include="Gravicode.Matplotlib.Net" />
+  </ItemGroup>
+</Project>

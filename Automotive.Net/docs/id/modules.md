@@ -1,0 +1,57 @@
+# Modul dan adaptor
+
+`Automotive.Net` mereferensikan semua modul di tabel ini. Anda juga dapat memasangnya satu per satu.
+
+| Paket | Lapisan | Isi |
+|---|---|---|
+| `Automotive.Net.Units` | Foundation | Besaran fisika tanpa alokasi, dengan konversi, parsing, dan JSON |
+| `Automotive.Net.Abstractions` | Foundation | Event, repository, mode operasi, kebijakan keselamatan, jejak audit |
+| `Automotive.Net.Core` | Foundation | VIN, uang, event bus, outbox, validasi, serialisasi |
+| `Automotive.Net.Signals` | Foundation | Deret waktu, resampling, statistik, CSV |
+| `Automotive.Net.Vehicles` | Foundation | Definisi kendaraan, kendaraan fisik, katalog acuan |
+| `Automotive.Net.Components` | Foundation | Komponen, revisi, bill of materials, material |
+| `Automotive.Net.Native` | Foundation | Kernel Rust dengan cadangan C# |
+| `Automotive.Net.Design` | Engineering | Geometri parametrik, kinematika suspensi, packaging |
+| `Automotive.Net.Mechanics` | Engineering | Tegangan, balok, kelelahan, getaran, kenyamanan, panas |
+| `Automotive.Net.Engine` | Engineering | Siklus pembakaran, pelepasan panas, peta performa dan bahan bakar |
+| `Automotive.Net.Powertrain` | Engineering | Rasio gigi, traksi, perpindahan gigi, manajemen energi hybrid |
+| `Automotive.Net.EV` | Engineering | Paket baterai, SOC dan SOH, pengisian, motor, penuaan, jarak tempuh |
+| `Automotive.Net.Simulation` | Simulation | Skenario, siklus berkendara, runner, metrik, sweep |
+| `Automotive.Net.Simulation.Replay` | Simulation | Berkas simulasi ringkas dan pemutaran ulang |
+| `Automotive.Net.Ecu` | Electronics | Sinyal CAN (DBC), codec, kontrak diagnostik, kendaraan virtual |
+| `Automotive.Net.Diagnostics` | Electronics | Sesi, pengetahuan kode gangguan, skor kesehatan, laporan |
+| `Automotive.Net.Telematics` | Electronics | Perjalanan, geofence, perilaku pengemudi, buffer offline |
+| `Automotive.Net.Manufacturing` | Manufacturing | Order, OEE, penyeimbangan lini, penjadwalan |
+| `Automotive.Net.Manufacturing.MES` | Manufacturing | Eksekusi lantai produksi, ketertelusuran nomor seri |
+| `Automotive.Net.Manufacturing.Quality` | Manufacturing | Kendali proses, kapabilitas, inspeksi, cacat |
+| `Automotive.Net.Manufacturing.Robotics` | Manufacturing | Kinematika lengan, lintasan, sel las |
+| `Automotive.Net.Parts` | Business | Katalog, supersesi, kecocokan, persediaan, pengadaan |
+| `Automotive.Net.Workshop` | Business | Booking, work order, estimasi, garansi, laporan servis |
+| `Automotive.Net.Dealer` | Business | Stok, penawaran, pembiayaan, tukar tambah, pipeline penjualan |
+| `Automotive.Net.Fleet` | Business | Utilisasi, rencana perawatan, biaya, rute |
+| `Automotive.Net.AI` | Intelligence | Asisten diagnostik, klien model, perawatan prediktif, anomali |
+| `Automotive.Net.AI.Forecasting` | Intelligence | Peramalan permintaan dengan backtest |
+| `Automotive.Net.AI.Vision` | Intelligence | Pipeline dan kontrak inspeksi permukaan |
+| `Automotive.Net.AI.RL` | Intelligence | Lingkungan pembelajaran dan pengawas keselamatan |
+| `Automotive.Net.Visualization` | Visualization | Grafik dan adegan 3D tanpa renderer, keluaran SVG |
+
+## Adaptor
+
+| Paket | Pustaka | Kegunaan |
+|---|---|---|
+| `Automotive.Net.Adapters.IoTCom` | IoTCom.Net | OBD-II dan UDS lewat CAN, ECU virtual di bus CAN |
+| `Automotive.Net.Adapters.Chrono` | Chrono.Net | Dinamika kendaraan multibody (Windows x64) |
+| `Automotive.Net.Adapters.GravicodeScience` | Gravicode.Science | Filter, spektrum, identifikasi beban jalan |
+| `Automotive.Net.Adapters.RLNet` | Gravicode.RLNet | Pelatihan agen untuk lingkungan RL |
+| `Automotive.Net.Adapters.CAD` | Gravicode.CAD | Pertukaran STEP, STL, dan glTF |
+| `Automotive.Net.Adapters.Three` | ThreeNet | Render 3D untuk adegan |
+| `Automotive.Net.Adapters.Charts` | Gravicode.Matplotlib.Net | Grafik PNG, SVG, dan PDF |
+| `Automotive.Net.Adapters.ROS2` | ROS2.Net | Lintasan sendi robot |
+| `Automotive.Net.Adapters.Sqlite` | Microsoft.Data.Sqlite | Repository dan outbox offline |
+| `Automotive.Net.Adapters.Anthropic` | Anthropic | Claude untuk asisten diagnostik |
+
+`Adapters.IoTCom` berstatus preview karena IoTCom.Net juga preview. `Adapters.ROS2` memakai format ROS2.Net 0.1.0; pengujiannya dilakukan antara dua konteks pustaka itu, bukan dengan robot fisik.
+
+---
+
+Dibuat oleh Gravicode Studios dipimpin oleh Kang Fadhil.

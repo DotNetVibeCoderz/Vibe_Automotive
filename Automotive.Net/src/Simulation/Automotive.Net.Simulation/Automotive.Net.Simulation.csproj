@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Vehicle dynamics scenarios, drive cycles, runners, metrics, sweeps and comparison.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Signals\Automotive.Net.Signals.csproj" />
+    <ProjectReference Include="..\..\Engineering\Automotive.Net.Powertrain\Automotive.Net.Powertrain.csproj" />
+    <ProjectReference Include="..\..\Engineering\Automotive.Net.EV\Automotive.Net.EV.csproj" />
+  </ItemGroup>
+</Project>

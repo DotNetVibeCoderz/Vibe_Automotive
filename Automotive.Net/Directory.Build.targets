@@ -1,0 +1,7 @@
+<Project>
+  <!-- In targets, not props, so that a project can still opt out of packing. -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true' And '$(PackageType)' != 'Template'">
+    <None Include="$(MSBuildThisFileDirectory)assets/icon.png" Pack="true" PackagePath="/" Visible="false" />
+    <None Include="$(MSBuildThisFileDirectory)assets/PACKAGE.md" Pack="true" PackagePath="/" Visible="false" />
+  </ItemGroup>
+</Project>

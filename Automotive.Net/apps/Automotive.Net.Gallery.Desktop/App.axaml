@@ -1,0 +1,47 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="Automotive.Net.Gallery.Desktop.App" Name="Automotive.Net Gallery" RequestedThemeVariant="Default">
+  <Application.Resources>
+   <ResourceDictionary>
+    <FontFamily x:Key="Body">avares://Automotive.Net.Gallery.Desktop/Assets#Barlow</FontFamily>
+    <FontFamily x:Key="Head">avares://Automotive.Net.Gallery.Desktop/Assets#Barlow Semi Condensed</FontFamily>
+    <ResourceDictionary.ThemeDictionaries>
+      <ResourceDictionary x:Key="Light">
+        <SolidColorBrush x:Key="Page" Color="#DCE3E1" /><SolidColorBrush x:Key="Surface" Color="#FBFCFB" /><SolidColorBrush x:Key="Ink" Color="#14211F" /><SolidColorBrush x:Key="Muted" Color="#52625F" />
+        <SolidColorBrush x:Key="Line" Color="#C3CDCA" /><SolidColorBrush x:Key="Ring" Color="#FBFCFB" /><SolidColorBrush x:Key="Link" Color="#0B6871" />
+      </ResourceDictionary>
+      <ResourceDictionary x:Key="Dark">
+        <SolidColorBrush x:Key="Page" Color="#0F1716" /><SolidColorBrush x:Key="Surface" Color="#16211F" /><SolidColorBrush x:Key="Ink" Color="#E8EEEC" /><SolidColorBrush x:Key="Muted" Color="#A0B0AC" />
+        <SolidColorBrush x:Key="Line" Color="#31423E" /><SolidColorBrush x:Key="Ring" Color="#E8EEEC" /><SolidColorBrush x:Key="Link" Color="#5CC3CA" />
+      </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+   </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#0B6871" />
+        <ColorPaletteResources x:Key="Dark" Accent="#5CC3CA" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <Style Selector="Window"><Setter Property="FontFamily" Value="{StaticResource Body}" /><Setter Property="FontSize" Value="15" /><Setter Property="Background" Value="{DynamicResource Page}" /><Setter Property="Foreground" Value="{DynamicResource Ink}" /></Style>
+    <Style Selector="TextBlock.h1"><Setter Property="FontFamily" Value="{StaticResource Head}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="36" /></Style>
+    <Style Selector="TextBlock.h2"><Setter Property="FontFamily" Value="{StaticResource Head}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="20" /></Style>
+    <Style Selector="TextBlock.value"><Setter Property="FontFamily" Value="{StaticResource Head}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="22" /></Style>
+    <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{DynamicResource Muted}" /></Style>
+    <Style Selector="Border.panel"><Setter Property="Background" Value="{DynamicResource Surface}" /><Setter Property="Padding" Value="18,16" /></Style>
+    <Style Selector="Button"><Setter Property="CornerRadius" Value="4" /><Setter Property="BorderBrush" Value="{DynamicResource Muted}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Background" Value="{DynamicResource Surface}" /></Style>
+    <Style Selector="Button.quiet"><Setter Property="BorderThickness" Value="0" /><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource Link}" /></Style>
+    <Style Selector="TreeViewItem"><Setter Property="MinHeight" Value="32" /></Style>
+    <!-- The slider thumb is the marker that shows the centre of gravity in 3D. -->
+    <Style Selector="Slider Thumb">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Panel Width="20" Height="20">
+            <Ellipse Fill="{DynamicResource Ring}" />
+            <Ellipse Margin="1.5" Fill="#14211F" />
+            <Path Margin="3.5" Stretch="Uniform" Fill="#F2B705" Data="M10,10 L10,0 A10,10 0 0 0 0,10 Z M10,10 L10,20 A10,10 0 0 0 20,10 Z" />
+          </Panel>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+  </Application.Styles>
+</Application>

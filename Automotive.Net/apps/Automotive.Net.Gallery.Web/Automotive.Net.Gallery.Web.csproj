@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Automotive.Net.Gallery.Web</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DefaultItemExcludes>$(DefaultItemExcludes);client\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Markdig" />
+    <ProjectReference Include="..\Automotive.Net.Gallery.Core\Automotive.Net.Gallery.Core.csproj" />
+  </ItemGroup>
+</Project>

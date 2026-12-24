@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- IoTCom.Net has only preview packages. -->
+    <VersionSuffix>preview.1</VersionSuffix>
+    <Description>OBD-II and UDS diagnostics over CAN through IoTCom.Net, including a virtual ECU.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Electronics\Automotive.Net.Ecu\Automotive.Net.Ecu.csproj" />
+    <PackageReference Include="IoTCom.Net.Protocols.Uds" />
+    <PackageReference Include="IoTCom.Net.Transport.Can" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Stress, beams, fatigue, vibration, ride and thermal calculations.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Components\Automotive.Net.Components.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Signals\Automotive.Net.Signals.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Native\Automotive.Net.Native.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Domain primitives: VIN, money, event bus, outbox/inbox, validation, serialization, safety policy.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Abstractions\Automotive.Net.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

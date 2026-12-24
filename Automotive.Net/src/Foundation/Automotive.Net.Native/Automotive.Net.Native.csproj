@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Optional Rust kernels (rainflow, CAN bulk decode, downsampling) with managed fallbacks.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="runtimes\**\*" Pack="true" PackagePath="runtimes\" CopyToOutputDirectory="PreserveNewest" LinkBase="runtimes" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Automotive.Net.Tests" />
+  </ItemGroup>
+</Project>

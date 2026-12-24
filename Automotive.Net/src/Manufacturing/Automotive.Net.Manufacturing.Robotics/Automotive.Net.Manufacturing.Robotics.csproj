@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Robot arm kinematics, trajectories, welding workflows and robot cell simulation.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Manufacturing\Automotive.Net.Manufacturing.csproj" />
+  </ItemGroup>
+</Project>

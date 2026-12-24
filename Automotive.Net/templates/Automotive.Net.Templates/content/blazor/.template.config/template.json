@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Gravicode Studios",
+  "classifications": [ "Automotive", "Web", "Blazor" ],
+  "identity": "Automotive.Net.Templates.blazor",
+  "name": "Automotive.Net Blazor app",
+  "description": "Blazor app with a vehicle simulation, adjustable inputs and charts.",
+  "shortName": "automotive-blazor",
+  "sourceName": "AutomotiveApp",
+  "preferNameDirectory": true,
+  "defaultName": "VehicleLab",
+  "tags": { "language": "C#", "type": "project" },
+  "symbols": { "AutomotiveVersion": { "type": "parameter", "datatype": "string", "defaultValue": "0.1.0", "replaces": "AUTOMOTIVE_VERSION", "description": "Version of the Automotive.Net packages" } }
+}

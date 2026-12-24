@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Signal definitions, time series, resampling, statistics and CSV exchange.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Abstractions\Automotive.Net.Abstractions.csproj" />
+    <PackageReference Include="System.Numerics.Tensors" />
+  </ItemGroup>
+</Project>

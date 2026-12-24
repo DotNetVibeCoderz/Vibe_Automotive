@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Trains Automotive.Net environments with RLNet agents.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Intelligence\Automotive.Net.AI.RL\Automotive.Net.AI.RL.csproj" />
+    <PackageReference Include="Gravicode.RLNet" />
+  </ItemGroup>
+</Project>

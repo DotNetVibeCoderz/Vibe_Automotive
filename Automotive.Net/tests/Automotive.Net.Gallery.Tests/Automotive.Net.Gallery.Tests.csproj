@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <ProjectReference Include="..\..\apps\Automotive.Net.Gallery.Core\Automotive.Net.Gallery.Core.csproj" />
+    <!-- The guides show these adapters. -->
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Anthropic\Automotive.Net.Adapters.Anthropic.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.CAD\Automotive.Net.Adapters.CAD.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Chrono\Automotive.Net.Adapters.Chrono.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.IoTCom\Automotive.Net.Adapters.IoTCom.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Sqlite\Automotive.Net.Adapters.Sqlite.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="Repository" Value="$(MSBuildThisFileDirectory)../.." />
+  </ItemGroup>
+</Project>

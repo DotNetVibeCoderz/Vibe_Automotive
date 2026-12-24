@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Surface defect detection contracts and a managed inspection pipeline.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Abstractions\Automotive.Net.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

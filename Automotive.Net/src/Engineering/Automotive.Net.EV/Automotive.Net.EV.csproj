@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Battery packs, SOC/SOH estimation, charging, motors, thermal, degradation and range.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Signals\Automotive.Net.Signals.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Diagnostic sessions, DTC knowledge base, health scoring, recommendations and reports.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Ecu\Automotive.Net.Ecu.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*.json" />
+  </ItemGroup>
+</Project>

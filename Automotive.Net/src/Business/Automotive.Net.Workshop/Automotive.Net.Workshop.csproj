@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Customers, bookings, work orders, estimates, warranty and service reports.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Parts\Automotive.Net.Parts.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+  </ItemGroup>
+</Project>

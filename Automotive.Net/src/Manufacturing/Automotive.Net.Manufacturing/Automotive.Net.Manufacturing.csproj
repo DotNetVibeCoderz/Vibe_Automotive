@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Production orders, OEE, line balancing, scheduling and equipment maintenance.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Core\Automotive.Net.Core.csproj" />
+  </ItemGroup>
+</Project>

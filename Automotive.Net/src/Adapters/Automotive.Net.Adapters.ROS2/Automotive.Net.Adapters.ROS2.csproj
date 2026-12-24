@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Robot joint trajectories and state over ROS 2 through ROS2.Net.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Manufacturing\Automotive.Net.Manufacturing.Robotics\Automotive.Net.Manufacturing.Robotics.csproj" />
+    <PackageReference Include="ROS2.Net.Core" />
+    <PackageReference Include="ROS2.Net.Msgs" />
+  </ItemGroup>
+</Project>

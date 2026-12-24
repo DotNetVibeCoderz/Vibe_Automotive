@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Statistical process control, capability, inspection plans and defect records.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Manufacturing\Automotive.Net.Manufacturing.csproj" />
+  </ItemGroup>
+</Project>

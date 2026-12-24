@@ -1,0 +1,54 @@
+<figure class="chart" data-chart="@_data" tabindex="0" aria-label="@Chart.Title">
+    <h2>@Chart.Title</h2>
+    @if (Chart.Series.Count > 1)
+    {
+        <ul class="legend">
+            @foreach (var s in Chart.Series)
+            {
+                <li><i class="@(s.Kind switch { SeriesKind.Bar => "bar-key", SeriesKind.Scatter => "dot-key", SeriesKind.Band => "band-key", _ => "" })" style="background: var(--am-@(s.Slot + 1))"></i>@s.Name</li>
+            }
+        </ul>
+    }
+    <div class="plot">@((MarkupString)_svg)</div>
+    <details>
+        <summary>@W.T("Show as table", "Tampilkan sebagai tabel")</summary>
+        <div class="scroll" tabindex="0">
+            <table>
+                <thead><tr><th scope="col">@W.T("Series", "Seri")</th><th scope="col">@(Chart.XLabel is "" ? W.T("Item", "Item") : Chart.XLabel)</th><th scope="col">@Chart.YLabel</th></tr></thead>
+                <tbody>
+                    @foreach (var s in Chart.Series)
+                    {
+                        int step = Math.Max(1, s.X.Count / 40);
+                        for (int i = 0; i < s.X.Count; i += step)
+                        {
+                            <tr><td>@s.Name</td><td>@(Chart.Categories is { } c && s.Kind == SeriesKind.Bar ? c[(int)Math.Round(s.X[i])] : F(s.X[i]))</td><td>@F(s.Y[i])@(s.Upper is { } u ? $" - {F(u[i])}" : "")</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </details>
+</figure>
+
+@code {
+    [CascadingParameter] private Words W { get; set; } = default!;
+    [Parameter, EditorRequired] public ChartModel Chart { get; set; } = default!;
+    private string _svg = "", _data = "";
+    private ChartModel? _last;
+
+    private static string F(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(_last, Chart)) return;
+        _last = Chart;
+        _svg = SvgChart.Render(Chart);
+        static double Short(double v) => Math.Round(v, Math.Abs(v) > 100 ? 2 : 4);
+        _data = JsonSerializer.Serialize(new
+        {
+            xLabel = Chart.XLabel, categories = Chart.Categories,
+            ordered = Chart.Series.All(s => s.X.Zip(s.X.Skip(1)).All(p => p.First <= p.Second)),
+            series = Chart.Series.Select(s => new { name = s.Name, kind = s.Kind.ToString(), slot = s.Slot, x = s.X.Select(Short), y = s.Y.Select(Short), upper = s.Upper?.Select(Short) }),
+        });
+    }
+}

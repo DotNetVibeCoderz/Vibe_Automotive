@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Gravicode Studios",
+  "classifications": [ "Automotive", "Web", "API" ],
+  "identity": "Automotive.Net.Templates.api",
+  "name": "Automotive.Net diagnostics API",
+  "description": "Web API that scans a vehicle, explains trouble codes and opens work orders. Starts with a virtual vehicle.",
+  "shortName": "automotive-api",
+  "sourceName": "AutomotiveApp",
+  "preferNameDirectory": true,
+  "defaultName": "DiagnosticsApi",
+  "tags": { "language": "C#", "type": "project" },
+  "symbols": { "AutomotiveVersion": { "type": "parameter", "datatype": "string", "defaultValue": "0.1.0", "replaces": "AUTOMOTIVE_VERSION", "description": "Version of the Automotive.Net packages" } }
+}

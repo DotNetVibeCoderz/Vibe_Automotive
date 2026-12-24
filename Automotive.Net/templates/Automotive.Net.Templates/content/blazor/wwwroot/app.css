@@ -1,0 +1,8 @@
+:root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #14211f; background: #dce3e1; }
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+form { display: flex; flex-wrap: wrap; gap: 24px; padding: 18px; background: #fbfcfb; border-top: 5px solid #f2b705; }
+label { display: grid; gap: 6px; min-width: 240px; font-weight: 600; }
+select, input { font: inherit; accent-color: #0b6871; }
+dl { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+dt { color: #52625f; } dd { margin: 0; font-size: 1.3rem; font-weight: 600; }
+svg { width: 100%; height: auto; background: #fbfcfb; }

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+    <RootNamespace>Automotive.Net.Gallery.Desktop</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="ThreeNet.Avalonia" />
+    <ProjectReference Include="..\Automotive.Net.Gallery.Core\Automotive.Net.Gallery.Core.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Three\Automotive.Net.Adapters.Three.csproj" />
+  </ItemGroup>
+</Project>

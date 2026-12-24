@@ -1,0 +1,81 @@
+<Solution>
+  <Project Path="src/Automotive.Net/Automotive.Net.csproj" />
+  <Folder Name="/src/Foundation/">
+    <Project Path="src/Foundation/Automotive.Net.Abstractions/Automotive.Net.Abstractions.csproj" />
+    <Project Path="src/Foundation/Automotive.Net.Units/Automotive.Net.Units.csproj" />
+    <Project Path="src/Foundation/Automotive.Net.Core/Automotive.Net.Core.csproj" />
+    <Project Path="src/Foundation/Automotive.Net.Signals/Automotive.Net.Signals.csproj" />
+    <Project Path="src/Foundation/Automotive.Net.Vehicles/Automotive.Net.Vehicles.csproj" />
+    <Project Path="src/Foundation/Automotive.Net.Components/Automotive.Net.Components.csproj" />
+    <Project Path="src/Foundation/Automotive.Net.Native/Automotive.Net.Native.csproj" />
+  </Folder>
+  <Folder Name="/src/Engineering/">
+    <Project Path="src/Engineering/Automotive.Net.Design/Automotive.Net.Design.csproj" />
+    <Project Path="src/Engineering/Automotive.Net.Mechanics/Automotive.Net.Mechanics.csproj" />
+    <Project Path="src/Engineering/Automotive.Net.Engine/Automotive.Net.Engine.csproj" />
+    <Project Path="src/Engineering/Automotive.Net.Powertrain/Automotive.Net.Powertrain.csproj" />
+    <Project Path="src/Engineering/Automotive.Net.EV/Automotive.Net.EV.csproj" />
+  </Folder>
+  <Folder Name="/src/Simulation/">
+    <Project Path="src/Simulation/Automotive.Net.Simulation/Automotive.Net.Simulation.csproj" />
+    <Project Path="src/Simulation/Automotive.Net.Simulation.Replay/Automotive.Net.Simulation.Replay.csproj" />
+  </Folder>
+  <Folder Name="/src/Electronics/">
+    <Project Path="src/Electronics/Automotive.Net.Ecu/Automotive.Net.Ecu.csproj" />
+    <Project Path="src/Electronics/Automotive.Net.Diagnostics/Automotive.Net.Diagnostics.csproj" />
+    <Project Path="src/Electronics/Automotive.Net.Telematics/Automotive.Net.Telematics.csproj" />
+  </Folder>
+  <Folder Name="/src/Manufacturing/">
+    <Project Path="src/Manufacturing/Automotive.Net.Manufacturing/Automotive.Net.Manufacturing.csproj" />
+    <Project Path="src/Manufacturing/Automotive.Net.Manufacturing.MES/Automotive.Net.Manufacturing.MES.csproj" />
+    <Project Path="src/Manufacturing/Automotive.Net.Manufacturing.Robotics/Automotive.Net.Manufacturing.Robotics.csproj" />
+    <Project Path="src/Manufacturing/Automotive.Net.Manufacturing.Quality/Automotive.Net.Manufacturing.Quality.csproj" />
+  </Folder>
+  <Folder Name="/src/Business/">
+    <Project Path="src/Business/Automotive.Net.Parts/Automotive.Net.Parts.csproj" />
+    <Project Path="src/Business/Automotive.Net.Workshop/Automotive.Net.Workshop.csproj" />
+    <Project Path="src/Business/Automotive.Net.Dealer/Automotive.Net.Dealer.csproj" />
+    <Project Path="src/Business/Automotive.Net.Fleet/Automotive.Net.Fleet.csproj" />
+  </Folder>
+  <Folder Name="/src/Intelligence/">
+    <Project Path="src/Intelligence/Automotive.Net.AI/Automotive.Net.AI.csproj" />
+    <Project Path="src/Intelligence/Automotive.Net.AI.Vision/Automotive.Net.AI.Vision.csproj" />
+    <Project Path="src/Intelligence/Automotive.Net.AI.RL/Automotive.Net.AI.RL.csproj" />
+    <Project Path="src/Intelligence/Automotive.Net.AI.Forecasting/Automotive.Net.AI.Forecasting.csproj" />
+  </Folder>
+  <Folder Name="/src/Visualization/">
+    <Project Path="src/Visualization/Automotive.Net.Visualization/Automotive.Net.Visualization.csproj" />
+  </Folder>
+  <Folder Name="/src/Adapters/">
+    <Project Path="src/Adapters/Automotive.Net.Adapters.IoTCom/Automotive.Net.Adapters.IoTCom.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.Chrono/Automotive.Net.Adapters.Chrono.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.Anthropic/Automotive.Net.Adapters.Anthropic.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.CAD/Automotive.Net.Adapters.CAD.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.ROS2/Automotive.Net.Adapters.ROS2.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.Three/Automotive.Net.Adapters.Three.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.Charts/Automotive.Net.Adapters.Charts.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.GravicodeScience/Automotive.Net.Adapters.GravicodeScience.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.RLNet/Automotive.Net.Adapters.RLNet.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.Sqlite/Automotive.Net.Adapters.Sqlite.csproj" />
+  </Folder>
+  <Folder Name="/apps/">
+    <Project Path="apps/Automotive.Net.Gallery.Core/Automotive.Net.Gallery.Core.csproj" />
+    <Project Path="apps/Automotive.Net.Gallery.Web/Automotive.Net.Gallery.Web.csproj" />
+    <Project Path="apps/Automotive.Net.Gallery.Desktop/Automotive.Net.Gallery.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/templates/">
+    <Project Path="templates/Automotive.Net.Templates/Automotive.Net.Templates.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Automotive.Net.ApiDocs/Automotive.Net.ApiDocs.csproj" />
+    <Project Path="tools/Automotive.Net.Cli/Automotive.Net.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Automotive.Net.Tests/Automotive.Net.Tests.csproj" />
+    <Project Path="tests/Automotive.Net.Adapters.Tests/Automotive.Net.Adapters.Tests.csproj" />
+    <Project Path="tests/Automotive.Net.Gallery.Tests/Automotive.Net.Gallery.Tests.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Automotive.Net.Benchmarks/Automotive.Net.Benchmarks.csproj" />
+  </Folder>
+</Solution>

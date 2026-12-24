@@ -1,0 +1,16 @@
+<section class="table">
+    <h2>@Table.Title</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="@Table.Title">
+        <table>
+            <thead><tr>@foreach (var c in Table.Columns) {<th scope="col">@c</th>}</tr></thead>
+            <tbody>
+                @foreach (var row in Table.Rows)
+                {
+                    <tr>@foreach (var cell in row) {<td>@cell</td>}</tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@code { [Parameter, EditorRequired] public OutputTable Table { get; set; } = default!; }

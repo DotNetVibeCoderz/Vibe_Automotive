@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Diagnostic assistant, language model clients, predictive maintenance and anomaly detection.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Core\Automotive.Net.Core.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Signals\Automotive.Net.Signals.csproj" />
+    <ProjectReference Include="..\..\Electronics\Automotive.Net.Diagnostics\Automotive.Net.Diagnostics.csproj" />
+  </ItemGroup>
+</Project>

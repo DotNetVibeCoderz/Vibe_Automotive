@@ -1,0 +1,35 @@
+@page "/"
+@rendermode InteractiveServer
+
+<main>
+    <h1>Lane change</h1>
+    <form>
+        <label>Vehicle
+            <select @bind="_vehicle" @bind:after="Run">
+                @foreach (var v in VehicleCatalog.All.Where(v => v.Category != VehicleCategory.Motorcycle)) { <option value="@v.Id">@v.DisplayName</option> }
+            </select>
+        </label>
+        <label>Speed: @_speed km/h <input type="range" min="40" max="120" step="5" @bind="_speed" @bind:event="oninput" @bind:after="Run" /></label>
+    </form>
+    <dl>
+        @foreach (var m in _run!.Metrics) { <div><dt>@m.Name</dt><dd>@m.Value.ToString("0.00") @m.Unit</dd></div> }
+    </dl>
+    <h2>Path</h2>
+    @((MarkupString)SvgChart.Render(_chart!))
+</main>
+
+@code {
+    private string _vehicle = VehicleCatalog.All[0].Id;
+    private int _speed = 80;
+    private SimulationResult? _run;
+    private ChartModel? _chart;
+
+    protected override void OnInitialized() => Run();
+
+    private void Run()
+    {
+        var vehicle = VehicleCatalog.All.First(v => v.Id == _vehicle);
+        _run = new SimulationRunner().Run(VehicleScenario.DoubleLaneChange(vehicle, _speed, 1));
+        _chart = new("Path", "Distance (m)", "Sideways (m)", [new("Path", _run.Signals[SimulationSignals.X].Values.ToArray(), _run.Signals[SimulationSignals.Y].Values.ToArray())]);
+    }
+}

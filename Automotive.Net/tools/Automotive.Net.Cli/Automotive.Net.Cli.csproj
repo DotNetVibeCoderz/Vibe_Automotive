@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Automotive.Net.Cli</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>automotive</ToolCommandName>
+    <Description>Command line for Automotive.Net: simulate vehicles, scan a virtual ECU, explain trouble codes, run every gallery sample and export CAD.</Description>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\apps\Automotive.Net.Gallery.Core\Automotive.Net.Gallery.Core.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Anthropic\Automotive.Net.Adapters.Anthropic.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.CAD\Automotive.Net.Adapters.CAD.csproj" />
+  </ItemGroup>
+</Project>

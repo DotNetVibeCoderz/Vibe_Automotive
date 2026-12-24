@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Vehicle definitions, variants, physical vehicle instances and a reference catalogue.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Core\Automotive.Net.Core.csproj" />
+    <ProjectReference Include="..\Automotive.Net.Units\Automotive.Net.Units.csproj" />
+  </ItemGroup>
+</Project>

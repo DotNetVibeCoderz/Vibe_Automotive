@@ -1,0 +1,10 @@
+{
+  "name": "automotive-net-gallery-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=../wwwroot/js/viewer.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Gravicode Studios",
+  "classifications": [ "Automotive", "Desktop", "Avalonia" ],
+  "identity": "Automotive.Net.Templates.avalonia",
+  "name": "Automotive.Net Avalonia app",
+  "description": "Cross-platform desktop app that simulates a vehicle and plots the signals.",
+  "shortName": "automotive-avalonia",
+  "sourceName": "AutomotiveApp",
+  "preferNameDirectory": true,
+  "defaultName": "VehicleDesk",
+  "tags": { "language": "C#", "type": "project" },
+  "symbols": { "AutomotiveVersion": { "type": "parameter", "datatype": "string", "defaultValue": "0.1.0", "replaces": "AUTOMOTIVE_VERSION", "description": "Version of the Automotive.Net packages" } }
+}

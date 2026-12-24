@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Gearing, traction, shift schedules and hybrid energy management.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+    <ProjectReference Include="..\Automotive.Net.Engine\Automotive.Net.Engine.csproj" />
+  </ItemGroup>
+</Project>

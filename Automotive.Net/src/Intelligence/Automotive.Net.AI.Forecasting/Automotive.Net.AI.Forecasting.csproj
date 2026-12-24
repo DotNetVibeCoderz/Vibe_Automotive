@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Sales and spare-parts demand forecasting with backtesting.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Signals\Automotive.Net.Signals.csproj" />
+  </ItemGroup>
+</Project>

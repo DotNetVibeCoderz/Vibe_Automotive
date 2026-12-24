@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Combustion engine geometry, cycles, heat release, performance and fuel maps.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+  </ItemGroup>
+</Project>

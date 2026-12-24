@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>All dependency-free Automotive.Net domain modules in one reference. Adapters are installed separately.</Description>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foundation\Automotive.Net.Abstractions\Automotive.Net.Abstractions.csproj" />
+    <ProjectReference Include="..\Foundation\Automotive.Net.Units\Automotive.Net.Units.csproj" />
+    <ProjectReference Include="..\Foundation\Automotive.Net.Core\Automotive.Net.Core.csproj" />
+    <ProjectReference Include="..\Foundation\Automotive.Net.Signals\Automotive.Net.Signals.csproj" />
+    <ProjectReference Include="..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+    <ProjectReference Include="..\Foundation\Automotive.Net.Components\Automotive.Net.Components.csproj" />
+    <ProjectReference Include="..\Foundation\Automotive.Net.Native\Automotive.Net.Native.csproj" />
+    <ProjectReference Include="..\Engineering\Automotive.Net.Design\Automotive.Net.Design.csproj" />
+    <ProjectReference Include="..\Engineering\Automotive.Net.Mechanics\Automotive.Net.Mechanics.csproj" />
+    <ProjectReference Include="..\Engineering\Automotive.Net.Engine\Automotive.Net.Engine.csproj" />
+    <ProjectReference Include="..\Engineering\Automotive.Net.Powertrain\Automotive.Net.Powertrain.csproj" />
+    <ProjectReference Include="..\Engineering\Automotive.Net.EV\Automotive.Net.EV.csproj" />
+    <ProjectReference Include="..\Simulation\Automotive.Net.Simulation\Automotive.Net.Simulation.csproj" />
+    <ProjectReference Include="..\Simulation\Automotive.Net.Simulation.Replay\Automotive.Net.Simulation.Replay.csproj" />
+    <ProjectReference Include="..\Electronics\Automotive.Net.Ecu\Automotive.Net.Ecu.csproj" />
+    <ProjectReference Include="..\Electronics\Automotive.Net.Diagnostics\Automotive.Net.Diagnostics.csproj" />
+    <ProjectReference Include="..\Electronics\Automotive.Net.Telematics\Automotive.Net.Telematics.csproj" />
+    <ProjectReference Include="..\Manufacturing\Automotive.Net.Manufacturing\Automotive.Net.Manufacturing.csproj" />
+    <ProjectReference Include="..\Manufacturing\Automotive.Net.Manufacturing.MES\Automotive.Net.Manufacturing.MES.csproj" />
+    <ProjectReference Include="..\Manufacturing\Automotive.Net.Manufacturing.Robotics\Automotive.Net.Manufacturing.Robotics.csproj" />
+    <ProjectReference Include="..\Manufacturing\Automotive.Net.Manufacturing.Quality\Automotive.Net.Manufacturing.Quality.csproj" />
+    <ProjectReference Include="..\Business\Automotive.Net.Parts\Automotive.Net.Parts.csproj" />
+    <ProjectReference Include="..\Business\Automotive.Net.Workshop\Automotive.Net.Workshop.csproj" />
+    <ProjectReference Include="..\Business\Automotive.Net.Dealer\Automotive.Net.Dealer.csproj" />
+    <ProjectReference Include="..\Business\Automotive.Net.Fleet\Automotive.Net.Fleet.csproj" />
+    <ProjectReference Include="..\Intelligence\Automotive.Net.AI\Automotive.Net.AI.csproj" />
+    <ProjectReference Include="..\Intelligence\Automotive.Net.AI.Vision\Automotive.Net.AI.Vision.csproj" />
+    <ProjectReference Include="..\Intelligence\Automotive.Net.AI.RL\Automotive.Net.AI.RL.csproj" />
+    <ProjectReference Include="..\Intelligence\Automotive.Net.AI.Forecasting\Automotive.Net.AI.Forecasting.csproj" />
+    <ProjectReference Include="..\Visualization\Automotive.Net.Visualization\Automotive.Net.Visualization.csproj" />
+  </ItemGroup>
+</Project>

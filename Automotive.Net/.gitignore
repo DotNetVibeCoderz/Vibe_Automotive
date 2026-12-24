@@ -1,0 +1,17 @@
+bin/
+obj/
+artifacts/
+BenchmarkDotNet.Artifacts/
+TestResults/
+node_modules/
+target/
+.vs/
+.idea/
+*.user
+*.db
+.claude/settings.local.json
+# Credentials stay outside the repository.
+.env
+PackageCredentials.txt
+testkey.txt
+HFToken.txt

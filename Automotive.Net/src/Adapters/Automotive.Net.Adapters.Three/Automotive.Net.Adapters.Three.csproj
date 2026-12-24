@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Renders Automotive.Net scenes with ThreeNet.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Visualization\Automotive.Net.Visualization\Automotive.Net.Visualization.csproj" />
+    <PackageReference Include="ThreeNet" />
+  </ItemGroup>
+</Project>

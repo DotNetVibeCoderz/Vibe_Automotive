@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Gravicode Studios",
+  "classifications": [ "Automotive", "Console" ],
+  "identity": "Automotive.Net.Templates.console",
+  "name": "Automotive.Net console app",
+  "description": "Simulates a drive cycle, scans a virtual vehicle and writes a chart.",
+  "shortName": "automotive-console",
+  "sourceName": "AutomotiveApp",
+  "preferNameDirectory": true,
+  "defaultName": "VehicleStudy",
+  "tags": { "language": "C#", "type": "project" },
+  "symbols": { "AutomotiveVersion": { "type": "parameter", "datatype": "string", "defaultValue": "0.1.0", "replaces": "AUTOMOTIVE_VERSION", "description": "Version of the Automotive.Net packages" } }
+}

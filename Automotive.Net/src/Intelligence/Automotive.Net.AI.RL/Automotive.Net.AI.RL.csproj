@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Automotive reinforcement learning environments and a safety supervisor.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Engineering\Automotive.Net.EV\Automotive.Net.EV.csproj" />
+    <ProjectReference Include="..\..\Simulation\Automotive.Net.Simulation\Automotive.Net.Simulation.csproj" />
+  </ItemGroup>
+</Project>

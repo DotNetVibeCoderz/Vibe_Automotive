@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="@_language" data-theme="@_theme">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/Barlow-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <ImportMap />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <Routes Language="@_language" @rendermode="InteractiveServer" />
+    <script type="module" src="@Assets["js/page.js"]"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>
+
+@code {
+    [CascadingParameter] private HttpContext Context { get; set; } = default!;
+    private string _language = "en";
+    private string? _theme;
+
+    protected override void OnInitialized()
+    {
+        string? chosen = Context.Request.Cookies["lang"];
+        _language = chosen is "id" or "en" ? chosen : Context.Request.Headers.AcceptLanguage.ToString().StartsWith("id", StringComparison.OrdinalIgnoreCase) ? "id" : "en";
+        _theme = Context.Request.Cookies["theme"] is "dark" or "light" ? Context.Request.Cookies["theme"] : null;
+    }
+}

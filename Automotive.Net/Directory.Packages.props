@@ -1,0 +1,42 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Anthropic" Version="13.25.0" />
+    <PackageVersion Include="Avalonia" Version="12.1.2" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.2" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.1.2" />
+    <PackageVersion Include="Avalonia.Skia" Version="12.1.2" />
+    <PackageVersion Include="ThreeNet" Version="0.14.1" />
+    <PackageVersion Include="ThreeNet.Avalonia" Version="0.14.1" />
+    <PackageVersion Include="IoTCom.Net.Protocols.Uds" Version="0.30.0-preview.1" />
+    <PackageVersion Include="IoTCom.Net.Transport.Can" Version="0.30.0-preview.1" />
+    <PackageVersion Include="Chrono.Net" Version="0.1.0" />
+    <PackageVersion Include="Gravicode.CAD.Core" Version="1.1.0" />
+    <PackageVersion Include="Gravicode.CAD.Geometry" Version="1.1.0" />
+    <PackageVersion Include="Gravicode.CAD.IO" Version="1.1.0" />
+    <PackageVersion Include="Gravicode.CAD.Parametric" Version="1.1.0" />
+    <PackageVersion Include="ROS2.Net.Core" Version="0.1.0" />
+    <PackageVersion Include="ROS2.Net.Msgs" Version="0.1.0" />
+    <PackageVersion Include="Gravicode.Matplotlib.Net" Version="1.2.0" />
+    <PackageVersion Include="Gravicode.Science.SciNet" Version="2.5.0" />
+    <PackageVersion Include="Gravicode.RLNet" Version="0.3.0" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageVersion Include="Markdig" Version="1.8.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+    <PackageVersion Include="System.Numerics.Tensors" Version="10.0.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+  </ItemGroup>
+  <!-- Transitive packages raised to versions without known vulnerabilities. -->
+  <ItemGroup>
+    <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Fleet utilisation, maintenance planning, cost analysis and vehicle routing.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Electronics\Automotive.Net.Telematics\Automotive.Net.Telematics.csproj" />
+  </ItemGroup>
+</Project>

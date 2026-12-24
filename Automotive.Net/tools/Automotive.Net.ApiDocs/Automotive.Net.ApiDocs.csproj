@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Automotive.Net\Automotive.Net.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\*\*.csproj" />
+  </ItemGroup>
+</Project>

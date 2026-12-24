@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Compact run files and time-indexed replay of simulation results.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Simulation\Automotive.Net.Simulation.csproj" />
+  </ItemGroup>
+</Project>

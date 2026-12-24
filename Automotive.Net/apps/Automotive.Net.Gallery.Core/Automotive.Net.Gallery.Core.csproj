@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Automotive.Net.Gallery</RootNamespace>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The gallery shows the code it runs, so the sample sources travel with the assembly. -->
+    <EmbeddedResource Include="Samples\*.cs" LogicalName="samples/%(Filename)%(Extension)" WithCulture="false" />
+    <ProjectReference Include="..\..\src\Automotive.Net\Automotive.Net.csproj" />
+  </ItemGroup>
+</Project>

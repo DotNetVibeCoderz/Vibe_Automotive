@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Filtering, spectra, calibration and optimisation through SciNet.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Signals\Automotive.Net.Signals.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+    <ProjectReference Include="..\..\Simulation\Automotive.Net.Simulation\Automotive.Net.Simulation.csproj" />
+    <PackageReference Include="Gravicode.Science.SciNet" />
+  </ItemGroup>
+</Project>

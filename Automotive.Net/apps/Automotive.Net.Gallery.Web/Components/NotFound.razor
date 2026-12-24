@@ -1,0 +1,8 @@
+@page "/not-found"
+<PageTitle>Automotive.Net</PageTitle>
+<div class="page">
+    <h1 tabindex="-1">@W.T("This page does not exist", "Halaman ini tidak ada")</h1>
+    <p class="lead">@W.T("Pick a sample from the menu, or", "Pilih contoh dari menu, atau") <a href="/">@W.T("go to the start page", "buka halaman awal")</a>.</p>
+</div>
+
+@code { [CascadingParameter] private Words W { get; set; } = default!; }

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Parametric vehicle geometry, suspension kinematics, packaging and engineering BOM.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Vehicles\Automotive.Net.Vehicles.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Components\Automotive.Net.Components.csproj" />
+  </ItemGroup>
+</Project>

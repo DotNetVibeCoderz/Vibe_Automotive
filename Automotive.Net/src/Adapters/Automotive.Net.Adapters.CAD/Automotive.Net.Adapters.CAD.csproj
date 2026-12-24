@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>STEP, STL and glTF exchange of vehicle geometry through Gravicode.CAD.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Engineering\Automotive.Net.Design\Automotive.Net.Design.csproj" />
+    <PackageReference Include="Gravicode.CAD.Core" />
+    <PackageReference Include="Gravicode.CAD.Geometry" />
+    <PackageReference Include="Gravicode.CAD.IO" />
+  </ItemGroup>
+</Project>

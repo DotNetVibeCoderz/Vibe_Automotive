@@ -1,0 +1,82 @@
+@page "/"
+@inject GalleryCatalog Catalog
+@inject IJSRuntime Js
+@implements IAsyncDisposable
+
+<PageTitle>Automotive.Net Gallery</PageTitle>
+<section class="hero stage" @ref="_stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hero-text">
+        <h1 tabindex="-1">@W.T("Design, test and service vehicles in C#", "Rancang, uji, dan servis kendaraan dengan C#")</h1>
+        <p>@W.T($"{Catalog.All.Count} working samples, from combustion to customer finance. Change the inputs, watch the result and copy the code.", $"{Catalog.All.Count} contoh siap pakai, dari pembakaran mesin hingga pembiayaan pelanggan. Ubah input, lihat hasilnya, lalu salin kodenya.")</p>
+        <p class="actions"><a class="button" href="/sample/lane-change">@W.T("Drive this test yourself", "Jalankan uji ini")</a> <a href="#samples" class="plain">@W.T("Browse all samples", "Lihat semua contoh")</a></p>
+    </div>
+    <dl class="gauges" aria-label="@W.T("Live values of the lane change", "Nilai langsung uji pindah lajur")">
+        <div><dt>@W.T("Speed", "Kecepatan")</dt><dd><span data-gauge="0">80</span> km/h</dd></div>
+        <div><dt>@W.T("Lateral acceleration", "Percepatan lateral")</dt><dd><span data-gauge="1">0.0</span> m/s²</dd></div>
+        <div><dt>@W.T("Steering", "Setir")</dt><dd><span data-gauge="2">0.0</span>°</dd></div>
+    </dl>
+</section>
+
+<div class="page">
+    <section id="samples" aria-labelledby="samples-title">
+        <h2 id="samples-title">@W.T("Samples by workspace", "Contoh menurut ruang kerja")</h2>
+        <div class="index">
+            @foreach (var group in Catalog.All.GroupBy(s => s.Workspace))
+            {
+                <div class="index-row">
+                    <div><h3>@W.T(group.Key.Name)</h3><p>@W.T(group.Key.Description)</p></div>
+                    <ul>
+                        @foreach (var s in group)
+                        {
+                            <li><a href="/sample/@s.Id">@W.T(s.Title)</a></li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </section>
+    <section aria-labelledby="start-title" class="start">
+        <h2 id="start-title">@W.T("Use it in your project", "Gunakan di proyek Anda")</h2>
+        <p>@W.T("One package brings every domain module. Adapters for CAN, CAD, ROS 2, Chrono and language models install separately.", "Satu paket membawa semua modul domain. Adapter untuk CAN, CAD, ROS 2, Chrono, dan model bahasa dipasang terpisah.")</p>
+        <pre><code>dotnet add package Automotive.Net</code></pre>
+    </section>
+</div>
+
+@code {
+    [CascadingParameter] private Words W { get; set; } = default!;
+    private ElementReference _stage;
+    private IJSObjectReference? _module;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        var vehicle = Vehicles.VehicleCatalog.Sedan;
+        var run = await Task.Run(() => new Simulation.SimulationRunner().Run(Simulation.VehicleScenario.DoubleLaneChange(vehicle, 80)));
+        const double interval = 0.1;
+        double[] Sample(string signal, double scale)
+        {
+            var s = run.Signals[signal];
+            return [.. Enumerable.Range(0, (int)(s.Duration / interval) + 1).Select(i => Math.Round(s.At(i * interval) * scale, 2))];
+        }
+        var gauges = new[]
+        {
+            new { interval, digits = 0, values = Sample(Simulation.SimulationSignals.Speed, 1) },
+            new { interval, digits = 1, values = Sample(Simulation.SimulationSignals.LateralAcceleration, 1) },
+            new { interval, digits = 1, values = Sample(Simulation.SimulationSignals.Steering, 180 / Math.PI) },
+        };
+        try
+        {
+            _module = await Js.InvokeAsync<IJSObjectReference>("import", "./js/viewer.js");
+            await _module.InvokeAsync<bool>("show", _stage, SceneBuilder.Replay(vehicle, run, cones: true).ToJson(), new { hero = true, gauges });
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is null) return;
+        try { await _module.InvokeVoidAsync("dispose", _stage); await _module.DisposeAsync(); }
+        catch (JSDisconnectedException) { }
+    }
+}

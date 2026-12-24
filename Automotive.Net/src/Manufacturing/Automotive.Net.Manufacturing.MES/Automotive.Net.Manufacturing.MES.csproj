@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Shop-floor execution, WIP tracking, serial traceability and production genealogy.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Automotive.Net.Manufacturing\Automotive.Net.Manufacturing.csproj" />
+    <ProjectReference Include="..\..\Foundation\Automotive.Net.Components\Automotive.Net.Components.csproj" />
+  </ItemGroup>
+</Project>

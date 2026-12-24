@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Renderer-neutral charts and 3D scenes, SVG chart output and scene JSON for Three.js.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Engineering\Automotive.Net.Design\Automotive.Net.Design.csproj" />
+    <ProjectReference Include="..\..\Simulation\Automotive.Net.Simulation\Automotive.Net.Simulation.csproj" />
+    <ProjectReference Include="..\..\Manufacturing\Automotive.Net.Manufacturing.Robotics\Automotive.Net.Manufacturing.Robotics.csproj" />
+  </ItemGroup>
+</Project>

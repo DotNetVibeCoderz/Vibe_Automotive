@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Multibody vehicle dynamics through Chrono.Net (Windows x64).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Simulation\Automotive.Net.Simulation\Automotive.Net.Simulation.csproj" />
+    <PackageReference Include="Chrono.Net" />
+  </ItemGroup>
+</Project>

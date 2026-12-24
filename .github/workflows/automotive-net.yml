@@ -1,0 +1,142 @@
+# Automotive.Net: build the Rust kernels, test on three systems, pack, and (on release) publish to nuget.org.
+#
+# Publishing happens when a GitHub Release is published for a tag `automotive-net-v<version>`, or for a manual run
+# with `publish: true`. The key comes from the NUGET_API_KEY repository secret.
+name: Automotive.Net
+
+on:
+  push:
+    branches: [main]
+    paths: ['Automotive.Net/**', '.github/workflows/automotive-net.yml']
+  pull_request:
+    paths: ['Automotive.Net/**', '.github/workflows/automotive-net.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Push the packages to nuget.org
+        type: boolean
+        default: false
+
+concurrency:
+  group: automotive-net-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'release' }}
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+defaults:
+  run:
+    shell: pwsh
+    working-directory: Automotive.Net
+
+jobs:
+  native:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'automotive-net-v')
+    strategy:
+      matrix:
+        include:
+          - { rid: win-x64, os: windows-latest, target: x86_64-pc-windows-msvc }
+          # An older image keeps the library usable on older distributions.
+          - { rid: linux-x64, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { rid: osx-arm64, os: macos-latest, target: aarch64-apple-darwin }
+          - { rid: osx-x64, os: macos-latest, target: x86_64-apple-darwin }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo test --release --manifest-path native/automotive-native/Cargo.toml
+      - run: ./build-native.ps1 -Rid ${{ matrix.rid }} -Target ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-${{ matrix.rid }}
+          path: Automotive.Net/src/Foundation/Automotive.Net.Native/runtimes/${{ matrix.rid }}/native/*
+          if-no-files-found: error
+
+  test:
+    needs: native
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: Automotive.Net/global.json
+      - uses: ./.github/actions/native-libraries
+      - run: dotnet build Automotive.Net.slnx -c Release
+      - name: Domain tests with the Rust kernels
+        run: dotnet test tests/Automotive.Net.Tests -c Release --no-build
+        env:
+          AUTOMOTIVE_NATIVE: required
+      - name: Domain tests without the Rust kernels
+        run: dotnet test tests/Automotive.Net.Tests -c Release --no-build
+        env:
+          AUTOMOTIVE_NATIVE: '0'
+      - run: dotnet test tests/Automotive.Net.Gallery.Tests -c Release --no-build
+      # The 3D test needs a GPU, which hosted runners do not have.
+      - run: dotnet test tests/Automotive.Net.Adapters.Tests -c Release --no-build --filter "FullyQualifiedName!~Three_renders"
+      - name: Web gallery answers
+        run: |
+          $web = Start-Process dotnet -PassThru -ArgumentList 'run --project apps/Automotive.Net.Gallery.Web -c Release --no-build --no-launch-profile --urls http://127.0.0.1:5210'
+          try {
+            foreach ($path in '/', '/sample/lane-change', '/js/viewer.js') {
+              $answer = Invoke-WebRequest "http://127.0.0.1:5210$path" -MaximumRetryCount 20 -RetryIntervalSec 2
+              if ($answer.StatusCode -ne 200) { throw "$path returned $($answer.StatusCode)" }
+            }
+          } finally { Stop-Process $web -ErrorAction SilentlyContinue }
+
+  pack:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: Automotive.Net/global.json
+      - uses: ./.github/actions/native-libraries
+      - name: Pack
+        run: ./pack.ps1 -ExpectedTag "$env:RELEASE_TAG"
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+      - name: Use the packages from a new project
+        run: ./tools/verify-packages.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: automotive-net-packages
+          path: Automotive.Net/artifacts/packages/*.nupkg
+          if-no-files-found: error
+
+  publish:
+    needs: pack
+    if: github.event_name == 'release' || inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: .
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: automotive-net-packages
+          path: packages
+      - name: Push to nuget.org
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          test -n "$NUGET_API_KEY" || { echo "The NUGET_API_KEY secret is not set."; exit 1; }
+          dotnet nuget push "packages/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
