@@ -84,14 +84,29 @@ public sealed record RoutePlan(IReadOnlyList<VehicleRoute> Routes)
 public static class RoutePlanner
 {
     /// <param name="detour">Ratio of road distance to straight-line distance.</param>
-    public static RoutePlan Plan(GeoPoint depot, IReadOnlyList<Stop> stops, double capacityKg, double detour = 1.3)
+    public static RoutePlan Plan(GeoPoint depot, IReadOnlyList<Stop> stops, double capacityKg, double detour = 1.3) =>
+        Plan(depot, stops, capacityKg, (a, b) => a.DistanceKm(b) * detour);
+
+    /// <summary>Plans with any distance, for example from a road network. The distance must be the same in both directions.</summary>
+    /// <exception cref="ArgumentException">A stop is too heavy or cannot be reached.</exception>
+    public static RoutePlan Plan(GeoPoint depot, IReadOnlyList<Stop> stops, double capacityKg, Func<GeoPoint, GeoPoint, double> distanceKm)
     {
+        ArgumentNullException.ThrowIfNull(distanceKm);
+        // Road distances are expensive, so ask for each pair once.
+        var known = new Dictionary<(GeoPoint, GeoPoint), double>();
+        double Km(GeoPoint a, GeoPoint b)
+        {
+            if (a == b) return 0;
+            if (known.TryGetValue((a, b), out double km)) return km;
+            return known[(a, b)] = known[(b, a)] = distanceKm(a, b);
+        }
+        if (stops.FirstOrDefault(s => !double.IsFinite(Km(depot, s.Position))) is { } lost) throw new ArgumentException($"Stop {lost.Id} cannot be reached from the depot.");
         if (stops.FirstOrDefault(s => s.DemandKg > capacityKg) is { } big) throw new ArgumentException($"Stop {big.Id} needs {big.DemandKg} kg, more than the vehicle capacity of {capacityKg} kg.");
         var routes = stops.ToDictionary(s => s, s => new List<Stop> { s });
         var savings = new List<(double Saving, Stop A, Stop B)>();
         for (int i = 0; i < stops.Count; i++)
             for (int j = i + 1; j < stops.Count; j++)
-                savings.Add((depot.DistanceKm(stops[i].Position) + depot.DistanceKm(stops[j].Position) - stops[i].Position.DistanceKm(stops[j].Position), stops[i], stops[j]));
+                savings.Add((Km(depot, stops[i].Position) + Km(depot, stops[j].Position) - Km(stops[i].Position, stops[j].Position), stops[i], stops[j]));
         foreach (var (saving, a, b) in savings.OrderByDescending(s => s.Saving))
         {
             var (ra, rb) = (routes[a], routes[b]);
@@ -104,19 +119,19 @@ public static class RoutePlanner
         }
         return new([.. routes.Values.Distinct().Select(r =>
         {
-            Improve(depot, r);
-            return new VehicleRoute(r, Length(depot, r) * detour, r.Sum(s => s.DemandKg));
+            Improve(depot, r, Km);
+            return new VehicleRoute(r, Length(depot, r, Km), r.Sum(s => s.DemandKg));
         }).OrderByDescending(r => r.DistanceKm)]);
     }
 
-    private static double Length(GeoPoint depot, List<Stop> route)
+    private static double Length(GeoPoint depot, List<Stop> route, Func<GeoPoint, GeoPoint, double> km)
     {
-        double km = depot.DistanceKm(route[0].Position) + route[^1].Position.DistanceKm(depot);
-        for (int i = 1; i < route.Count; i++) km += route[i - 1].Position.DistanceKm(route[i].Position);
-        return km;
+        double total = km(depot, route[0].Position) + km(route[^1].Position, depot);
+        for (int i = 1; i < route.Count; i++) total += km(route[i - 1].Position, route[i].Position);
+        return total;
     }
 
-    private static void Improve(GeoPoint depot, List<Stop> r)
+    private static void Improve(GeoPoint depot, List<Stop> r, Func<GeoPoint, GeoPoint, double> km)
     {
         GeoPoint At(int i) => i < 0 || i >= r.Count ? depot : r[i].Position;
         for (bool better = true; better;)
@@ -125,7 +140,7 @@ public static class RoutePlanner
             for (int i = 0; i < r.Count - 1; i++)
                 for (int j = i + 1; j < r.Count; j++)
                 {
-                    double now = At(i - 1).DistanceKm(At(i)) + At(j).DistanceKm(At(j + 1)), then = At(i - 1).DistanceKm(At(j)) + At(i).DistanceKm(At(j + 1));
+                    double now = km(At(i - 1), At(i)) + km(At(j), At(j + 1)), then = km(At(i - 1), At(j)) + km(At(i), At(j + 1));
                     if (then >= now - 1e-9) continue;
                     r.Reverse(i, j - i + 1);
                     better = true;

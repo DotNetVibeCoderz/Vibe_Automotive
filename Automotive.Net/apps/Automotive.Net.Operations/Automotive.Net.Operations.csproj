@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Dates and numbers follow the display language. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Business\Automotive.Net.Fleet\Automotive.Net.Fleet.csproj" />
+    <ProjectReference Include="..\..\src\Business\Automotive.Net.Workshop\Automotive.Net.Workshop.csproj" />
+    <ProjectReference Include="..\..\src\Manufacturing\Automotive.Net.Manufacturing.MES\Automotive.Net.Manufacturing.MES.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Sqlite\Automotive.Net.Adapters.Sqlite.csproj" />
+  </ItemGroup>
+</Project>

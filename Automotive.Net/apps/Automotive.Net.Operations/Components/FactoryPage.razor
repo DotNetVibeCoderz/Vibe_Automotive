@@ -1,0 +1,84 @@
+@page "/factory"
+@inherits DeskPage
+<PageTitle>@W.T("Factory", "Pabrik")</PageTitle>
+@if (!Available) { <NotFound />; return; }
+<h1>@W.T("Battery pack line", "Lini paket baterai")</h1>
+<Messages Problem="@Problem" Done="@Done" />
+<form class="entry" @onsubmit="Release">
+    <label>@W.T("Quantity", "Jumlah") <input type="number" min="1" max="500" @bind="_quantity" /></label>
+    <button class="main" disabled="@Busy">@W.T("Release order", "Rilis perintah produksi")</button>
+</form>
+@if (_orders.Count == 0) { <p>@W.T("Release an order to start building units.", "Rilis perintah produksi untuk mulai merakit unit.")</p> }
+else
+{
+    <div class="scroll"><table>
+        <thead><tr><th scope="col">@W.T("Order", "Perintah")</th><th scope="col">@W.T("Progress", "Kemajuan")</th><th scope="col" class="num">@W.T("Good", "Baik")</th><th scope="col" class="num">@W.T("Scrap", "Rusak")</th><th scope="col">@W.T("Start next unit", "Mulai unit berikutnya")</th></tr></thead>
+        <tbody>
+            @foreach (var o in _orders)
+            {
+                <tr @key="o.Id">
+                    <th scope="row">@o.Id</th>
+                    <td><progress max="@o.Quantity" value="@o.Good" aria-label="@o.Id"></progress> @o.Good @W.T("of", "dari") @o.Quantity</td>
+                    <td class="num">@o.Good</td><td class="num">@o.Scrap</td>
+                    <td>
+                        @if (o.Status == ProductionOrderStatus.Completed) { @W.T("Completed", "Selesai") }
+                        else if (Desk.Started(o.Id) >= o.Quantity) { @W.T("All units started", "Semua unit sudah dimulai") }
+                        else
+                        {
+                            <form class="inline" @onsubmit="() => Start(o.Id)">
+                                <label><span class="hidden">@W.T("Cell lot", "Lot sel")</span><input @bind="_lot" placeholder="@W.T("Cell lot", "Lot sel")" maxlength="40" /></label>
+                                <button disabled="@Busy">@W.T("Start unit", "Mulai unit")</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+    <h2>@W.T("Stations", "Stasiun")</h2>
+    <div class="line">
+        @foreach (var step in OperationsDesk.BatteryRouting.Steps)
+        {
+            var units = Desk.UnitsAt(step.Sequence);
+            <section>
+                <h3>@Step(step.Name) <span class="count">@units.Count</span></h3>
+                @foreach (var u in units.Take(8))
+                {
+                    <div class="unit" @key="u.Serial">
+                        <strong>@u.Serial</strong>
+                        <div class="moves">
+                            <button class="main" disabled="@Busy" @onclick="() => Complete(u.Serial, step.Sequence, true, false)">@W.T("Pass", "Lulus")</button>
+                            <button disabled="@Busy" @onclick="() => Complete(u.Serial, step.Sequence, false, false)">@W.T("Fail, repeat", "Gagal, ulangi")</button>
+                            <button disabled="@Busy" @onclick="() => Complete(u.Serial, step.Sequence, false, true)">@W.T("Scrap", "Buang")</button>
+                        </div>
+                    </div>
+                }
+                @if (units.Count == 0) { <p class="empty">@W.T("Nothing waiting", "Tidak ada antrean")</p> }
+                @if (units.Count > 8) { <p class="note">@W.T($"{units.Count - 8} more waiting", $"{units.Count - 8} lagi menunggu")</p> }
+            </section>
+        }
+    </div>
+    <p>@W.T("Units finished without any failed step:", "Unit selesai tanpa langkah gagal:") <strong>@Desk.FirstPassYield.ToString("P0", CultureInfo.InvariantCulture)</strong></p>
+    <h2>@W.T("Trace a cell lot", "Lacak lot sel")</h2>
+    <label>@W.T("Cell lot", "Lot sel") <input @bind="_trace" @bind:event="oninput" maxlength="40" /></label>
+    @if (_trace.Trim().Length > 0)
+    {
+        var found = Desk.WhereUsed(_trace.Trim());
+        <p>@(found.Count == 0 ? W.T("No unit contains this lot.", "Tidak ada unit dengan lot ini.") : string.Join(", ", found.Select(u => u.Serial)))</p>
+    }
+}
+
+@code {
+    private IReadOnlyList<ProductionOrder> _orders = [];
+    private int _quantity = 5;
+    private string _lot = "", _trace = "";
+
+    protected override string Area => "factory";
+    protected override Task LoadAsync() { _orders = Desk.ProductionOrders; return Task.CompletedTask; }
+
+    private Task Release() => Try(() => Desk.ReleaseProductionAsync(_quantity), W.T("Order released.", "Perintah produksi dirilis."));
+    private Task Start(string order) => Try(() => Desk.StartUnitAsync(order, _lot));
+    private Task Complete(string serial, int step, bool passed, bool scrap) => Try(() => Desk.CompleteStepAsync(serial, step, passed, scrap, By));
+
+    private string Step(string name) => name switch { "Stack modules" => W.T(name, "Susun modul"), "Weld busbars" => W.T(name, "Las busbar"), "Leak test" => W.T(name, "Uji kebocoran"), "End-of-line test" => W.T(name, "Uji akhir"), _ => name };
+}

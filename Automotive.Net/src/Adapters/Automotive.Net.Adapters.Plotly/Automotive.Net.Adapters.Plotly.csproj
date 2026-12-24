@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Interactive HTML charts through Plotly.Net.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Visualization\Automotive.Net.Visualization\Automotive.Net.Visualization.csproj" />
+    <PackageReference Include="Gravicode.Plotly.Net" />
+  </ItemGroup>
+</Project>

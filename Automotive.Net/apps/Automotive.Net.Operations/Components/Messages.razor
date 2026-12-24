@@ -1,0 +1,8 @@
+<div role="status" aria-live="polite">
+    @if (Problem is not null) { <p class="problem">@Problem</p> }
+    else if (Done is not null) { <p class="done">@Done</p> }
+</div>
+@code {
+    [Parameter] public string? Problem { get; set; }
+    [Parameter] public string? Done { get; set; }
+}

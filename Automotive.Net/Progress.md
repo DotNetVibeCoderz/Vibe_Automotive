@@ -41,3 +41,10 @@ State on 25 December 2026, version 0.1.0. [PLAN.md](PLAN.md) lists what comes ne
 Adapters for HF.Net, MediaPipeNet, GDAL.Net, GeoPandas.Net, Cesium.Net and Visual.Net, and separate workshop, factory and fleet applications. See the plan.
 
 Created by Gravicode Studios, led by Kang Fadhil. Dibuat oleh Gravicode Studios dipimpin oleh Kang Fadhil.
+
+## In progress on branch `automotive-net-next` (planned for 0.2.0)
+
+- Tested: adapters Plotly, GeoPandas, GDAL and Cesium, and `CadExport.FitDefinition` (5 tests); `AttentionMonitor`, `CaseSearch` (domain tests).
+- MediaPipe eye tracker tested with a downloaded model and one photo. HFNet embeddings equal the Python reference; the default model does not match every short Indonesian phrase ("Rem berdecit").
+- `apps/Automotive.Net.Operations`: the three pages open in both languages. Its forms, restart recovery and layout are not tested yet, and it has no sign-in, so it listens on localhost only.
+- Missing: tests for Operations, docs in both languages, API reference, changelog, version number.

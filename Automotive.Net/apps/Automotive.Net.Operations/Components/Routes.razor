@@ -1,0 +1,12 @@
+<CascadingValue Value="new Words(Language)" IsFixed="true">
+    <Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(NotFound)">
+        <Found Context="route">
+            <RouteView RouteData="route" DefaultLayout="typeof(Layout)" />
+            <FocusOnNavigate RouteData="route" Selector="h1" />
+        </Found>
+    </Router>
+</CascadingValue>
+
+@code {
+    [Parameter] public string Language { get; set; } = "en";
+}

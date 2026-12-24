@@ -1,0 +1,4 @@
+@page "/not-found"
+<h1>@W.T("Page not found", "Halaman tidak ditemukan")</h1>
+<p>@W.T("Choose an application above.", "Pilih aplikasi di atas.")</p>
+@code { [CascadingParameter] private Words W { get; set; } = default!; }

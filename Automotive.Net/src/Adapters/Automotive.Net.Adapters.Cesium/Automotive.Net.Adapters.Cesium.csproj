@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Trips, geofences and stops on a 3D globe through Cesium.Net.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Business\Automotive.Net.Fleet\Automotive.Net.Fleet.csproj" />
+    <PackageReference Include="Cesium.Net" />
+  </ItemGroup>
+</Project>

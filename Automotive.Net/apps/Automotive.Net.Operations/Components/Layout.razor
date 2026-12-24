@@ -1,0 +1,24 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+@inject Areas Areas
+@inject Person Person
+
+<header class="bar">
+    <a class="brand" href="/@Areas.Enabled[0]"><img src="logo.svg" alt="" width="30" height="30" />Automotive.Net</a>
+    <nav aria-label="@W.T("Applications", "Aplikasi")">
+        @foreach (string area in Areas.Enabled)
+        {
+            <NavLink href="@("/" + area)">@Name(area)</NavLink>
+        }
+    </nav>
+    <label class="person">@W.T("Your name", "Nama Anda") <input @bind="Person.Name" autocomplete="name" maxlength="60" /></label>
+    <a href="/language/@(W.Language == "id" ? "en" : "id")?back=@Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))" data-enhance-nav="false" target="_top">@(W.Language == "id" ? "English" : "Bahasa Indonesia")</a>
+</header>
+<main>@Body</main>
+<footer>@W.T(AutomotiveNet.Credits, AutomotiveNet.CreditsId)</footer>
+<div id="blazor-error-ui">@W.T("The connection was lost. Saved work is safe.", "Koneksi terputus. Pekerjaan yang tersimpan tetap aman.") <a href="">@W.T("Reload the page", "Muat ulang halaman")</a></div>
+
+@code {
+    [CascadingParameter] private Words W { get; set; } = default!;
+    private string Name(string area) => area switch { "workshop" => W.T("Workshop", "Bengkel"), "factory" => W.T("Factory", "Pabrik"), _ => W.T("Fleet", "Armada") };
+}

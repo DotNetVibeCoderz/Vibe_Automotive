@@ -1,0 +1,67 @@
+@page "/fleet"
+@inherits DeskPage
+<PageTitle>@W.T("Fleet", "Armada")</PageTitle>
+@if (!Available) { <NotFound />; return; }
+<h1>@W.T("Fleet", "Armada")</h1>
+<Messages Problem="@Problem" Done="@Done" />
+<div class="fleet">
+    @foreach (var r in _rows)
+    {
+        <section @key="r.Vehicle.Id">
+            <header>
+                <h2>@r.Vehicle.PlateNumber</h2>
+                <p>@r.Definition.Make @r.Definition.Model</p>
+                <form class="inline" @onsubmit="() => Save(r.Vehicle)">
+                    <label>@W.T("Odometer, km", "Odometer, km") <input type="number" min="@r.Vehicle.OdometerKm" value="@Km(r.Vehicle)" @onchange="e => Edit(r.Vehicle.Id, e.Value)" /></label>
+                    <button disabled="@Busy">@W.T("Save", "Simpan")</button>
+                </form>
+            </header>
+            <table>
+                <thead><tr><th scope="col">@W.T("Service", "Servis")</th><th scope="col">@W.T("Due", "Jatuh tempo")</th><th scope="col" class="num">@W.T("Estimate", "Perkiraan")</th><th scope="col"><span class="hidden">@W.T("Booking", "Pemesanan")</span></th></tr></thead>
+                <tbody>
+                    @foreach (var f in r.Plan)
+                    {
+                        <tr>
+                            <th scope="row">@Service(f.Task)</th>
+                            <td class="@(f.IsOverdue ? "late" : f.DaysLeft <= 30 ? "soon" : "")">@Due(f)<br /><span class="note">@D(f.DueDate) / @N(f.DueAtKm) km</span></td>
+                            <td class="num">@Rp(f.Cost)</td>
+                            <td>
+                                @if (_booked.Contains((r.Vehicle.Id, f.Task))) { <span class="note">@W.T("In workshop", "Di bengkel")</span> }
+                                else { <button disabled="@Busy" @onclick="() => Book(r.Vehicle.Id, f.Task)">@W.T("Book service", "Pesan servis")</button> }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (r.History.Count > 0)
+            {
+                <details><summary>@W.T($"{r.History.Count} past services", $"{r.History.Count} servis sebelumnya")</summary>
+                    <ul>@foreach (var h in r.History) { <li>@D(h.Date), @N(h.OdometerKm) km: @string.Join(", ", h.Work), @Rp(h.Total)</li> }</ul></details>
+            }
+        </section>
+    }
+</div>
+
+@code {
+    private IReadOnlyList<FleetRow> _rows = [];
+    private HashSet<(string, string)> _booked = [];
+    private readonly Dictionary<string, double> _edits = [];
+
+    protected override string Area => "fleet";
+
+    protected override async Task LoadAsync()
+    {
+        _rows = await Desk.FleetAsync();
+        _booked = [.. (await Desk.WorkOrdersAsync()).Where(OperationsDesk.IsOpen).SelectMany(o => o.Requests.Select(r => (o.VehicleId, r.Description)))];
+    }
+
+    private double Km(VehicleInstance v) => _edits.GetValueOrDefault(v.Id, v.OdometerKm);
+    private void Edit(string id, object? value) { if (double.TryParse(value as string, NumberStyles.Float, CultureInfo.InvariantCulture, out double km)) _edits[id] = km; }
+    private Task Save(VehicleInstance v) => Try(async () => { await Desk.UpdateOdometerAsync(v.Id, Km(v)); _edits.Remove(v.Id); }, W.T("Odometer saved.", "Odometer disimpan."));
+    private Task Book(string vehicle, string task) => Try(() => Desk.BookServiceAsync(vehicle, task), W.T("Service sent to the workshop.", "Servis dikirim ke bengkel."));
+
+    private string Due(MaintenanceForecast f) => f.DaysLeft switch
+    {
+        < 0 => W.T($"{-f.DaysLeft} days late", $"Terlambat {-f.DaysLeft} hari"), 0 => W.T("Today", "Hari ini"), _ => W.T($"In {f.DaysLeft} days", $"{f.DaysLeft} hari lagi"),
+    };
+}
