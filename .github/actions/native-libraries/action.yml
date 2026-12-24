@@ -7,10 +7,11 @@ runs:
       with:
         pattern: native-*
         path: native-libraries
+        merge-multiple: true
     - shell: pwsh
       run: |
         foreach ($folder in Get-ChildItem native-libraries -Directory) {
-          $target = "Automotive.Net/src/Foundation/Automotive.Net.Native/runtimes/$($folder.Name -replace '^native-')/native"
+          $target = "Automotive.Net/src/Foundation/Automotive.Net.Native/runtimes/$($folder.Name)/native"
           New-Item -ItemType Directory -Force $target | Out-Null
           Copy-Item "$($folder.FullName)/*" $target -Force
         }

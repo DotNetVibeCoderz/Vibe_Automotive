@@ -41,22 +41,28 @@ jobs:
     strategy:
       matrix:
         include:
-          - { rid: win-x64, os: windows-latest, target: x86_64-pc-windows-msvc }
+          - { name: windows, os: windows-latest, targets: 'win-x64=x86_64-pc-windows-msvc' }
           # An older image keeps the library usable on older distributions.
-          - { rid: linux-x64, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
-          - { rid: osx-arm64, os: macos-latest, target: aarch64-apple-darwin }
-          - { rid: osx-x64, os: macos-latest, target: x86_64-apple-darwin }
+          - { name: linux, os: ubuntu-22.04, targets: 'linux-x64=x86_64-unknown-linux-gnu' }
+          - { name: macos, os: macos-latest, targets: 'osx-arm64=aarch64-apple-darwin osx-x64=x86_64-apple-darwin' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: rustup target add ${{ matrix.target }}
       - run: cargo test --release --manifest-path native/automotive-native/Cargo.toml
-      - run: ./build-native.ps1 -Rid ${{ matrix.rid }} -Target ${{ matrix.target }}
+      - name: Build
+        run: |
+          foreach ($pair in '${{ matrix.targets }}' -split ' ') {
+            $rid, $target = $pair -split '='
+            rustup target add $target
+            ./build-native.ps1 -Rid $rid -Target $target
+            New-Item -ItemType Directory -Force "native-out/$rid" | Out-Null
+            Copy-Item "src/Foundation/Automotive.Net.Native/runtimes/$rid/native/*" "native-out/$rid"
+          }
       - uses: actions/upload-artifact@v4
         with:
-          name: native-${{ matrix.rid }}
-          path: Automotive.Net/src/Foundation/Automotive.Net.Native/runtimes/${{ matrix.rid }}/native/*
+          name: native-${{ matrix.name }}
+          path: Automotive.Net/native-out
           if-no-files-found: error
 
   test:
