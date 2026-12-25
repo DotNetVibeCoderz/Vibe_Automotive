@@ -103,6 +103,81 @@ Atur juga `ANTHROPIC_WORKSPACE_ID` bila kunci tidak terikat pada satu workspace.
 
 `OpenAiCompatibleModel` menghubungkan Azure OpenAI, DeepSeek, dan server lokal seperti Ollama.
 
+## Memakai jalan nyata
+
+```csharp
+using Automotive.Net.Adapters.GDAL;
+using Automotive.Net.Adapters.GeoPandas;
+using Automotive.Net.Fleet;
+using Automotive.Net.Simulation;
+using Automotive.Net.Telematics;
+using Automotive.Net.Vehicles;
+
+GeoPoint depot = new(-6.200, 106.800);
+Stop[] stops = [new("S-1", new(-6.210, 106.820), 300), new("S-2", new(-6.190, 106.830), 450)];
+
+// Road lines from GeoJSON, Shapefile or GeoPackage give real distances.
+var roads = RoadNetwork.Load("roads.geojson");
+RoutePlan plan = RoutePlanner.Plan(depot, stops, capacityKg: 1000, roads.DistanceKm);
+
+// An elevation map gives the gradients along a path.
+var road = ElevationRoad.FromPath("elevation.tif", [depot, stops[0].Position]);
+var run = new SimulationRunner().Run(VehicleScenario.Cruise(VehicleCatalog.Truck, 50) with { Road = road });
+```
+
+`RoutePlanner` menganggap jarak sama di kedua arah, jadi jalan satu arah tidak diperhitungkan. Tempat yang lebih dari 1 km dari jalan dianggap tidak terjangkau; ubah dengan `maxSnapKm`.
+
+## Memantau pengemudi yang lelah
+
+```csharp
+using Automotive.Net.Adapters.MediaPipe;
+using Automotive.Net.Telematics;
+
+using var tracker = new FaceEyeTracker();
+var monitor = new AttentionMonitor();
+
+byte[] frame = new byte[640 * 480 * 3]; // RGB pixels from your camera
+AttentionState state = monitor.Add(tracker.Read(frame, 640, 480, DateTimeOffset.UtcNow));
+if (state.Attention is DriverAttention.Tired or DriverAttention.Microsleep) Console.WriteLine("Take a break.");
+```
+
+Pemantau mengukur berapa lama mata tertutup selama satu menit terakhir. Butuh sepuluh detik video sebelum ada jawaban. Pemakaian pertama mengunduh model wajah; setelah itu gambar diproses di perangkat dan tidak disimpan. Ini alat bantu, bukan sistem keselamatan: pengujiannya memakai data buatan dan satu foto, bukan pengemudi.
+
+## Mencari perbaikan serupa
+
+```csharp
+using Automotive.Net.AI;
+
+var search = new CaseSearch();
+search.Add(new("WO-17", "Engine shakes at idle", "Replaced ignition coil 1"));
+foreach (CaseMatch match in search.Find("the engine is shaking")) Console.WriteLine($"{match.Case.Resolution} ({match.Similarity:P0})");
+```
+
+Pencarian bawaan membandingkan ejaan dan bekerja offline. Untuk mencocokkan makna antarbahasa, berikan `SentenceEmbedder.Load()` dari `Gravicode.Automotive.Net.Adapters.HFNet`. Model sekitar 470 MB diunduh sekali. Frasa pendek tetap bisa cocok dengan kasus yang salah, jadi tampilkan hasilnya sebagai saran.
+
+## Memulai definisi dari CAD
+
+```csharp
+using Automotive.Net.Adapters.CAD;
+using Automotive.Net.Vehicles;
+
+VehicleDefinition fitted = CadExport.FitDefinition(CadExport.Import("body.step"), VehicleCatalog.Sedan, "my-car");
+```
+
+Bentuk CAD hanya memberi panjang, lebar, dan tinggi. Jarak sumbu roda, lebar jejak, jarak ke tanah, dan luas frontal diskalakan dari templat, sedangkan massa dan penggerak disalin. Periksa semuanya sebelum dipakai untuk rekayasa.
+
+## Menjalankan aplikasi operasional
+
+`apps/Automotive.Net.Operations` adalah aplikasi web untuk bengkel, lini paket baterai, dan armada. Servis yang dipesan untuk kendaraan menjadi perintah kerja, dan interval servisnya dimulai lagi setelah pekerjaan selesai. Data disimpan dalam satu berkas SQLite.
+
+![Papan bengkel](../images/operations-workshop.png)
+
+```powershell
+dotnet run --project apps/Automotive.Net.Operations      # http://localhost:5220
+```
+
+Pengaturannya ada di `appsettings.json`: `Areas` memilih aplikasi untuk host ini, misalnya hanya `factory`; `Database` menentukan berkasnya; `SampleData` mengisi database kosong. **Belum ada fitur masuk**, jadi aplikasi hanya melayani localhost. Tambahkan autentikasi sebelum membukanya ke jaringan.
+
 ## Menambah contoh ke galeri
 
 Referensikan `Automotive.Net.Gallery.Core`, implementasikan `IGalleryPlugin`, lalu letakkan DLL di folder `plugins` di samping galeri. Plugin berjalan dengan kepercayaan penuh, jadi pasang hanya yang Anda percayai.

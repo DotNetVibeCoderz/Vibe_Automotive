@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Road gradients from elevation maps through GDAL.Net.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Electronics\Automotive.Net.Telematics\Automotive.Net.Telematics.csproj" />
+    <ProjectReference Include="..\..\Simulation\Automotive.Net.Simulation\Automotive.Net.Simulation.csproj" />
+    <PackageReference Include="Gravicode.GDAL.Net" />
+  </ItemGroup>
+</Project>

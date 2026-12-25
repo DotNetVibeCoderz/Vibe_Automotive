@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Road-network distances for route planning and map files of trips through GeoPandas.Net.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Business\Automotive.Net.Fleet\Automotive.Net.Fleet.csproj" />
+    <PackageReference Include="GeoPandas.Net.Data" />
+    <PackageReference Include="GeoPandas.Net.Network" />
+  </ItemGroup>
+</Project>

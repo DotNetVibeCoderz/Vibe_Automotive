@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Hugging Face sentence models for searching repair cases through HF.Net.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Intelligence\Automotive.Net.AI\Automotive.Net.AI.csproj" />
+    <PackageReference Include="Gravicode.HFNet.GraviTransformers" />
+  </ItemGroup>
+</Project>

@@ -26,6 +26,29 @@ Finds outliers with a rolling median and median absolute deviation, which outlie
 |---|---|
 | `IReadOnlyList<Anomaly> Detect(TimeSeries series, int window = 60, double threshold = 6)` |  |
 
+## CaseMatch
+
+`record` in `Automotive.Net.AI`
+
+| Member | Description |
+|---|---|
+| `new CaseMatch(RepairCase Case, double Similarity)` |  |
+| `RepairCase Case` |  |
+| `double Similarity` |  |
+
+## CaseSearch
+
+`class` in `Automotive.Net.AI`
+
+Finds earlier repairs with a similar complaint.
+
+| Member | Description |
+|---|---|
+| `new CaseSearch(ITextEmbedder embedder = default)` | Finds earlier repairs with a similar complaint. |
+| `int Count` |  |
+| `void Add(RepairCase repair)` |  |
+| `IReadOnlyList<CaseMatch> Find(string complaint, int count = 3)` |  |
+
 ## DiagnosticAdvice
 
 `record` in `Automotive.Net.AI`
@@ -94,6 +117,17 @@ A language model that returns structured JSON. Claude is available through Autom
 | `bool SendsDataToService` | False when the model runs on this machine and no vehicle data leaves it. |
 | `Task<ModelAnswer> CompleteAsync(StructuredPrompt prompt, CancellationToken cancellationToken = default)` |  |
 
+## ITextEmbedder
+
+`interface` in `Automotive.Net.AI`
+
+Turns text into a vector; similar texts get similar vectors.
+
+| Member | Description |
+|---|---|
+| `string Name` |  |
+| `float[] Embed(string text)` |  |
+
 ## JsonContract
 
 `enum` in `Automotive.Net.AI`
@@ -153,6 +187,31 @@ Client for services with an OpenAI-style `/chat/completions` endpoint.
 | `OpenAiCompatibleModel DeepSeek(HttpClient http, string model, string apiKey)` |  |
 | `OpenAiCompatibleModel Local(HttpClient http, Uri baseAddress, string model)` | A server on this machine, for example Ollama at `http://localhost:11434/v1/`. |
 | `Task<ModelAnswer> CompleteAsync(StructuredPrompt prompt, CancellationToken cancellationToken = default)` |  |
+
+## RepairCase
+
+`record` in `Automotive.Net.AI`
+
+A solved repair that can help with a new complaint.
+
+| Member | Description |
+|---|---|
+| `new RepairCase(string Id, string Complaint, string Resolution)` | A solved repair that can help with a new complaint. |
+| `string Id` |  |
+| `string Complaint` |  |
+| `string Resolution` |  |
+
+## SpellingEmbedder
+
+`class` in `Automotive.Net.AI`
+
+Offline embedder that compares spelling: words and three-letter groups. It does not understand synonyms.
+
+| Member | Description |
+|---|---|
+| `new SpellingEmbedder(int size = 512)` | Offline embedder that compares spelling: words and three-letter groups. It does not understand synonyms. |
+| `string Name` |  |
+| `float[] Embed(string text)` |  |
 
 ## StructuredPrompt
 

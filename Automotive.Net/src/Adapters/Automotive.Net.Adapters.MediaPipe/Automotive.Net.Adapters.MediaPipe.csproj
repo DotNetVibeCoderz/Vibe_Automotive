@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Driver eye tracking for the attention monitor through MediaPipe.NET.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Electronics\Automotive.Net.Telematics\Automotive.Net.Telematics.csproj" />
+    <PackageReference Include="Gravicode.MediaPipeNet.Tasks.Vision" />
+    <!-- Without its own native runtime, Windows loads the older onnxruntime.dll in System32 and the process crashes. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" />
+  </ItemGroup>
+</Project>

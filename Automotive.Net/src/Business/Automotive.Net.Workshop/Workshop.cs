@@ -87,6 +87,9 @@ public sealed class WorkshopService(PartsCatalog catalog, PartsInventory invento
         [WorkOrderStatus.Invoiced] = [], [WorkOrderStatus.Cancelled] = [],
     };
 
+    /// <summary>Statuses an order can move to from <paramref name="status"/>.</summary>
+    public static IReadOnlyList<WorkOrderStatus> NextStatuses(WorkOrderStatus status) => Transitions[status];
+
     private readonly LaborCatalog _labor = labor ?? LaborCatalog.Default;
     private readonly TimeProvider _clock = clock ?? TimeProvider.System;
 

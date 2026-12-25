@@ -51,6 +51,12 @@ Nama paket diawali `Gravicode.`, sedangkan namespace dan assembly tidak. Paket `
 | `Gravicode.Automotive.Net.Adapters.ROS2` | ROS2.Net | Lintasan sendi robot |
 | `Gravicode.Automotive.Net.Adapters.Sqlite` | Microsoft.Data.Sqlite | Repository dan outbox offline |
 | `Gravicode.Automotive.Net.Adapters.Anthropic` | Anthropic | Claude untuk asisten diagnostik |
+| `Gravicode.Automotive.Net.Adapters.Plotly` | Gravicode.Plotly.Net | Grafik HTML interaktif |
+| `Gravicode.Automotive.Net.Adapters.GeoPandas` | GeoPandas.Net | Jarak jaringan jalan untuk perencanaan rute |
+| `Gravicode.Automotive.Net.Adapters.GDAL` | Gravicode.GDAL.Net | Kemiringan jalan dari peta elevasi |
+| `Gravicode.Automotive.Net.Adapters.Cesium` | Cesium.Net | Perjalanan, geofence, dan rute di globe 3D |
+| `Gravicode.Automotive.Net.Adapters.MediaPipe` | Gravicode.MediaPipeNet | Pelacakan mata untuk pemantau perhatian pengemudi |
+| `Gravicode.Automotive.Net.Adapters.HFNet` | Gravicode.HFNet | Model kalimat untuk mencari kasus perbaikan |
 
 `Adapters.IoTCom` berstatus preview karena IoTCom.Net juga preview. `Adapters.ROS2` memakai format ROS2.Net 0.1.0; pengujiannya dilakukan antara dua konteks pustaka itu, bukan dengan robot fisik.
 

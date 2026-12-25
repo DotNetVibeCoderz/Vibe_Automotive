@@ -28,15 +28,17 @@ Package names start with `Gravicode.`, namespaces with `Automotive.Net`. [Gettin
 ## What is in it
 
 - **Domain modules** in 30 packages without third-party dependencies. `Gravicode.Automotive.Net` brings them all.
-- **Adapters** in 10 packages for CAN and UDS, Chrono, CAD, ROS 2, SQLite, 3D, charts, reinforcement learning, numerics and Claude.
+- **Adapters** in 16 packages for CAN and UDS, Chrono, CAD, ROS 2, SQLite, 3D, charts, reinforcement learning, numerics and Claude.
 - **Two galleries** with the same 41 working samples: web (Blazor and Three.js) and desktop (Avalonia and ThreeNet). Every sample shows the code that produced its result.
 - **A command line tool**, `automotive`, and four `dotnet new` templates.
+- **An operations application** for workshop, factory and fleet, with data in one SQLite file.
 - **Simulators for all hardware**: a virtual vehicle, a virtual CAN bus and a simulated robot link.
 
 | Web | Desktop |
 |---|---|
 | ![Lane change in the web gallery](docs/images/web-lane-change.png) | ![Spot weld cell in the desktop gallery](docs/images/desktop-weld-cell.png) |
 | ![Fast charging in the web gallery](docs/images/web-charging.png) | ![Vehicle model in the desktop gallery](docs/images/desktop-vehicle.png) |
+| ![Workshop board of the operations application](docs/images/operations-workshop.png) | ![Fleet page of the operations application](docs/images/operations-fleet.png) |
 
 ## Run from source
 
@@ -47,6 +49,7 @@ dotnet build Automotive.Net.slnx
 dotnet test Automotive.Net.slnx
 dotnet run --project apps/Automotive.Net.Gallery.Web        # http://localhost:5210
 dotnet run --project apps/Automotive.Net.Gallery.Desktop
+dotnet run --project apps/Automotive.Net.Operations         # http://localhost:5220
 ```
 
 ## Documentation

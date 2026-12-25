@@ -1,0 +1,85 @@
+@page "/workshop"
+@inherits DeskPage
+<PageTitle>@W.T("Workshop", "Bengkel")</PageTitle>
+@if (!Available) { <NotFound />; return; }
+<h1>@W.T("Workshop", "Bengkel")</h1>
+<Messages Problem="@Problem" Done="@Done" />
+<form class="entry" @onsubmit="Open">
+    <label>@W.T("Vehicle", "Kendaraan")
+        <select @bind="_vehicle">
+            @foreach (var v in _vehicles.Values) { <option value="@v.Id">@v.PlateNumber, @VehicleCatalog.Get(v.DefinitionId).Model</option> }
+        </select></label>
+    <label>@W.T("Component", "Komponen")
+        <select @bind="_component">@foreach (string c in OperationsDesk.Components) { <option value="@c">@Component(c)</option> }</select></label>
+    <label class="wide">@W.T("Complaint", "Keluhan") <input @bind="_complaint" maxlength="300" placeholder="@W.T("Engine shakes at idle", "Mesin bergetar saat langsam")" /></label>
+    <button class="main" disabled="@Busy">@W.T("Open work order", "Buka perintah kerja")</button>
+</form>
+<div class="board">
+    @foreach (var lane in Lanes)
+    {
+        var orders = _orders.Where(o => o.Status == lane).ToArray();
+        <section>
+            <h2>@Name(lane) <span class="count">@orders.Length</span></h2>
+            @foreach (var o in orders)
+            {
+                <article class="@(o.WaitingForParts ? "job waiting" : "job")" @key="o.Id">
+                    <h3>@(_vehicles.GetValueOrDefault(o.VehicleId)?.PlateNumber ?? o.VehicleId)</h3>
+                    <p>@string.Join(", ", o.Requests.Select(r => Service(r.Description)))</p>
+                    <details>
+                        <summary>@Rp(o.Total)</summary>
+                        <ul>
+                            @foreach (var l in o.Labor) { <li>@l.Description, @l.Hours.ToString("0.0", CultureInfo.InvariantCulture) @W.T("h", "jam"), @Rp(l.Total)</li> }
+                            @foreach (var p in o.Parts) { <li>@p.Name, @Rp(p.Total)</li> }
+                            <li>@W.T("Tax", "Pajak"), @Rp(o.Tax)</li>
+                        </ul>
+                        <p class="note">@o.History[^1].At.ToLocalTime().ToString("g", CultureInfo.GetCultureInfo(W.Language == "id" ? "id-ID" : "en-GB")), @o.History[^1].By</p>
+                    </details>
+                    @foreach (var p in o.Parts.Where(p => !p.Reserved))
+                    {
+                        <p class="short">@W.T("Out of stock:", "Stok habis:") @p.Name <button disabled="@Busy" @onclick="() => Receive(p.PartNumber)">@W.T("Receive 1", "Terima 1")</button></p>
+                    }
+                    <div class="moves">
+                        @foreach (var next in WorkshopService.NextStatuses(o.Status))
+                        {
+                            <button disabled="@Busy" class="@(next == WorkshopService.NextStatuses(o.Status)[0] ? "main" : "")" @onclick="() => Move(o, next)">@Action(o.Status, next)</button>
+                        }
+                    </div>
+                </article>
+            }
+            @if (orders.Length == 0) { <p class="empty">@W.T("No orders", "Tidak ada")</p> }
+        </section>
+    }
+</div>
+
+@code {
+    private static readonly WorkOrderStatus[] Lanes = [WorkOrderStatus.Draft, WorkOrderStatus.AwaitingApproval, WorkOrderStatus.Approved, WorkOrderStatus.InProgress, WorkOrderStatus.QualityCheck, WorkOrderStatus.Completed];
+    private IReadOnlyList<WorkOrder> _orders = [];
+    private Dictionary<string, VehicleInstance> _vehicles = [];
+    private string _vehicle = "", _component = "ignition", _complaint = "";
+
+    protected override string Area => "workshop";
+
+    protected override async Task LoadAsync()
+    {
+        _vehicles = (await Desk.VehiclesAsync()).ToDictionary(v => v.Id);
+        _orders = await Desk.WorkOrdersAsync();
+        if (_vehicle.Length == 0) _vehicle = _vehicles.Keys.FirstOrDefault() ?? "";
+    }
+
+    private Task Open() => Try(async () => { await Desk.OpenOrderAsync(_vehicle, _component, _complaint); _complaint = ""; }, W.T("Work order opened.", "Perintah kerja dibuka."));
+    private Task Move(WorkOrder o, WorkOrderStatus next) => Try(() => Desk.MoveOrderAsync(o.Id, next, By));
+    private Task Receive(string part) => Try(() => Desk.ReceivePartAsync(part, 1), W.T("Part received. Start the work again.", "Suku cadang diterima. Mulai lagi pekerjaannya."));
+
+    private string Name(WorkOrderStatus s) => s switch
+    {
+        WorkOrderStatus.Draft => W.T("Draft", "Konsep"), WorkOrderStatus.AwaitingApproval => W.T("Awaiting approval", "Menunggu persetujuan"), WorkOrderStatus.Approved => W.T("Approved", "Disetujui"),
+        WorkOrderStatus.InProgress => W.T("In progress", "Dikerjakan"), WorkOrderStatus.QualityCheck => W.T("Quality check", "Pemeriksaan mutu"), _ => W.T("To invoice", "Siap ditagih"),
+    };
+
+    private string Action(WorkOrderStatus from, WorkOrderStatus to) => (from, to) switch
+    {
+        (_, WorkOrderStatus.AwaitingApproval) => W.T("Ask for approval", "Minta persetujuan"), (_, WorkOrderStatus.Approved) => W.T("Approve", "Setujui"), (_, WorkOrderStatus.Draft) => W.T("Back to draft", "Kembalikan ke konsep"),
+        (WorkOrderStatus.QualityCheck, WorkOrderStatus.InProgress) => W.T("Rework", "Kerjakan ulang"), (_, WorkOrderStatus.InProgress) => W.T("Start work", "Mulai kerja"), (_, WorkOrderStatus.QualityCheck) => W.T("Send to check", "Kirim ke pemeriksaan"),
+        (_, WorkOrderStatus.Completed) => W.T("Complete", "Selesaikan"), (_, WorkOrderStatus.Invoiced) => W.T("Mark as invoiced", "Tandai ditagih"), _ => W.T("Cancel order", "Batalkan"),
+    };
+}

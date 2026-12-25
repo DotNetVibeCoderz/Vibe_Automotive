@@ -24,11 +24,18 @@
     <PackageVersion Include="Gravicode.Matplotlib.Net" Version="1.2.0" />
     <PackageVersion Include="Gravicode.Science.SciNet" Version="2.5.0" />
     <PackageVersion Include="Gravicode.RLNet" Version="0.3.0" />
-    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.0" />
+    <PackageVersion Include="Gravicode.Plotly.Net" Version="1.2.0" />
+    <PackageVersion Include="GeoPandas.Net.Data" Version="0.5.0" />
+    <PackageVersion Include="GeoPandas.Net.Network" Version="0.5.0" />
+    <PackageVersion Include="Gravicode.GDAL.Net" Version="1.0.1" />
+    <PackageVersion Include="Cesium.Net" Version="1.0.0" />
+    <PackageVersion Include="Gravicode.MediaPipeNet.Tasks.Vision" Version="1.0.0" />
+    <PackageVersion Include="Gravicode.HFNet.GraviTransformers" Version="0.12.0" />
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.16" />
     <PackageVersion Include="Markdig" Version="1.8.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
-    <PackageVersion Include="System.Numerics.Tensors" Version="10.0.0" />
+    <PackageVersion Include="System.Numerics.Tensors" Version="10.0.16" />
     <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
@@ -37,6 +44,8 @@
   <ItemGroup>
     <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
     <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.24.4" />
+    <PackageVersion Include="SixLabors.ImageSharp" Version="3.2.1" />
     <PackageVersion Include="YamlDotNet" Version="18.1.2" />
   </ItemGroup>
 </Project>

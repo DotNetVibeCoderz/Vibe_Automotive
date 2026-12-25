@@ -103,4 +103,39 @@ public class ElectronicsTests
         Assert.Equal(5, await buffer.FlushAsync((_, _) => ValueTask.FromResult(true)));
         Assert.Equal(0, buffer.Count);
     }
+
+    [Fact]
+    public void Attention_monitor_separates_blinks_tiredness_and_microsleep()
+    {
+        var t0 = new DateTimeOffset(2026, 1, 5, 8, 0, 0, TimeSpan.Zero);
+        // Closed for the given milliseconds at the start of every period, ten frames a second.
+        AttentionState Drive(int closedMs, int periodMs, int seconds, bool face = true)
+        {
+            var monitor = new AttentionMonitor(); AttentionState state = null!;
+            for (int ms = 0; ms <= seconds * 1000; ms += 100) state = monitor.Add(new(t0.AddMilliseconds(ms), ms % periodMs < closedMs ? 1 : 0.1, face));
+            return state;
+        }
+        Assert.Equal(DriverAttention.Alert, Drive(200, 4000, 59).Attention);
+        var tired = Drive(1000, 4000, 119);
+        Assert.Equal(DriverAttention.Tired, tired.Attention); Assert.Equal(0.25, tired.ClosedShare, 0.03);
+        Assert.Equal(DriverAttention.Unknown, Drive(0, 4000, 30, face: false).Attention);
+        Assert.Equal(DriverAttention.Unknown, Drive(0, 4000, 5).Attention);
+
+        var asleep = new AttentionMonitor(); AttentionState last = null!;
+        for (int ms = 0; ms <= 2000; ms += 100) last = asleep.Add(new(t0.AddMilliseconds(ms), 1));
+        Assert.Equal(DriverAttention.Microsleep, last.Attention);
+        // A pause in the video is not closed-eye time.
+        Assert.NotEqual(DriverAttention.Microsleep, asleep.Add(new(t0.AddSeconds(30), 1)).Attention);
+        Assert.Throws<ArgumentException>(() => asleep.Add(new(t0, 0)));
+    }
+
+    [Fact]
+    public void Case_search_finds_similar_wording_offline()
+    {
+        var search = new CaseSearch();
+        search.Add(new("coil", "Engine shakes at idle", "Replaced coil")); search.Add(new("pads", "Brakes squeal", "Replaced pads"));
+        Assert.Equal("coil", search.Find("the engine is shaking at idle")[0].Case.Id);
+        Assert.Equal("pads", search.Find("squealing brake", 1).Single().Case.Id);
+        Assert.Empty(search.Find("..."));
+    }
 }

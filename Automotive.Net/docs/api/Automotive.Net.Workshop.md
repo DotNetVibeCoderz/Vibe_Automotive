@@ -200,6 +200,7 @@ Creates and moves work orders through the workshop.
 | Member | Description |
 |---|---|
 | `new WorkshopService(PartsCatalog catalog, PartsInventory inventory, IRepository<WorkOrder> orders, IRepository<ServiceRecord> history, LaborCatalog labor = default, IEventBus events = default, TimeProvider clock = default)` | Creates and moves work orders through the workshop. |
+| `IReadOnlyList<WorkOrderStatus> NextStatuses(WorkOrderStatus status)` | Statuses an order can move to from `status`. |
 | `Task<WorkOrder> OpenAsync(VehicleInstance vehicle, VehicleDefinition definition, string customerId, IEnumerable<WorkRequest> requests, string diagnosticSessionId = default, bool preferAftermarket = false, CancellationToken cancellationToken = default)` | Opens a draft order with labour, fitting parts and stock reservations for each request. |
 | `Task<WorkOrder> MoveAsync(string orderId, WorkOrderStatus target, string by, CancellationToken cancellationToken = default)` | Moves an order to its next status. Parts are issued when work starts; history is written on completion. |
 | `Task<IReadOnlyList<ServiceRecord>> HistoryAsync(string vehicleId, CancellationToken cancellationToken = default)` |  |

@@ -50,6 +50,12 @@
     <Project Path="src/Adapters/Automotive.Net.Adapters.IoTCom/Automotive.Net.Adapters.IoTCom.csproj" />
     <Project Path="src/Adapters/Automotive.Net.Adapters.Chrono/Automotive.Net.Adapters.Chrono.csproj" />
     <Project Path="src/Adapters/Automotive.Net.Adapters.Anthropic/Automotive.Net.Adapters.Anthropic.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.Plotly/Automotive.Net.Adapters.Plotly.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.GeoPandas/Automotive.Net.Adapters.GeoPandas.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.GDAL/Automotive.Net.Adapters.GDAL.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.Cesium/Automotive.Net.Adapters.Cesium.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.MediaPipe/Automotive.Net.Adapters.MediaPipe.csproj" />
+    <Project Path="src/Adapters/Automotive.Net.Adapters.HFNet/Automotive.Net.Adapters.HFNet.csproj" />
     <Project Path="src/Adapters/Automotive.Net.Adapters.CAD/Automotive.Net.Adapters.CAD.csproj" />
     <Project Path="src/Adapters/Automotive.Net.Adapters.ROS2/Automotive.Net.Adapters.ROS2.csproj" />
     <Project Path="src/Adapters/Automotive.Net.Adapters.Three/Automotive.Net.Adapters.Three.csproj" />
@@ -62,6 +68,7 @@
     <Project Path="apps/Automotive.Net.Gallery.Core/Automotive.Net.Gallery.Core.csproj" />
     <Project Path="apps/Automotive.Net.Gallery.Web/Automotive.Net.Gallery.Web.csproj" />
     <Project Path="apps/Automotive.Net.Gallery.Desktop/Automotive.Net.Gallery.Desktop.csproj" />
+    <Project Path="apps/Automotive.Net.Operations/Automotive.Net.Operations.csproj" />
   </Folder>
   <Folder Name="/templates/">
     <Project Path="templates/Automotive.Net.Templates/Automotive.Net.Templates.csproj" />

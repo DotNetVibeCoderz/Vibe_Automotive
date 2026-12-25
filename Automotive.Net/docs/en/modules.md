@@ -51,6 +51,12 @@ Package names start with `Gravicode.`; namespaces and assemblies do not. The pac
 | `Gravicode.Automotive.Net.Adapters.ROS2` | ROS2.Net | Robot joint trajectories |
 | `Gravicode.Automotive.Net.Adapters.Sqlite` | Microsoft.Data.Sqlite | Offline repositories and outbox |
 | `Gravicode.Automotive.Net.Adapters.Anthropic` | Anthropic | Claude for the diagnostic assistant |
+| `Gravicode.Automotive.Net.Adapters.Plotly` | Gravicode.Plotly.Net | Interactive HTML charts |
+| `Gravicode.Automotive.Net.Adapters.GeoPandas` | GeoPandas.Net | Road-network distances for route planning |
+| `Gravicode.Automotive.Net.Adapters.GDAL` | Gravicode.GDAL.Net | Road gradients from elevation maps |
+| `Gravicode.Automotive.Net.Adapters.Cesium` | Cesium.Net | Trips, geofences and routes on a 3D globe |
+| `Gravicode.Automotive.Net.Adapters.MediaPipe` | Gravicode.MediaPipeNet | Eye tracking for the driver attention monitor |
+| `Gravicode.Automotive.Net.Adapters.HFNet` | Gravicode.HFNet | Sentence models for searching repair cases |
 
 `Adapters.IoTCom` is a preview package because IoTCom.Net is one. `Adapters.ROS2` uses the wire format of ROS2.Net 0.1.0; it was tested between two contexts of that library, not with a physical robot.
 
