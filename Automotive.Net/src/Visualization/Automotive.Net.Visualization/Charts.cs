@@ -111,6 +111,9 @@ public sealed class ChartLayout
         return [.. Enumerable.Range(0, (int)(last - first + 1)).Select(i => (first + i) * step)];
     }
 
+    /// <summary>Baseline of the name of a horizontal reference line: above the line, or below it where the plot has no room above.</summary>
+    public static double ReferenceLabelY(double lineY, double plotTop) => lineY - plotTop < 14 ? lineY + 16 : lineY - 6;
+
     public static string Label(double v, IReadOnlyList<double> ticks)
     {
         double step = ticks.Count > 1 ? Math.Abs(ticks[1] - ticks[0]) : 1, largest = ticks.Count == 0 ? 0 : ticks.Max(Math.Abs);
@@ -168,7 +171,7 @@ public static class SvgChart
             if (r.Vertical)
                 b.Append($"<line x1=\"{N(l.MapX(r.Value))}\" x2=\"{N(l.MapX(r.Value))}\" y1=\"{N(l.Top)}\" y2=\"{N(l.Bottom)}\" stroke=\"{muted}\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><text x=\"{N(l.MapX(r.Value) + 6)}\" y=\"{N(l.Top + 12)}\" fill=\"{ink}\">{E(r.Name)}</text>");
             else
-                b.Append($"<line x1=\"{N(l.Left)}\" x2=\"{N(l.Right)}\" y1=\"{N(l.MapY(r.Value))}\" y2=\"{N(l.MapY(r.Value))}\" stroke=\"{muted}\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><text x=\"{N(l.Right - 4)}\" y=\"{N(l.MapY(r.Value) - 6)}\" text-anchor=\"end\" fill=\"{ink}\">{E(r.Name)}</text>");
+                b.Append($"<line x1=\"{N(l.Left)}\" x2=\"{N(l.Right)}\" y1=\"{N(l.MapY(r.Value))}\" y2=\"{N(l.MapY(r.Value))}\" stroke=\"{muted}\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><text x=\"{N(l.Right - 4)}\" y=\"{N(ChartLayout.ReferenceLabelY(l.MapY(r.Value), l.Top))}\" text-anchor=\"end\" fill=\"{ink}\">{E(r.Name)}</text>");
         }
         foreach (var s in chart.Series)
         {

@@ -96,7 +96,7 @@ public sealed class ChartControl : Control
             {
                 double y = l.MapY(r.Value);
                 g.DrawLine(dashed, new(l.Left, y), new(l.Right, y));
-                g.DrawText(label, new(l.Right - 4 - label.Width, y - label.Height - 2));
+                g.DrawText(label, new(l.Right - 4 - label.Width, y - l.Top < 14 ? y + 2 : y - label.Height - 2));
             }
         }
         foreach (var s in _chart.Series)

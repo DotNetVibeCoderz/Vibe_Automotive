@@ -62,6 +62,7 @@ dotnet run --project apps/Automotive.Net.Operations         # http://localhost:5
 | [Guides](docs/en/guides.md) | Real hardware, safety, AI, storage, plugins |
 | [Command line](docs/en/cli.md) | All commands |
 | [Migration](docs/en/migration.md) | Versions, design names, breaking changes |
+| [Marketing kit](docs/marketing/README.md) | Images, screenshots with captions, announcement texts |
 | [API reference](docs/api/README.md) | Public types and members |
 
 [Plan](PLAN.md) | [Progress](Progress.md) | [Changelog](CHANGELOG.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md)

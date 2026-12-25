@@ -112,5 +112,8 @@ public class SimulationTests
         Assert.Contains("&lt;test&gt;", svg);
         Assert.Equal([0, 20, 40, 60, 80, 100], ChartLayout.Ticks(0, 100, 5));
         SvgChart.Render(new("Empty", "", "", [new("none", [], [])])); // no data must not fail
+        // A limit at the top of the plot keeps its name inside the picture.
+        var limited = SvgChart.Render(new("Power", "", "", [new("Power", [0, 1], [0, 80])]) { References = [new("Limit", 100)] });
+        Assert.True(double.Parse(System.Text.RegularExpressions.Regex.Match(limited, "y=\"([0-9.]+)\"[^>]*>Limit<").Groups[1].Value, System.Globalization.CultureInfo.InvariantCulture) > 14);
     }
 }

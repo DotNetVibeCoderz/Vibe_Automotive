@@ -62,6 +62,7 @@ dotnet run --project apps/Automotive.Net.Operations         # http://localhost:5
 | [Panduan](docs/id/guides.md) | Perangkat nyata, keselamatan, AI, penyimpanan, plugin |
 | [Baris perintah](docs/id/cli.md) | Semua perintah |
 | [Migrasi](docs/id/migration.md) | Versi, nama pada desain, perubahan |
+| [Materi publikasi](docs/marketing/README.id.md) | Gambar, tangkapan layar dengan keterangan, naskah pengumuman |
 | [Referensi API](docs/api/README.md) | Tipe dan anggota publik (Inggris) |
 
 [Rencana](PLAN.md) | [Progres](Progress.md) | [Catatan perubahan](CHANGELOG.md) | [Kontribusi](CONTRIBUTING.md) | [Keamanan](SECURITY.md)
