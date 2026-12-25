@@ -7,7 +7,8 @@ namespace Automotive.Net.Adapters.IoTCom;
 
 /// <summary>Diagnostic link over CAN: OBD-II and UDS on ISO-TP, through any IoTCom.Net CAN interface.</summary>
 /// <param name="simulated">True when no physical vehicle is attached to the bus.</param>
-public sealed class IoTComDiagnosticLink(ICanBus bus, bool simulated, string description, uint requestId = 0x7E0, uint responseId = 0x7E8) : IDiagnosticLink
+/// <param name="responseTimeout">Longest wait for an answer; 500 ms by default. Some vehicles need more.</param>
+public sealed class IoTComDiagnosticLink(ICanBus bus, bool simulated, string description, uint requestId = 0x7E0, uint responseId = 0x7E8, TimeSpan? responseTimeout = null) : IDiagnosticLink
 {
     private ObdClient? _obd;
     private UdsClient? _uds;
@@ -21,10 +22,10 @@ public sealed class IoTComDiagnosticLink(ICanBus bus, bool simulated, string des
     {
         if (_obd is not null) return;
         // The caller's safety policy decides about clearing codes, so the client itself is not read-only.
-        var obd = ObdClient.Create(bus, o => { o.EcuRequestId = requestId; o.ResponseId = responseId; o.ReadOnly = false; });
+        var obd = ObdClient.Create(bus, o => { o.EcuRequestId = requestId; o.ResponseId = responseId; o.ReadOnly = false; if (responseTimeout is { } t) o.Timeout = t; });
         await obd.ConnectAsync(cancellationToken).ConfigureAwait(false);
         _obd = obd;
-        _uds = UdsClient.Create(bus, o => { o.RequestId = requestId; o.ResponseId = responseId; });
+        _uds = UdsClient.Create(bus, o => { o.RequestId = requestId; o.ResponseId = responseId; if (responseTimeout is { } t) o.P2 = t; });
         await _uds.ConnectAsync(cancellationToken).ConfigureAwait(false);
     }
 
@@ -90,7 +91,8 @@ public sealed class VirtualCanVehicle : IAsyncDisposable
         ecu.Vehicle.WarmUp();
         foreach (var c in codes ?? []) ecu.SetDtc(Dtc.Parse(c.Code.Code, c.State == DtcState.Pending ? DtcStatus.Pending : DtcStatus.Confirmed));
         await ecu.StartAsync(cancellationToken).ConfigureAwait(false);
-        return new(ecu, new IoTComDiagnosticLink(testerNode, true, "Virtual CAN bus (IoTCom.Net, ISO-TP)"), [testerNode, ecuNode]);
+        // The virtual ECU shares the thread pool with the application, so a busy computer can delay it.
+        return new(ecu, new IoTComDiagnosticLink(testerNode, true, "Virtual CAN bus (IoTCom.Net, ISO-TP)", responseTimeout: TimeSpan.FromSeconds(10)), [testerNode, ecuNode]);
     }
 
     public async ValueTask DisposeAsync()
