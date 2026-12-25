@@ -16,11 +16,10 @@ The roadmap follows `solution-design.md` section 17. [Progress.md](Progress.md) 
 
 ## Before 1.0
 
-1. Publish the packages to nuget.org.
-2. Test diagnostics with a real CAN interface and a stationary vehicle.
-3. Open the desktop gallery on Linux and macOS. The kernels, tests and web applications already run there in CI.
-4. Validate the simulation and battery models against measured data.
-5. Get API feedback, then freeze the public API.
+1. Test diagnostics with a real CAN interface and a stationary vehicle.
+2. Open the desktop gallery on Linux and macOS. The kernels, tests and web applications already run there in CI.
+3. Validate the simulation and battery models against measured data.
+4. Get API feedback, then freeze the public API.
 
 ## Later
 

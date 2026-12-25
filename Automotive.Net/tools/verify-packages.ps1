@@ -14,11 +14,11 @@ try {
   <packageSources><clear /><add key="nuget.org" value="https://api.nuget.org/v3/index.json" /><add key="packed" value="$packages" /></packageSources>
   <packageSourceMapping>
     <packageSource key="nuget.org"><package pattern="*" /></packageSource>
-    <packageSource key="packed"><package pattern="Automotive.Net" /><package pattern="Automotive.Net.*" /></packageSource>
+    <packageSource key="packed"><package pattern="Gravicode.Automotive.Net" /><package pattern="Gravicode.Automotive.Net.*" /></packageSource>
   </packageSourceMapping>
 </configuration>
 "@ | Set-Content nuget.config
-    $templates = (Get-ChildItem $packages -Filter 'Automotive.Net.Templates.*.nupkg').FullName
+    $templates = (Get-ChildItem $packages -Filter 'Gravicode.Automotive.Net.Templates.*.nupkg').FullName
     dotnet new install $templates --debug:custom-hive "$work/hive" | Out-Null; Assert-Success 'Template installation'
     foreach ($kind in 'console', 'api', 'blazor', 'avalonia') {
         dotnet new "automotive-$kind" -n "Try$kind" --debug:custom-hive "$work/hive" | Out-Null; Assert-Success "Template $kind"
@@ -26,7 +26,7 @@ try {
     }
     Push-Location Tryconsole; $text = dotnet run --no-build | Out-String; Assert-Success 'Console template'; Pop-Location
     if ($text -notmatch 'P0301') { throw 'The console template did not find the simulated fault.' }
-    dotnet tool install Automotive.Net.Cli --tool-path "$work/tool" --configfile nuget.config --prerelease; Assert-Success 'Tool installation'
+    dotnet tool install Gravicode.Automotive.Net.Cli --tool-path "$work/tool" --configfile nuget.config --prerelease; Assert-Success 'Tool installation'
     & "$work/tool/automotive" run lane-change; Assert-Success 'Command line tool'
     Write-Output 'All packages work from a new project.'
 }

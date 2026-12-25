@@ -12,10 +12,10 @@ Until 1.0 a minor version (0.x) may change the API. The changelog lists each bre
 
 | Design | Now |
 |---|---|
-| `Automotive.Net.Intelligence.*` | `Automotive.Net.AI`, `AI.Forecasting`, `AI.Vision`, `AI.RL` |
-| `Automotive.Net.Simulation.Chrono` | `Automotive.Net.Adapters.Chrono` |
-| Other integrations with external libraries | `Automotive.Net.Adapters.*` |
-| Sub-packages such as `EV.Battery` or `Workshop.WorkOrders` | Types in the parent package, such as `Automotive.Net.EV` |
+| `Automotive.Net.Intelligence.*` | `Gravicode.Automotive.Net.AI`, `AI.Forecasting`, `AI.Vision`, `AI.RL` |
+| `Automotive.Net.Simulation.Chrono` | `Gravicode.Automotive.Net.Adapters.Chrono` |
+| Other integrations with external libraries | `Gravicode.Automotive.Net.Adapters.*` |
+| Sub-packages such as `EV.Battery` or `Workshop.WorkOrders` | Types in the parent package, such as `Gravicode.Automotive.Net.EV` |
 
 ## Saved data
 

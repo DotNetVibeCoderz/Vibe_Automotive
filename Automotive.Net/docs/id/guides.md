@@ -153,7 +153,7 @@ search.Add(new("WO-17", "Engine shakes at idle", "Replaced ignition coil 1"));
 foreach (CaseMatch match in search.Find("the engine is shaking")) Console.WriteLine($"{match.Case.Resolution} ({match.Similarity:P0})");
 ```
 
-Pencarian bawaan membandingkan ejaan dan bekerja offline. Untuk mencocokkan makna antarbahasa, berikan `SentenceEmbedder.Load()` dari `Automotive.Net.Adapters.HFNet`. Model sekitar 470 MB diunduh sekali. Frasa pendek tetap bisa cocok dengan kasus yang salah, jadi tampilkan hasilnya sebagai saran.
+Pencarian bawaan membandingkan ejaan dan bekerja offline. Untuk mencocokkan makna antarbahasa, berikan `SentenceEmbedder.Load()` dari `Gravicode.Automotive.Net.Adapters.HFNet`. Model sekitar 470 MB diunduh sekali. Frasa pendek tetap bisa cocok dengan kasus yang salah, jadi tampilkan hasilnya sebagai saran.
 
 ## Memulai definisi dari CAD
 

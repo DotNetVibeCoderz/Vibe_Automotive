@@ -1,7 +1,7 @@
 # Baris perintah
 
 ```powershell
-dotnet tool install -g Automotive.Net.Cli
+dotnet tool install -g Gravicode.Automotive.Net.Cli
 automotive vehicles
 automotive simulate gravi-sedan-15 --test lane-change --speed 90 --csv run.csv
 automotive scan --fault Overheating --report report.html

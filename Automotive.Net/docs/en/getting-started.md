@@ -2,17 +2,10 @@
 
 ## Get the packages
 
-The packages are not on nuget.org yet. Build them and add the folder as a source:
+Add `Gravicode.Automotive.Net` to a .NET 10 project, or create one from a template:
 
 ```powershell
-dotnet pack Automotive.Net.slnx -c Release
-dotnet nuget add source "$PWD/artifacts/packages" -n automotive-local
-```
-
-Then add `Automotive.Net` to a .NET 10 project, or create one from a template:
-
-```powershell
-dotnet new install Automotive.Net.Templates
+dotnet new install Gravicode.Automotive.Net.Templates
 dotnet new automotive-console  -n VehicleStudy
 dotnet new automotive-api      -n DiagnosticsApi
 dotnet new automotive-blazor   -n VehicleLab

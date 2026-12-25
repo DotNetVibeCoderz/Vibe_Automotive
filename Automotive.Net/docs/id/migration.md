@@ -12,10 +12,10 @@ Sebelum 1.0, versi minor (0.x) dapat mengubah API. Catatan perubahan memuat seti
 
 | Desain | Sekarang |
 |---|---|
-| `Automotive.Net.Intelligence.*` | `Automotive.Net.AI`, `AI.Forecasting`, `AI.Vision`, `AI.RL` |
-| `Automotive.Net.Simulation.Chrono` | `Automotive.Net.Adapters.Chrono` |
-| Integrasi lain dengan pustaka eksternal | `Automotive.Net.Adapters.*` |
-| Subpaket seperti `EV.Battery` atau `Workshop.WorkOrders` | Tipe di paket induknya, misalnya `Automotive.Net.EV` |
+| `Automotive.Net.Intelligence.*` | `Gravicode.Automotive.Net.AI`, `AI.Forecasting`, `AI.Vision`, `AI.RL` |
+| `Automotive.Net.Simulation.Chrono` | `Gravicode.Automotive.Net.Adapters.Chrono` |
+| Integrasi lain dengan pustaka eksternal | `Gravicode.Automotive.Net.Adapters.*` |
+| Subpaket seperti `EV.Battery` atau `Workshop.WorkOrders` | Tipe di paket induknya, misalnya `Gravicode.Automotive.Net.EV` |
 
 ## Data tersimpan
 

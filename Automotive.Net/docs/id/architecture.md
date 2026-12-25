@@ -10,7 +10,7 @@ flowchart TD
 ## Aturan
 
 - Foundation tidak bergantung pada modul lain. Engineering tidak mengenal dealer atau bengkel.
-- Pustaka eksternal hanya ada di `Automotive.Net.Adapters.*`. Aplikasi memilih implementasi yang diperlukan.
+- Pustaka eksternal hanya ada di `Gravicode.Automotive.Net.Adapters.*`. Aplikasi memilih implementasi yang diperlukan.
 - `VehicleDefinition` adalah rancangan. `VehicleInstance` adalah satu kendaraan fisik dengan VIN dan riwayat.
 - Modul bekerja sama lewat identifier dan domain event. Outbox mengirim event setelah aplikasi dimulai ulang, dan penerima mengabaikan duplikat.
 - Setiap kontrak perangkat keras memiliki simulator.
@@ -20,7 +20,7 @@ Satuan selalu jelas: besaran seperti `Mass` dan `Length` membawa satuannya, dan 
 
 ## Kernel Rust
 
-`Automotive.Net.Native` memuat versi Rust untuk hitungan rainflow, dekode CAN massal, dan downsampling di Windows x64. Sistem lain memakai versi C# dengan hasil yang sama. `build-native.ps1` membangun pustakanya, dan `AUTOMOTIVE_NATIVE=0` mematikannya.
+`Gravicode.Automotive.Net.Native` memuat versi Rust untuk hitungan rainflow, dekode CAN massal, dan downsampling di Windows x64, Linux x64, dan macOS. Sistem lain memakai versi C# dengan hasil yang sama. `build-native.ps1` membangun pustakanya, dan `AUTOMOTIVE_NATIVE=0` mematikannya.
 
 ## Patokan performa
 

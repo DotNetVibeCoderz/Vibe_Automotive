@@ -153,7 +153,7 @@ search.Add(new("WO-17", "Engine shakes at idle", "Replaced ignition coil 1"));
 foreach (CaseMatch match in search.Find("the engine is shaking")) Console.WriteLine($"{match.Case.Resolution} ({match.Similarity:P0})");
 ```
 
-The default search compares spelling and works offline. For meaning across languages, pass `SentenceEmbedder.Load()` from `Automotive.Net.Adapters.HFNet`. It downloads a model of about 470 MB once. Short phrases can still match the wrong case, so show the results as suggestions.
+The default search compares spelling and works offline. For meaning across languages, pass `SentenceEmbedder.Load()` from `Gravicode.Automotive.Net.Adapters.HFNet`. It downloads a model of about 470 MB once. Short phrases can still match the wrong case, so show the results as suggestions.
 
 ## Start a definition from CAD
 

@@ -10,7 +10,7 @@ flowchart TD
 ## Rules
 
 - Foundation depends on no other module. Engineering does not know dealers or workshops.
-- External libraries appear only in `Automotive.Net.Adapters.*`. An application chooses the implementations it needs.
+- External libraries appear only in `Gravicode.Automotive.Net.Adapters.*`. An application chooses the implementations it needs.
 - `VehicleDefinition` is a design. `VehicleInstance` is one physical vehicle with a VIN and history.
 - Modules cooperate through identifiers and domain events. The outbox delivers events after a restart, and the receiver ignores duplicates.
 - Every hardware contract has a simulator.
@@ -20,7 +20,7 @@ Units are explicit: quantities such as `Mass` and `Length` carry their unit, and
 
 ## Rust kernels
 
-`Automotive.Net.Native` contains Rust versions of rainflow counting, bulk CAN decoding and downsampling for Windows x64. Other systems use the C# versions with the same results. `build-native.ps1` builds the library, and `AUTOMOTIVE_NATIVE=0` turns it off.
+`Gravicode.Automotive.Net.Native` contains Rust versions of rainflow counting, bulk CAN decoding and downsampling for Windows x64, Linux x64 and macOS. Other systems use the C# versions with the same results. `build-native.ps1` builds the library, and `AUTOMOTIVE_NATIVE=0` turns it off.
 
 ## Performance baseline
 

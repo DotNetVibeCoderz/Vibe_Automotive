@@ -5,6 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Automotive.Net" Version="AUTOMOTIVE_VERSION" />
+    <PackageReference Include="Gravicode.Automotive.Net" Version="AUTOMOTIVE_VERSION" />
   </ItemGroup>
 </Project>

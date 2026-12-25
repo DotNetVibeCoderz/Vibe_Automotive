@@ -2,17 +2,10 @@
 
 ## Mendapatkan paket
 
-Paket belum tersedia di nuget.org. Bangun paketnya, lalu tambahkan foldernya sebagai sumber:
+Tambahkan `Gravicode.Automotive.Net` ke proyek .NET 10, atau buat proyek dari template:
 
 ```powershell
-dotnet pack Automotive.Net.slnx -c Release
-dotnet nuget add source "$PWD/artifacts/packages" -n automotive-local
-```
-
-Setelah itu tambahkan `Automotive.Net` ke proyek .NET 10, atau buat proyek dari template:
-
-```powershell
-dotnet new install Automotive.Net.Templates
+dotnet new install Gravicode.Automotive.Net.Templates
 dotnet new automotive-console  -n VehicleStudy
 dotnet new automotive-api      -n DiagnosticsApi
 dotnet new automotive-blazor   -n VehicleLab
