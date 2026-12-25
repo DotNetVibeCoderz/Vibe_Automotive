@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (not published yet)
+## 0.3.0 (25 December 2026)
 
 - Route planning follows one-way streets. `RoutePlanner` uses the distance of each direction, and `RoadNetwork` reads the direction from a `oneway` column.
 - **Changed:** a road file with a `oneway` column now gives other distances than in 0.2.0, and a stop that cannot be left again is refused.
