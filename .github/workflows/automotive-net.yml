@@ -132,4 +132,18 @@ jobs:
           NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
           test -n "$NUGET_API_KEY" || { echo "The NUGET_API_KEY secret is not set."; exit 1; }
-          dotnet nuget push "packages/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
+          # --skip-duplicate hides every 409 answer, also a reserved package ID, so the reason is read here.
+          # Only a version that nuget.org already serves counts as a duplicate.
+          failed=0
+          for file in packages/*.nupkg; do
+            if output=$(dotnet nuget push "$file" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" 2>&1); then
+              echo "Published $(basename "$file")"; continue
+            fi
+            id=$(unzip -p "$file" '*.nuspec' | sed -n 's:.*<id>\(.*\)</id>.*:\1:p' | head -1 | tr '[:upper:]' '[:lower:]')
+            version=$(unzip -p "$file" '*.nuspec' | sed -n 's:.*<version>\(.*\)</version>.*:\1:p' | head -1)
+            if curl -sf "https://api.nuget.org/v3-flatcontainer/$id/index.json" | grep -qF "\"$version\""; then
+              echo "Already on nuget.org: $id $version"; continue
+            fi
+            echo "::error::$id $version was not published"; echo "$output"; failed=1
+          done
+          exit $failed
