@@ -125,7 +125,7 @@ var road = ElevationRoad.FromPath("elevation.tif", [depot, stops[0].Position]);
 var run = new SimulationRunner().Run(VehicleScenario.Cruise(VehicleCatalog.Truck, 50) with { Road = road });
 ```
 
-`RoutePlanner` menganggap jarak sama di kedua arah, jadi jalan satu arah tidak diperhitungkan. Tempat yang lebih dari 1 km dari jalan dianggap tidak terjangkau; ubah dengan `maxSnapKm`.
+`RoutePlanner` meminta jarak untuk setiap arah, jadi jalan satu arah ikut dihitung. `RoadNetwork` membacanya dari kolom bernama `oneway`, seperti di OpenStreetMap; isi `oneWayColumn` untuk nama lain. Tempat yang lebih dari 1 km dari jalan dianggap tidak terjangkau; ubah dengan `maxSnapKm`.
 
 ## Memantau pengemudi yang lelah
 
@@ -176,7 +176,18 @@ Bentuk CAD hanya memberi panjang, lebar, dan tinggi. Jarak sumbu roda, lebar jej
 dotnet run --project apps/Automotive.Net.Operations      # http://localhost:5220
 ```
 
-Pengaturannya ada di `appsettings.json`: `Areas` memilih aplikasi untuk host ini, misalnya hanya `factory`; `Database` menentukan berkasnya; `SampleData` mengisi database kosong. **Belum ada fitur masuk**, jadi aplikasi hanya melayani localhost. Tambahkan autentikasi sebelum membukanya ke jaringan.
+Pengaturannya ada di `appsettings.json`: `Areas` memilih aplikasi untuk host ini, misalnya hanya `factory`; `Database` menentukan berkasnya; `SampleData` mengisi database kosong.
+
+### Akun
+
+Saat pertama dijalankan, konsol menampilkan kode penyiapan. Buka `/setup`, masukkan kodenya, lalu buat akun pertama. Akun ini adalah manajer: dapat memakai semua area dan menambahkan orang lain di halaman Pengguna.
+
+- Setiap orang mendapat akses ke bengkel, pabrik, armada, atau semuanya. Namanya tercatat di riwayat perintah kerja dan unit.
+- Penggantian kata sandi, penghapusan pengguna, dan pencabutan akses juga berlaku di halaman yang sedang terbuka.
+- Setelah lima kali salah kata sandi, akun dijeda lima menit.
+- `SetupCode` menetapkan kode penyiapan untuk instalasi otomatis.
+
+Kata sandi disimpan sebagai hash di berkas SQLite yang sama. Aplikasi melayani localhost lewat HTTP. Sebelum membukanya ke jaringan, pasang di belakang HTTPS, karena tanpa itu kata sandi dan sesi dikirim tanpa enkripsi.
 
 ## Menambah contoh ke galeri
 

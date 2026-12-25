@@ -42,9 +42,9 @@ Nama paket diawali `Gravicode.`, namespace diawali `Automotive.Net`. Templat pro
 
 - **Modul domain** dalam 30 paket tanpa dependensi pihak ketiga. `Gravicode.Automotive.Net` memuat semuanya.
 - **Adaptor** dalam 16 paket untuk CAN dan UDS, Chrono, CAD, ROS 2, SQLite, 3D, grafik, peta, visi komputer, reinforcement learning, model kalimat, numerik, dan Claude.
-- **Dua galeri** dengan 41 contoh yang sama: web (Blazor dan Three.js) dan desktop (Avalonia dan ThreeNet). Setiap contoh menampilkan kode yang menghasilkan hasilnya.
+- **Dua galeri** dengan 44 contoh yang sama: web (Blazor dan Three.js) dan desktop (Avalonia dan ThreeNet). Setiap contoh menampilkan kode yang menghasilkan hasilnya.
 - **Alat baris perintah** `automotive` dan empat template `dotnet new`.
-- **Aplikasi operasional** untuk bengkel, pabrik, dan armada, dengan data dalam satu berkas SQLite.
+- **Aplikasi operasional** untuk bengkel, pabrik, dan armada, dengan akun dan data dalam satu berkas SQLite.
 - **Simulator untuk semua perangkat keras**: kendaraan virtual, bus CAN virtual, dan tautan robot simulasi.
 
 | Web | Desktop |

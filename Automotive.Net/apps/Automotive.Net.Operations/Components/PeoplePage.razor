@@ -1,0 +1,59 @@
+@page "/people"
+@inherits DeskPage
+@inject People People
+<PageTitle>@W.T("People", "Pengguna")</PageTitle>
+@if (!Available) { <NoAccess />; return; }
+<h1>@W.T("People", "Pengguna")</h1>
+<Messages Problem="@Problem" Done="@Done" />
+<form class="entry" @onsubmit="Add">
+    <label>@W.T("Name", "Nama") <input @bind="_name" maxlength="60" autocomplete="off" /></label>
+    <label>@W.T("User name", "Nama pengguna") <input @bind="_user" maxlength="40" autocomplete="off" autocapitalize="none" /></label>
+    <label>@W.T("First password", "Kata sandi awal") <input type="password" @bind="_password" autocomplete="new-password" /></label>
+    <label>@W.T("Access", "Akses") <select @bind="_role">@foreach (string r in Roles) { <option value="@r">@AreaName(r)</option> }</select></label>
+    <button class="main" disabled="@Busy">@W.T("Add person", "Tambah pengguna")</button>
+</form>
+<div class="scroll"><table>
+    <thead><tr><th scope="col">@W.T("Name", "Nama")</th><th scope="col">@W.T("Access", "Akses")</th><th scope="col">@W.T("New password", "Kata sandi baru")</th><th scope="col"><span class="hidden">@W.T("Remove", "Hapus")</span></th></tr></thead>
+    <tbody>
+        @foreach (var a in People.All)
+        {
+            <tr @key="a.Id">
+                <th scope="row">@a.Name<br /><span class="note">@a.Id</span></th>
+                <td><div class="checks">@foreach (string r in Roles)
+                    {
+                        <label @key="(r, _shown)"><input type="checkbox" checked="@a.Roles.Contains(r)" disabled="@Busy" @onchange="e => Set(a, r, e.Value is true)" /> @AreaName(r)</label>
+                    }</div></td>
+                <td><form class="inline" @onsubmit="() => Reset(a)"><label><span class="hidden">@W.T("New password for", "Kata sandi baru untuk") @a.Name</span><input type="password" autocomplete="new-password" value="@_resets.GetValueOrDefault(a.Id)" @onchange="e => _resets[a.Id] = e.Value as string ?? string.Empty" /></label><button disabled="@Busy">@W.T("Set", "Atur")</button></form></td>
+                <td>@if (a.Id != Account!.Id) { <button disabled="@Busy" @onclick="() => Remove(a)">@(_removing == a.Id ? W.T("Remove for good", "Hapus permanen") : W.T("Remove", "Hapus"))</button> }</td>
+            </tr>
+        }
+    </tbody>
+</table></div>
+
+@code {
+    private static readonly string[] Roles = [Automotive.Net.Operations.Account.Manager, .. Automotive.Net.Operations.Areas.Known];
+    private readonly Dictionary<string, string> _resets = [];
+    private string _name = "", _user = "", _password = "", _role = "workshop";
+    private string? _removing;
+    private int _shown;
+
+    protected override string Area => Automotive.Net.Operations.Account.Manager;
+    protected override bool Exists => true;
+    protected override Task LoadAsync() => Task.CompletedTask;
+
+    private Task Add() => Try(async () => { await People.CreateAsync(_user, _name, _password, [_role]); _name = _user = _password = ""; }, W.T("Person added.", "Pengguna ditambahkan."));
+    private async Task Set(Account a, string role, bool on)
+    {
+        await Try(() => People.SetRolesAsync(a.Id, on ? [.. a.Roles, role] : [.. a.Roles.Where(r => r != role)]), W.T("Access changed.", "Akses diubah."));
+        _shown++; // a refused change must not leave the box ticked
+    }
+
+    private Task Reset(Account a) => Try(async () => { await People.SetPasswordAsync(a.Id, _resets.GetValueOrDefault(a.Id, "")); _resets.Remove(a.Id); }, W.T("Password set. The person signs in again.", "Kata sandi diatur. Pengguna perlu masuk lagi."));
+
+    private Task Remove(Account a)
+    {
+        if (_removing != a.Id) { _removing = a.Id; return Task.CompletedTask; }
+        _removing = null;
+        return Try(() => People.RemoveAsync(a.Id), W.T("Person removed.", "Pengguna dihapus."));
+    }
+}

@@ -50,7 +50,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cargo test --release --manifest-path native/automotive-native/Cargo.toml
       - name: Build
         run: |
@@ -61,12 +61,12 @@ jobs:
             New-Item -ItemType Directory -Force "native-out/$rid" | Out-Null
             Copy-Item "src/Foundation/Automotive.Net.Native/runtimes/$rid/native/*" "native-out/$rid"
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: native-${{ matrix.name }}
           path: Automotive.Net/native-out
           if-no-files-found: error
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: Automotive.Net/global.json
       - run: dotnet build Automotive.Net.slnx -c Release
@@ -84,7 +84,7 @@ jobs:
       - name: Web gallery answers
         run: ./tools/check-web.ps1 -Project Automotive.Net.Gallery.Web -Paths '/,/sample/lane-change,/js/viewer.js,/_framework/blazor.web.js'
       - name: Operations application answers
-        run: ./tools/check-web.ps1 -Project Automotive.Net.Operations -Paths '/workshop,/factory,/fleet'
+        run: ./tools/check-web.ps1 -Project Automotive.Net.Operations -Paths '/workshop,/factory,/fleet,/people,/account' -SetupCode ([guid]::NewGuid().ToString())
         env:
           Operations__Database: ':memory:'
 
@@ -93,8 +93,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: Automotive.Net/global.json
       - uses: ./.github/actions/native-libraries
@@ -104,7 +104,7 @@ jobs:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
       - name: Use the packages from a new project
         run: ./tools/verify-packages.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: automotive-net-packages
           path: Automotive.Net/artifacts/packages/*.nupkg
@@ -120,10 +120,10 @@ jobs:
         shell: bash
         working-directory: .
     steps:
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: automotive-net-packages
           path: packages

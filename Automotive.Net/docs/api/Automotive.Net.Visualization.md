@@ -35,6 +35,7 @@ Pixel layout shared by all renderers, so a chart looks the same everywhere.
 | `double MapX(double x)` |  |
 | `double MapY(double y)` |  |
 | `double[] Ticks(double min, double max, int target)` | Round tick values (1, 2 or 5 times a power of ten) that cover the range. |
+| `double ReferenceLabelY(double lineY, double plotTop)` | Baseline of the name of a horizontal reference line: above the line, or below it where the plot has no room above. |
 | `string Label(double v, IReadOnlyList<double> ticks)` |  |
 
 ## ChartModel

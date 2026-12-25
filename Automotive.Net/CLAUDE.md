@@ -25,7 +25,7 @@ dotnet test tests/<Project> --filter "FullyQualifiedName~ClassName.MethodName"
 $env:AUTOMOTIVE_NATIVE = '0'                                 # run without the Rust kernels
 dotnet run --project apps/Automotive.Net.Gallery.Web         # http://localhost:5210
 dotnet run --project apps/Automotive.Net.Gallery.Desktop -- --check   # opens every sample; also --sample, --theme, --lang, --screenshot
-dotnet run --project apps/Automotive.Net.Operations          # http://localhost:5220, no sign-in, localhost only
+dotnet run --project apps/Automotive.Net.Operations          # http://localhost:5220, accounts, setup code in the console
 dotnet run --project tools/Automotive.Net.ApiDocs -- docs/api         # regenerate the API reference
 ./pack.ps1; ./tools/verify-packages.ps1                      # pack to artifacts/packages, then build new projects from it
 ./build-native.ps1                                           # Rust kernels

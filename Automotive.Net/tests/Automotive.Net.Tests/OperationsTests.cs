@@ -142,6 +142,30 @@ public class OperationsTests
     }
 
     [Fact]
+    public void Routes_use_the_distance_of_each_direction()
+    {
+        // Stops on a ring road that is open clockwise only; the best route visits them in ring order.
+        var depot = new GeoPoint(0, 0);
+        List<Stop> stops = [.. new[] { 5, 2, 7, 1, 4, 6, 3 }.Select(i => new Stop($"S{i}", new(0, i), 10))];
+        double Clockwise(GeoPoint a, GeoPoint b) => (b.Longitude - a.Longitude + 8) % 8;
+        var plan = RoutePlanner.Plan(depot, stops, 1000, Clockwise);
+        Assert.Equal(["S1", "S2", "S3", "S4", "S5", "S6", "S7"], Assert.Single(plan.Routes).Stops.Select(s => s.Id));
+        Assert.Equal(8, plan.TotalKm, 1e-9);
+        // A stop that can be entered but not left has no route.
+        Assert.Throws<ArgumentException>(() => RoutePlanner.Plan(depot, stops, 1000, (a, b) => a.Longitude == 7 ? double.PositiveInfinity : Clockwise(a, b)));
+
+        // With random distances the reported length must equal the driven length.
+        var random = new Random(3); var km = new Dictionary<(GeoPoint, GeoPoint), double>();
+        double Any(GeoPoint a, GeoPoint b) => km.TryGetValue((a, b), out double d) ? d : km[(a, b)] = 1 + random.NextDouble() * 9;
+        foreach (var r in RoutePlanner.Plan(depot, stops, 40, Any).Routes)
+        {
+            GeoPoint[] path = [depot, .. r.Stops.Select(s => s.Position), depot];
+            Assert.Equal(path.Zip(path.Skip(1), Any).Sum(), r.DistanceKm, 1e-9);
+            Assert.True(r.DistanceKm <= r.Stops.Sum(s => Any(depot, s.Position) + Any(s.Position, depot)) + 1e-9);
+        }
+    }
+
+    [Fact]
     public void Maintenance_is_due_by_distance_or_date()
     {
         var car = new VehicleInstance { Id = "v", DefinitionId = "sedan", Vin = Vin.Create("MHK", "GR15S", 2026, "J000123"), OdometerKm = 19_500, BuiltOn = new(2025, 1, 1) };

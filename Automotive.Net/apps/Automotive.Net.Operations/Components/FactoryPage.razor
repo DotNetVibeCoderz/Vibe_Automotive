@@ -1,7 +1,8 @@
 @page "/factory"
 @inherits DeskPage
 <PageTitle>@W.T("Factory", "Pabrik")</PageTitle>
-@if (!Available) { <NotFound />; return; }
+@if (!Exists) { <NotFound />; return; }
+@if (!Available) { <NoAccess />; return; }
 <h1>@W.T("Battery pack line", "Lini paket baterai")</h1>
 <Messages Problem="@Problem" Done="@Done" />
 <form class="entry" @onsubmit="Release">

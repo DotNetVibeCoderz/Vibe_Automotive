@@ -23,9 +23,7 @@ The roadmap follows `solution-design.md` section 17. [Progress.md](Progress.md) 
 
 ## Later
 
-- Sign-in and roles for the operations application, and synchronisation between sites through the outbox.
-- One-way streets in route planning.
+- Synchronisation of the operations application between sites through the outbox. First decide which site wins when two change the same order or stock.
 - Learned surface-defect models behind `IDefectDetector`; this needs labelled images.
-- Gallery samples for the 0.2.0 adapters.
 
 Created by Gravicode Studios, led by Kang Fadhil. Dibuat oleh Gravicode Studios dipimpin oleh Kang Fadhil.

@@ -1,7 +1,8 @@
 @page "/workshop"
 @inherits DeskPage
 <PageTitle>@W.T("Workshop", "Bengkel")</PageTitle>
-@if (!Available) { <NotFound />; return; }
+@if (!Exists) { <NotFound />; return; }
+@if (!Available) { <NoAccess />; return; }
 <h1>@W.T("Workshop", "Bengkel")</h1>
 <Messages Problem="@Problem" Done="@Done" />
 <form class="entry" @onsubmit="Open">

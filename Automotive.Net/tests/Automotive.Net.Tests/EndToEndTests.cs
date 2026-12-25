@@ -47,7 +47,8 @@ public class EndToEndTests
         Assert.Equal(0, stock.OnHand("GRV-IGN-1510"));
         Assert.Equal(order.Subtotal + order.Tax, order.Total);
         Assert.Single(await workshop.HistoryAsync(vehicle.Id));
-        Assert.Contains(vehicle.Vin.Value, ServiceReport.ToMarkdown(order, vehicle, definition, "id"));
+        string report = ServiceReport.ToMarkdown(order, vehicle, definition, "id");
+        Assert.Contains(vehicle.Vin.Value, report); Assert.DoesNotContain(order.Status.ToString(), report);
         Assert.Equal(["simulated", "scanned", "part", "completed", "scanned"], seen);
     }
 }

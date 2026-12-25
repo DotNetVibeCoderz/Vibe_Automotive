@@ -1,0 +1,24 @@
+@page "/sign-in"
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+@inject People People
+<PageTitle>@W.T("Sign in", "Masuk")</PageTitle>
+<h1>@W.T("Sign in", "Masuk")</h1>
+@if (!People.Any)
+{
+    <p>@W.T("There are no accounts yet.", "Belum ada akun.") <a href="/setup">@W.T("Create the first account", "Buat akun pertama")</a></p>
+    return;
+}
+<Messages Problem="@(Failed == 1 ? W.T("The user name or password is wrong. After five wrong attempts, wait five minutes.", "Nama pengguna atau kata sandi salah. Setelah lima kali salah, tunggu lima menit.") : null)" />
+<form class="account" method="post" action="/account/sign-in">
+    <AntiforgeryToken />
+    <input type="hidden" name="back" value="@Back" />
+    <label>@W.T("User name", "Nama pengguna") <input name="user" autocomplete="username" autocapitalize="none" required autofocus /></label>
+    <label>@W.T("Password", "Kata sandi") <input name="password" type="password" autocomplete="current-password" required /></label>
+    <button class="main">@W.T("Sign in", "Masuk")</button>
+</form>
+@code {
+    [CascadingParameter] private Words W { get; set; } = default!;
+    [SupplyParameterFromQuery] private string? Back { get; set; }
+    [SupplyParameterFromQuery] private int Failed { get; set; }
+}

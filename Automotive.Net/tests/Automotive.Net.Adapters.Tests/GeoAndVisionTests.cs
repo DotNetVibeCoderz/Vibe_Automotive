@@ -44,6 +44,22 @@ public class GeoTests
     }
 
     [Fact]
+    public void One_way_streets_are_followed_in_their_direction()
+    {
+        // A square block: three sides are one-way, one of them drawn against its direction, and the west side is open both ways.
+        string file = Temp("block.geojson");
+        string Road(string mark, string line) => $$"""{"type":"Feature","properties":{"oneway":"{{mark}}"},"geometry":{"type":"LineString","coordinates":{{line}} } }""";
+        File.WriteAllText(file, $$"""{"type":"FeatureCollection","features":[{{Road("yes", "[[106.80,-6.20],[106.81,-6.20]]")}},{{Road("yes", "[[106.81,-6.20],[106.81,-6.19]]")}},{{Road("-1", "[[106.80,-6.19],[106.81,-6.19]]")}},{{Road("no", "[[106.80,-6.19],[106.80,-6.20]]")}}]}""");
+        var roads = RoadNetwork.Load(file);
+        GeoPoint a = new(-6.20, 106.80), b = new(-6.20, 106.81);
+        double side = a.DistanceKm(b);
+        Assert.Equal(side, roads.DistanceKm(a, b), 0.02);
+        Assert.Equal(3 * side, roads.DistanceKm(b, a), 0.05);
+        Assert.Equal(4 * side, RoutePlanner.Plan(a, [new("b", b, 1)], 10, roads.DistanceKm).TotalKm, 0.05);
+        Assert.Throws<ArgumentException>(() => RoadNetwork.Load(file, oneWayColumn: "direction"));
+    }
+
+    [Fact]
     public void Elevation_map_gives_the_known_gradient()
     {
         // Height rises 5 m for every 100 m to the east, on a UTM grid with 10 m pixels.

@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (not published yet)
 
+- Route planning follows one-way streets. `RoutePlanner` uses the distance of each direction, and `RoadNetwork` reads the direction from a `oneway` column.
+- **Changed:** a road file with a `oneway` column now gives other distances than in 0.2.0, and a stop that cannot be left again is refused.
+- Accounts for the operations application, with access per area and a page to manage people.
+- Three new gallery samples: routes with one-way streets, tired driver and similar repairs.
+- The service report shows its status and hours in the chosen language.
 - The name of a limit line at the top of a chart is no longer cut off.
 
 ## 0.2.0 (25 December 2026)

@@ -1,0 +1,26 @@
+@page "/setup"
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+@inject People People
+<PageTitle>@W.T("First account", "Akun pertama")</PageTitle>
+<h1>@W.T("First account", "Akun pertama")</h1>
+@if (People.Any)
+{
+    <p>@W.T("The first account already exists.", "Akun pertama sudah ada.") <a href="/sign-in">@W.T("Sign in", "Masuk")</a></p>
+    return;
+}
+<p>@W.T("This account is a manager and can add the others.", "Akun ini adalah manajer dan dapat menambahkan akun lain.")</p>
+<Messages Problem="@(Problem switch { "code" => W.T("The setup code is wrong. It is in the log of this application.", "Kode penyiapan salah. Kodenya ada di log aplikasi ini."), null => null, _ => W.T("Check the user name and use a password with at least 10 characters.", "Periksa nama pengguna dan pakai kata sandi minimal 10 karakter.") })" />
+<form class="account" method="post" action="/account/setup">
+    <AntiforgeryToken />
+    <label>@W.T("Setup code", "Kode penyiapan") <input name="code" autocomplete="off" required /></label>
+    <p class="note">@W.T("The application writes it to its console when it starts.", "Aplikasi menuliskannya di konsol saat dijalankan.")</p>
+    <label>@W.T("Your name", "Nama Anda") <input name="name" autocomplete="name" maxlength="60" required /></label>
+    <label>@W.T("User name", "Nama pengguna") <input name="user" autocomplete="username" autocapitalize="none" maxlength="40" required /></label>
+    <label>@W.T("Password, at least 10 characters", "Kata sandi, minimal 10 karakter") <input name="password" type="password" autocomplete="new-password" minlength="@People.MinPassword" required /></label>
+    <button class="main">@W.T("Create account", "Buat akun")</button>
+</form>
+@code {
+    [CascadingParameter] private Words W { get; set; } = default!;
+    [SupplyParameterFromQuery] private string? Problem { get; set; }
+}
