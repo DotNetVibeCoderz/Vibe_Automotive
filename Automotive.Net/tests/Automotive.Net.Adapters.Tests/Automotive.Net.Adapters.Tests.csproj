@@ -8,6 +8,7 @@
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio" />
     <ProjectReference Include="..\..\src\Automotive.Net\Automotive.Net.csproj" />
+    <ProjectReference Include="..\..\apps\Automotive.Net.Operations\Automotive.Net.Operations.csproj" />
     <ProjectReference Include="..\..\src\Adapters\*\*.csproj" />
   </ItemGroup>
 </Project>
