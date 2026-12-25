@@ -10,7 +10,7 @@ Diagnostic link over CAN: OBD-II and UDS on ISO-TP, through any IoTCom.Net CAN i
 
 | Member | Description |
 |---|---|
-| `new IoTComDiagnosticLink(ICanBus bus, bool simulated, string description, uint requestId = 2016, uint responseId = 2024)` | Diagnostic link over CAN: OBD-II and UDS on ISO-TP, through any IoTCom.Net CAN interface. |
+| `new IoTComDiagnosticLink(ICanBus bus, bool simulated, string description, uint requestId = 2016, uint responseId = 2024, TimeSpan? responseTimeout = default)` | Diagnostic link over CAN: OBD-II and UDS on ISO-TP, through any IoTCom.Net CAN interface. |
 | `bool IsSimulated` |  |
 | `string Description` |  |
 | `ValueTask ConnectAsync(CancellationToken cancellationToken = default)` |  |
