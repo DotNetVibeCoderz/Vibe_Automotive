@@ -6,10 +6,10 @@
     <base href="/" />
     <link rel="icon" href="logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="@Assets["app.css"]" />
-    <HeadOutlet @rendermode="InteractiveServer" />
+    <HeadOutlet @rendermode="Mode" />
 </head>
 <body>
-    <Routes Language="@_language" @rendermode="InteractiveServer" />
+    <Routes Language="@_language" @rendermode="Mode" />
     <script src="@Assets["_framework/blazor.web.js"]"></script>
 </body>
 </html>
@@ -17,6 +17,8 @@
 @code {
     [CascadingParameter] private HttpContext Context { get; set; } = default!;
     private string _language = "en";
+    // Signing in writes a cookie, which needs an ordinary request and answer.
+    private IComponentRenderMode? Mode => Context.AcceptsInteractiveRouting() ? InteractiveServer : null;
 
     protected override void OnInitialized()
     {

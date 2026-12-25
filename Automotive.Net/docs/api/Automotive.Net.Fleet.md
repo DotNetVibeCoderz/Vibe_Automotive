@@ -84,7 +84,7 @@ Capacitated vehicle routing: Clarke–Wright savings followed by 2-opt on every 
 | Member | Description |
 |---|---|
 | `RoutePlan Plan(GeoPoint depot, IReadOnlyList<Stop> stops, double capacityKg, double detour = 1.3)` |  |
-| `RoutePlan Plan(GeoPoint depot, IReadOnlyList<Stop> stops, double capacityKg, Func<GeoPoint, GeoPoint, double> distanceKm)` | Plans with any distance, for example from a road network. The distance must be the same in both directions. |
+| `RoutePlan Plan(GeoPoint depot, IReadOnlyList<Stop> stops, double capacityKg, Func<GeoPoint, GeoPoint, double> distanceKm)` | Plans with any distance, for example from a road network. It may differ by direction, as with one-way streets. |
 
 ## Stop
 

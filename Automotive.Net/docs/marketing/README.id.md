@@ -127,7 +127,7 @@ dotnet new install Gravicode.Automotive.Net.Templates
 - Sudah terbukti pada kendaraan atau robot sungguhan. Belum ada uji dengan perangkat keras.
 - Hasilnya menggantikan pengukuran, uji tabrak, atau alat bersertifikat.
 - Pemantau perhatian adalah sistem keselamatan. Pengujiannya memakai data buatan dan satu foto.
-- Aplikasi operasional siap dibuka ke internet. Aplikasi itu belum punya login.
+- Aplikasi operasional siap dibuka ke internet. Versi 0.2.0 belum punya login; versi sesudahnya perlu dipasang di belakang HTTPS.
 
 Ilustrasinya dibuat dengan GPT Image. Judulnya ditambahkan kemudian dengan font proyek. Sebutkan hal ini jika platform meminta label untuk gambar buatan AI.
 

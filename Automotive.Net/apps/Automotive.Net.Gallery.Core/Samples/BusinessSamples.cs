@@ -19,12 +19,19 @@ internal static class BusinessSamples
         new("routes", Workspace.Fleet, L("Plan delivery routes", "Rencanakan rute pengiriman"),
             L("Groups stops into routes that respect the load limit, then shortens each route.", "Mengelompokkan titik antar menjadi rute sesuai batas muatan, lalu memperpendek setiap rute."),
             [new NumberParameter("stops", L("Stops", "Titik antar"), 5, 40, 1, 20), new NumberParameter("capacity", L("Load limit", "Batas muatan"), 800, 4000, 100, 1500, "kg")], Sync(Routes)),
+        new("one-way-streets", Workspace.Fleet, L("Routes with one-way streets", "Rute dengan jalan satu arah"),
+            L("Plans a delivery round in a city grid where a share of the streets is open in one direction.", "Merencanakan putaran antar di kota berpetak yang sebagian jalannya hanya satu arah."),
+            [new NumberParameter("stops", L("Stops", "Titik antar"), 3, 20, 1, 8), new NumberParameter("oneWay", L("One-way streets", "Jalan satu arah"), 0, 100, 10, 50, "%")], Sync(OneWay)),
         new("maintenance-plan", Workspace.Fleet, L("Maintenance plan", "Rencana perawatan"),
             L("Predicts when each service is due from distance and time.", "Memperkirakan jadwal tiap servis berdasarkan jarak dan waktu."),
             [new NumberParameter("odometer", L("Odometer", "Odometer"), 5000, 150000, 1000, 48000, "km"), new NumberParameter("kmPerDay", L("Distance per day", "Jarak per hari"), 10, 400, 10, 90, "km")], Sync(Maintenance)),
         new("driver-score", Workspace.Fleet, L("Trips and driver score", "Perjalanan dan skor pengemudi"),
             L("Splits telematics data into trips and scores harsh driving, speeding and idling.", "Membagi data telematika menjadi perjalanan, lalu menilai berkendara kasar, ngebut, dan mesin menyala diam."),
             [new NumberParameter("harsh", L("Harsh events", "Kejadian kasar"), 0, 12, 1, 3), new NumberParameter("limit", L("Speed limit", "Batas kecepatan"), 40, 120, 5, 80, "km/h")], Sync(Driver)),
+
+        new("driver-attention", Workspace.Fleet, L("Tired driver", "Pengemudi mengantuk"),
+            L("Measures from blinks how much of the last minute the eyes were closed.", "Mengukur dari kedipan berapa bagian dari semenit terakhir mata tertutup."),
+            [new NumberParameter("blink", L("Blink length at the end", "Lama kedipan di akhir"), 0.1, 2.5, 0.1, 1, "s"), new NumberParameter("threshold", L("Tired from", "Mengantuk mulai"), 5, 40, 1, 15, "%")], Sync(Attention)),
 
         new("service-workflow", Workspace.Workshop, L("From fault to service report", "Dari gangguan hingga laporan servis"),
             L("Scans the vehicle, opens a work order, reserves parts, completes the repair and writes the report.", "Memindai kendaraan, membuka perintah kerja, memesan suku cadang, menyelesaikan perbaikan, dan menulis laporan."),
@@ -97,6 +104,53 @@ internal static class BusinessSamples
         };
     }
 
+    private static SampleOutput OneWay(SampleInput input)
+    {
+        int stops = input.Integer("stops"); double oneWay = input.Number("oneWay");
+        // <code one-way-streets>
+        // A grid of 9 by 9 junctions, 250 m apart. Inner streets can be one-way; the ring around them is open both ways.
+        const int size = 9; const double blockKm = 0.25;
+        var random = new Random(7);
+        int[] rows = [.. Enumerable.Range(0, size).Select(_ => random.NextDouble() < oneWay / 100 ? random.Next(2) * 2 - 1 : 0)];
+        int[] columns = [.. Enumerable.Range(0, size).Select(_ => random.NextDouble() < oneWay / 100 ? random.Next(2) * 2 - 1 : 0)];
+        rows[0] = rows[^1] = columns[0] = columns[^1] = 0;
+        GeoPoint Junction(int x, int y) => new(-6.2 + y * blockKm / 110.57, 106.8 + x * blockKm / 110.67);
+        var places = Enumerable.Range(0, size * size).ToDictionary(i => Junction(i % size, i / size), i => (X: i % size, Y: i / size));
+
+        double Drive(GeoPoint from, GeoPoint to)
+        {
+            var (start, end) = (places[from], places[to]);
+            var blocks = new Dictionary<(int X, int Y), int> { [start] = 0 };
+            var open = new Queue<(int X, int Y)>([start]);
+            while (open.TryDequeue(out var p) && p != end)
+                foreach (int step in new[] { -1, 1 })
+                {
+                    if (rows[p.Y] != -step && p.X + step is >= 0 and < size && blocks.TryAdd((p.X + step, p.Y), blocks[p] + 1)) open.Enqueue((p.X + step, p.Y));
+                    if (columns[p.X] != -step && p.Y + step is >= 0 and < size && blocks.TryAdd((p.X, p.Y + step), blocks[p] + 1)) open.Enqueue((p.X, p.Y + step));
+                }
+            return blocks[end] * blockKm;
+        }
+
+        GeoPoint depot = Junction(0, 0);
+        Stop[] deliveries = [.. Enumerable.Range(1, size * size - 1).OrderBy(_ => random.Next()).Take(stops).Select((i, n) => new Stop($"S{n + 1}", Junction(i % size, i / size), 100))];
+        RoutePlan plan = RoutePlanner.Plan(depot, deliveries, capacityKg: 2000, Drive);
+        // </code>
+        var route = plan.Routes[0];
+        GeoPoint[] path = [depot, .. route.Stops.Select(s => s.Position), depot];
+        double backwards = path.Zip(path.Skip(1), (a, b) => Drive(b, a)).Sum();
+        int limited = rows.Concat(columns).Count(d => d != 0);
+        string Direction(int d, string plus, string minus) => d == 0 ? input.T("Both ways", "Dua arah") : d > 0 ? plus : minus;
+        return new()
+        {
+            Metrics = [new(input.T("Round trip", "Satu putaran"), plan.TotalKm.F("0.00"), "km"), new(input.T("Same stops, opposite order", "Titik sama, urutan terbalik"), backwards.F("0.00"), "km"), new(input.T("One-way streets", "Jalan satu arah"), $"{limited} / {2 * size}")],
+            Charts = [new(input.T("Order of the stops from the depot at 0, 0", "Urutan titik antar dari depo di 0, 0"), input.T("East (km)", "Timur (km)"), input.T("North (km)", "Utara (km)"),
+                [new(input.T("Route", "Rute"), [.. path.Select(p => places[p].X * blockKm)], [.. path.Select(p => places[p].Y * blockKm)]), new(input.T("Stops", "Titik antar"), [.. route.Stops.Select(s => places[s.Position].X * blockKm)], [.. route.Stops.Select(s => places[s.Position].Y * blockKm)], SeriesKind.Scatter, Slot: 1)]) { EqualScale = true }],
+            Tables = [new(input.T("Streets", "Jalan"), [input.T("Position (km)", "Posisi (km)"), input.T("West to east", "Barat ke timur"), input.T("South to north", "Selatan ke utara")],
+                [.. Enumerable.Range(0, size).Select(i => (IReadOnlyList<string>)[(i * blockKm).F("0.00"), Direction(rows[i], input.T("Eastbound", "Ke timur"), input.T("Westbound", "Ke barat")), Direction(columns[i], input.T("Northbound", "Ke utara"), input.T("Southbound", "Ke selatan"))])])],
+            Note = input.T("Lines join the stops in order; the car itself follows the streets. The GeoPandas adapter reads real streets with their directions.", "Garis menghubungkan titik antar sesuai urutan; mobilnya sendiri mengikuti jalan. Adaptor GeoPandas membaca jalan sungguhan beserta arahnya."),
+        };
+    }
+
     private static SampleOutput Driver(SampleInput input)
     {
         int harsh = input.Integer("harsh"); double limit = input.Number("limit");
@@ -143,8 +197,8 @@ internal static class BusinessSamples
         if (stock > 0) foreach (Part part in catalog.Parts) inventory.Receive(part.PartNumber, "A1", stock);
         var workshop = new WorkshopService(catalog, inventory, new InMemoryRepository<WorkOrder>(), new InMemoryRepository<ServiceRecord>());
         WorkRequest[] work = before.Recommendations.Count > 0
-            ? [.. before.Recommendations.Select(r => new WorkRequest(r.ComponentId, r.Action.En, r.Codes))]
-            : [new WorkRequest("oil-filter", "Regular service", [])];
+            ? [.. before.Recommendations.Select(r => new WorkRequest(r.ComponentId, r.Action.Get(language), r.Codes))]
+            : [new WorkRequest("oil-filter", language == "id" ? "Servis berkala" : "Regular service", [])];
         WorkOrder order = await workshop.OpenAsync(vehicle, definition, "C-1", work, before.Id);
 
         // 3. Repair, clear the codes and scan again
@@ -162,6 +216,36 @@ internal static class BusinessSamples
             Metrics = [new(input.T("Work order", "Perintah kerja"), order.WaitingForParts ? input.T("Waiting for parts", "Menunggu suku cadang") : input.T("Completed", "Selesai")), new(input.T("Total", "Total"), order.Total.Rp()), new(input.T("Health before", "Kesehatan sebelum"), before.HealthScore.F("0"), "/ 100"), new(input.T("Health after", "Kesehatan sesudah"), after.HealthScore.F("0"), "/ 100")],
             Document = report,
             Note = input.T("The virtual vehicle keeps its measured values, so only the trouble codes disappear after the repair.", "Kendaraan virtual mempertahankan nilai ukurnya, sehingga setelah perbaikan hanya kode masalah yang hilang."),
+        };
+    }
+
+    private static SampleOutput Attention(SampleInput input)
+    {
+        double blink = input.Number("blink"), threshold = input.Number("threshold");
+        // <code driver-attention>
+        var monitor = new AttentionMonitor(tiredShare: threshold / 100);
+        var start = new DateTimeOffset(2026, 6, 1, 22, 0, 0, TimeSpan.FromHours(7));
+        var states = new List<(double Minute, AttentionState State)>();
+        double phase = 0;
+        for (int frame = 0; frame < 5 * 60 * 10; frame++)       // five minutes at ten frames per second
+        {
+            double second = frame / 10.0;
+            // Blinks every four seconds; they start short and get longer after the first minute.
+            double length = 0.15 + Math.Max(0, blink - 0.15) * Math.Clamp((second - 60) / 180, 0, 1);
+            phase = (phase + 0.1) % 4;
+            AttentionState state = monitor.Add(new EyeSample(start.AddSeconds(second), Closure: phase < length ? 1 : 0.1));
+            states.Add((second / 60, state));
+        }
+        // </code>
+        var last = states[^1].State;
+        int tired = states.FindIndex(s => s.State.Attention is DriverAttention.Tired or DriverAttention.Microsleep);
+        string Name(DriverAttention a) => a switch { DriverAttention.Alert => input.T("Alert", "Waspada"), DriverAttention.Tired => input.T("Tired", "Mengantuk"), DriverAttention.Microsleep => input.T("Microsleep", "Tertidur sesaat"), _ => input.T("Unknown", "Belum diketahui") };
+        var shown = states.Where((_, i) => i % 10 == 0).ToArray();
+        return new()
+        {
+            Metrics = [new(input.T("At the end", "Di akhir"), Name(last.Attention)), new(input.T("Eyes closed, last minute", "Mata tertutup, semenit terakhir"), (100 * last.ClosedShare).F("0"), "%"), tired < 0 ? new(input.T("First warning", "Peringatan pertama"), input.T("None", "Tidak ada")) : new(input.T("First warning", "Peringatan pertama"), states[tired].Minute.F("0.0"), input.T("min", "menit"))],
+            Charts = [new(input.T("Share of the last minute with closed eyes", "Porsi semenit terakhir dengan mata tertutup"), input.T("Time (min)", "Waktu (menit)"), "%", [new(input.T("Eyes closed", "Mata tertutup"), [.. shown.Select(s => s.Minute)], [.. shown.Select(s => 100 * s.State.ClosedShare)])]) { FromZero = true, References = [new(input.T("Tired", "Mengantuk"), threshold)] }],
+            Note = input.T("The blinks are simulated. The MediaPipe adapter reads eyes from a camera. This is an aid and not a safety system.", "Kedipannya hasil simulasi. Adaptor MediaPipe membaca mata dari kamera. Ini alat bantu, bukan sistem keselamatan."),
         };
     }
 

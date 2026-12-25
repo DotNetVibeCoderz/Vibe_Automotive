@@ -33,7 +33,36 @@ internal static class IntelligenceSamples
         new("diagnostic-assistant", Workspace.Ai, L("Diagnostic assistant", "Asisten diagnostik"),
             L("Ranks likely causes with evidence and checks. Runs offline here; a language model can be plugged in.", "Mengurutkan kemungkinan penyebab beserta bukti dan pemeriksaannya. Di sini berjalan offline; model bahasa dapat dipasang."),
             [OperationsSamples.Fault], Assistant),
+        new("similar-repairs", Workspace.Ai, L("Find similar repairs", "Cari perbaikan serupa"),
+            L("Compares a new complaint with solved cases by spelling, offline.", "Membandingkan keluhan baru dengan kasus yang sudah selesai menurut ejaan, tanpa internet."),
+            [new ChoiceParameter("complaint", L("New complaint", "Keluhan baru"), [("engine", L("The engine is shaking", "Mesinnya bergetar")), ("brakes", L("Squeaking when I brake", "Berdecit waktu mengerem")), ("heat", L("Temperature warning uphill", "Peringatan suhu di tanjakan"))], "engine")], Sync(Similar)),
     ];
+
+    private static SampleOutput Similar(SampleInput input)
+    {
+        string complaint = input["complaint"], language = input.Language;
+        // <code similar-repairs>
+        string text = (complaint, language) switch
+        {
+            ("brakes", "id") => "Berdecit waktu mengerem", ("heat", "id") => "Peringatan suhu di tanjakan", (_, "id") => "Mesinnya bergetar",
+            ("brakes", _) => "Squeaking when I brake", ("heat", _) => "Temperature warning uphill", _ => "The engine is shaking",
+        };
+        RepairCase[] solved = language == "id"
+            ? [new("WO-17", "Mesin bergetar saat langsam", "Ganti koil silinder 1"), new("WO-23", "Rem berdecit saat mengerem pelan", "Ganti kampas rem depan"), new("WO-31", "Suhu mesin naik di tanjakan", "Ganti termostat"), new("WO-42", "Lampu aki menyala", "Ganti alternator"), new("WO-55", "Setir bergetar pada 90 km/jam", "Setel keseimbangan roda")]
+            : [new("WO-17", "Engine shakes at idle", "Replaced ignition coil 1"), new("WO-23", "Brakes squeak when braking slowly", "Replaced front brake pads"), new("WO-31", "Engine temperature rises uphill", "Replaced thermostat"), new("WO-42", "Battery light is on", "Replaced alternator"), new("WO-55", "Steering wheel shakes at 90 km/h", "Balanced the wheels")];
+        var search = new CaseSearch();       // pass a SentenceEmbedder to compare meaning instead of spelling
+        foreach (RepairCase repair in solved) search.Add(repair);
+
+        IReadOnlyList<CaseMatch> matches = search.Find(text, count: 5);
+        // </code>
+        return new()
+        {
+            Metrics = [new(input.T("Best match", "Paling cocok"), matches[0].Case.Id), new(input.T("Similarity", "Kemiripan"), (100 * matches[0].Similarity).F("0"), "%")],
+            Charts = [new(input.T("Similarity to earlier repairs", "Kemiripan dengan perbaikan lama"), "", "%", [new(input.T("Similarity", "Kemiripan"), [.. matches.Select((_, i) => (double)i)], [.. matches.Select(m => 100 * m.Similarity)], SeriesKind.Bar)]) { Categories = [.. matches.Select(m => m.Case.Id)], FromZero = true }],
+            Tables = [new(input.T("Earlier repairs", "Perbaikan lama"), [input.T("Order", "Perintah"), input.T("Complaint", "Keluhan"), input.T("Solution", "Penyelesaian")], [.. matches.Select(m => (IReadOnlyList<string>)[m.Case.Id, m.Case.Complaint, m.Case.Resolution])])],
+            Note = input.T("Spelling does not know synonyms. Show the results as suggestions.", "Ejaan tidak mengenal sinonim. Tampilkan hasilnya sebagai saran."),
+        };
+    }
 
     private static SampleOutput Inspect(SampleInput input)
     {

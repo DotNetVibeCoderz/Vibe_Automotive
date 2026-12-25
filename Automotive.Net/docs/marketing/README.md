@@ -127,7 +127,7 @@ dotnet new install Gravicode.Automotive.Net.Templates
 - That it was proven on real vehicles or robots. No hardware test has been done.
 - That results replace measurements, a crash test or a certified tool.
 - That the attention monitor is a safety system. It was tested with artificial samples and one photo.
-- That the operations application is ready for the internet. It has no sign-in.
+- That the operations application is ready for the internet. Version 0.2.0 has no sign-in; later versions need HTTPS in front of them.
 
 The illustrations were made with GPT Image. The headlines were set afterwards in the project font. Say so where a platform asks for a label on generated images.
 

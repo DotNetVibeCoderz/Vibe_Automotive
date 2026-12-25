@@ -18,7 +18,7 @@ p { margin: 0; } a { color: var(--accent); }
 .bar nav a { padding: .45rem .8rem; color: var(--ink); text-decoration: none; font-weight: 500; border-radius: 4px; }
 .bar nav a:hover { background: var(--page); }
 .bar nav a.active { background: var(--marker); color: #14211f; }
-.person { display: flex; align-items: center; gap: .5rem; color: var(--muted); } .person input { width: 10rem; }
+.person { display: flex; align-items: center; gap: .5rem; color: var(--muted); }
 main { padding: 1.5rem 1.25rem; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
 footer { padding: 1rem 1.25rem 2rem; color: var(--muted); }
 button, input, select { font: 500 1rem/1.2 Barlow, "Segoe UI", sans-serif; color: var(--ink); background: var(--surface); border: 1px solid var(--muted); border-radius: 4px; padding: .5rem .7rem; min-height: 40px; }
@@ -26,6 +26,8 @@ input { font-weight: 400; }
 button { cursor: pointer; } button:hover { border-color: var(--ink); background: var(--page); } button:disabled { opacity: .55; cursor: default; }
 button.main { background: var(--marker); color: #14211f; border-color: #14211f; } button.main:hover { background: #ffcb2e; }
 .entry { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; } .entry label { display: grid; gap: .25rem; } .entry .wide { flex: 1 1 18rem; }
+.account { display: grid; gap: .9rem; max-width: 24rem; } .account label { display: grid; gap: .25rem; }
+.checks { display: flex; flex-wrap: wrap; gap: .25rem 1rem; } .checks label { display: flex; align-items: center; gap: .4rem; } .checks input { min-height: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
 .inline { display: flex; gap: .5rem; align-items: end; } .inline label { display: grid; gap: .2rem; color: var(--muted); font-size: .92rem; } .inline input { width: 9rem; }
 .board, .line { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); align-items: start; }
 .board section, .line section { display: grid; gap: .6rem; }

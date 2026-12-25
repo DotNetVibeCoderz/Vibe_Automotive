@@ -220,13 +220,20 @@ public static class ServiceReport
     {
         string T(string en, string id) => language == "id" ? id : en;
         var b = new StringBuilder();
-        b.Append($"# {T("Service report", "Laporan servis")} {o.Id}\n\n**{definition.DisplayName}** · VIN {vehicle.Vin} · {o.OdometerKm:N0} km · {T("status", "status")}: {o.Status}\n\n");
+        b.Append($"# {T("Service report", "Laporan servis")} {o.Id}\n\n**{definition.DisplayName}** · VIN {vehicle.Vin} · {o.OdometerKm:N0} km · {T("status", "status")}: {Status(o.Status, T)}\n\n");
         b.Append($"## {T("Requests", "Permintaan")}\n\n");
         foreach (var r in o.Requests) b.Append($"- {r.Description}{(r.TroubleCodes.Count > 0 ? $" ({string.Join(", ", r.TroubleCodes)})" : "")}\n");
         b.Append($"\n## {T("Work and parts", "Pekerjaan dan suku cadang")}\n\n| {T("Item", "Item")} | {T("Quantity", "Jumlah")} | Total |\n|---|---:|---:|\n");
-        foreach (var l in o.Labor) b.Append($"| {l.Description} | {l.Hours:0.0} h | {l.Total} |\n");
+        foreach (var l in o.Labor) b.Append($"| {l.Description} | {l.Hours:0.0} {T("h", "jam")} | {l.Total} |\n");
         foreach (var p in o.Parts) b.Append($"| {p.Name} ({p.PartNumber}) | {p.Quantity} | {p.Total} |\n");
         b.Append($"| {T("Tax", "Pajak")} {o.TaxRate:P0} | | {o.Tax} |\n| **Total** | | **{o.Total}** |\n\n_{(language == "id" ? AutomotiveNet.CreditsId : AutomotiveNet.Credits)}_\n");
         return b.ToString();
     }
+
+    private static string Status(WorkOrderStatus status, Func<string, string, string> t) => status switch
+    {
+        WorkOrderStatus.Draft => t("draft", "konsep"), WorkOrderStatus.AwaitingApproval => t("awaiting approval", "menunggu persetujuan"), WorkOrderStatus.Approved => t("approved", "disetujui"),
+        WorkOrderStatus.InProgress => t("in progress", "dikerjakan"), WorkOrderStatus.QualityCheck => t("quality check", "pemeriksaan mutu"), WorkOrderStatus.Completed => t("completed", "selesai"),
+        WorkOrderStatus.Invoiced => t("invoiced", "ditagih"), WorkOrderStatus.Cancelled => t("cancelled", "dibatalkan"), _ => status.ToString(),
+    };
 }

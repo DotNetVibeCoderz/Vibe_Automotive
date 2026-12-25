@@ -1,0 +1,36 @@
+@page "/account"
+@inject People People
+@inject Person Person
+<PageTitle>@W.T("Your account", "Akun Anda")</PageTitle>
+@if (_account is null) { return; }
+<h1>@_account.Name</h1>
+@if (!Areas.Enabled.Any(_account.Can)) { <p>@W.T("You have no area yet. Ask a manager for access.", "Anda belum punya area. Minta akses kepada manajer.")</p> }
+<Messages Problem="@_problem" />
+<form class="account" @onsubmit="Save">
+    <h2>@W.T("Change your password", "Ganti kata sandi")</h2>
+    <label>@W.T("Current password", "Kata sandi saat ini") <input type="password" autocomplete="current-password" @bind="_old" required /></label>
+    <label>@W.T("New password, at least 10 characters", "Kata sandi baru, minimal 10 karakter") <input type="password" autocomplete="new-password" minlength="@People.MinPassword" @bind="_new" required /></label>
+    <button class="main">@W.T("Change password", "Ganti kata sandi")</button>
+    <p class="note">@W.T("You sign in again afterwards, on every device.", "Setelah itu Anda perlu masuk lagi di semua perangkat.")</p>
+</form>
+@code {
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+    [Inject] private Areas Areas { get; set; } = default!;
+    [CascadingParameter] private Words W { get; set; } = default!;
+    private Account? _account;
+    private string _old = "", _new = "";
+    private string? _problem;
+
+    protected override async Task OnInitializedAsync() => _account = await Person.CurrentAsync();
+
+    private async Task Save()
+    {
+        if (await Person.CurrentAsync() is { } account)
+        {
+            if (People.Check(account.Id, _old) is null) { _problem = W.T("The current password is wrong.", "Kata sandi saat ini salah."); return; }
+            try { await People.SetPasswordAsync(account.Id, _new); }
+            catch (ArgumentException e) { _problem = e.Message; return; }
+        }
+        Navigation.NavigateTo("/sign-in", forceLoad: true);
+    }
+}

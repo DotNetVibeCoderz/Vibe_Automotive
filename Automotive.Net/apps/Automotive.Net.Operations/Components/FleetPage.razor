@@ -1,7 +1,8 @@
 @page "/fleet"
 @inherits DeskPage
 <PageTitle>@W.T("Fleet", "Armada")</PageTitle>
-@if (!Available) { <NotFound />; return; }
+@if (!Exists) { <NotFound />; return; }
+@if (!Available) { <NoAccess />; return; }
 <h1>@W.T("Fleet", "Armada")</h1>
 <Messages Problem="@Problem" Done="@Done" />
 <div class="fleet">

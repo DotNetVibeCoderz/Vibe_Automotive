@@ -58,6 +58,7 @@ public sealed class OperationsDesk : IDisposable
     /// <summary>Raised after every change, so that every open page can refresh.</summary>
     public event Action? Changed;
 
+    public People People { get; private set; } = null!;
     public PartsCatalog Catalog { get; } = SamplePartsCatalog.Create();
 
     public static async Task<OperationsDesk> OpenAsync(string database, bool sampleData, TimeProvider? clock = null)
@@ -69,6 +70,8 @@ public sealed class OperationsDesk : IDisposable
 
     private async Task LoadAsync(bool sampleData)
     {
+        var accounts = _store.Repository<Account>();
+        People = new(accounts, await All(accounts), _clock);
         var vehicles = _store.Repository<VehicleInstance>();
         if (sampleData && (await All(vehicles)).Count == 0) await SeedAsync(vehicles);
         foreach (var level in await All(_store.Repository<StockLevel>())) if (level.OnHand > 0) _inventory.Receive(level.Id, "main", level.OnHand);

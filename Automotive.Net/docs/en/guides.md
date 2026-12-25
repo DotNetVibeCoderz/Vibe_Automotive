@@ -125,7 +125,7 @@ var road = ElevationRoad.FromPath("elevation.tif", [depot, stops[0].Position]);
 var run = new SimulationRunner().Run(VehicleScenario.Cruise(VehicleCatalog.Truck, 50) with { Road = road });
 ```
 
-`RoutePlanner` assumes the same distance in both directions, so one-way streets are not considered. Places more than 1 km from a road count as unreachable; change this with `maxSnapKm`.
+`RoutePlanner` asks for the distance of each direction, so one-way streets count. `RoadNetwork` reads them from a column named `oneway`, as in OpenStreetMap; pass `oneWayColumn` for another name. Places more than 1 km from a road count as unreachable; change this with `maxSnapKm`.
 
 ## Watch for a tired driver
 
@@ -176,7 +176,18 @@ A shape only gives length, width and height. Wheelbase, track, ground clearance 
 dotnet run --project apps/Automotive.Net.Operations      # http://localhost:5220
 ```
 
-Settings are in `appsettings.json`: `Areas` selects the applications of this host, for example only `factory`; `Database` sets the file; `SampleData` fills an empty database. **There is no sign-in**, so it listens on localhost only. Add authentication before you open it to a network.
+Settings are in `appsettings.json`: `Areas` selects the applications of this host, for example only `factory`; `Database` sets the file; `SampleData` fills an empty database.
+
+### Accounts
+
+On the first start the console shows a setup code. Open `/setup`, enter the code and create the first account. This account is a manager: it can use every area, and adds other people on the People page.
+
+- Each person gets access to the workshop, the factory, the fleet or all of them. Their name goes into the history of orders and units.
+- Changing a password, removing a person or taking away access also takes effect in pages that are already open.
+- After five wrong passwords an account pauses for five minutes.
+- `SetupCode` sets a fixed setup code for automatic installation.
+
+Passwords are stored as hashes in the same SQLite file. The application listens on localhost over HTTP. Before you open it to a network, put it behind HTTPS, because passwords and sessions would otherwise travel unencrypted.
 
 ## Add samples to the galleries
 
