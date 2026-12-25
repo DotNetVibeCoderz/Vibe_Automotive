@@ -7,6 +7,10 @@ namespace Automotive.Net.Adapters.CAD;
 /// <summary>Exports vehicle geometry to CAD formats. Automotive.Net is Y-up in metres; CAD files are Z-up in millimetres.</summary>
 public static class CadExport
 {
+    // Gravicode.CAD registers its formats on first use, and a second thread can look before that is finished.
+    // A static constructor makes every caller wait.
+    static CadExport() => Gravicode.CAD.IO.CadIO.RegisterAll();
+
     public static CadModel ToCad(VehicleDefinition vehicle)
     {
         var g = VehicleGeometryBuilder.Build(vehicle);
