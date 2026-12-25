@@ -82,16 +82,7 @@ jobs:
       # The 3D test needs a GPU, which hosted runners do not have.
       - run: dotnet test tests/Automotive.Net.Adapters.Tests -c Release --no-build --filter "FullyQualifiedName!~Three_renders"
       - name: Web gallery answers
-        run: |
-          # Static files of packages are only complete in published output.
-          dotnet publish apps/Automotive.Net.Gallery.Web -c Release -o artifacts/web
-          $web = Start-Process dotnet -PassThru -WorkingDirectory artifacts/web -ArgumentList 'Automotive.Net.Gallery.Web.dll --urls http://127.0.0.1:5210'
-          try {
-            foreach ($path in '/', '/sample/lane-change', '/js/viewer.js', '/_framework/blazor.web.js') {
-              $answer = Invoke-WebRequest "http://127.0.0.1:5210$path" -MaximumRetryCount 20 -RetryIntervalSec 2
-              if ($answer.StatusCode -ne 200) { throw "$path returned $($answer.StatusCode)" }
-            }
-          } finally { Stop-Process $web -ErrorAction SilentlyContinue }
+        run: ./tools/check-web.ps1 -Project Automotive.Net.Gallery.Web -Paths '/,/sample/lane-change,/js/viewer.js,/_framework/blazor.web.js'
 
   pack:
     needs: test
