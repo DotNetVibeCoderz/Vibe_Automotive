@@ -2,6 +2,8 @@
 
 # Automotive.Net
 
+[![NuGet](https://img.shields.io/nuget/v/Gravicode.Automotive.Net)](https://www.nuget.org/packages/Gravicode.Automotive.Net)
+
 A modular .NET 10 framework for vehicle engineering, simulation, diagnostics, manufacturing, AI and automotive business. [Bahasa Indonesia](README.id.md)
 
 Design a vehicle, drive it in a simulation, scan its ECU, open a work order and write the service report, all with the same model and without any hardware.
@@ -23,12 +25,23 @@ var run = new SimulationRunner().Run(VehicleScenario.AccelerationAndBraking(car,
 foreach (var m in run.Metrics) Console.WriteLine($"{m.Name}: {m.Value:0.0} {m.Unit}");
 ```
 
+The packages are on [nuget.org](https://www.nuget.org/packages?q=Gravicode.Automotive.Net):
+
+| Package | Use |
+|---|---|
+| [Gravicode.Automotive.Net](https://www.nuget.org/packages/Gravicode.Automotive.Net) | All domain modules |
+| [Gravicode.Automotive.Net.Adapters.*](https://www.nuget.org/packages?q=Gravicode.Automotive.Net.Adapters) | Connections to other libraries, installed one by one |
+| [Gravicode.Automotive.Net.Templates](https://www.nuget.org/packages/Gravicode.Automotive.Net.Templates) | `dotnet new install Gravicode.Automotive.Net.Templates` |
+| [Gravicode.Automotive.Net.Cli](https://www.nuget.org/packages/Gravicode.Automotive.Net.Cli) | `dotnet tool install -g Gravicode.Automotive.Net.Cli` |
+
+The CAN adapter `Gravicode.Automotive.Net.Adapters.IoTCom` is a preview, so add `--prerelease`.
+
 Package names start with `Gravicode.`, namespaces with `Automotive.Net`. [Getting started](docs/en/getting-started.md) shows the project templates.
 
 ## What is in it
 
 - **Domain modules** in 30 packages without third-party dependencies. `Gravicode.Automotive.Net` brings them all.
-- **Adapters** in 16 packages for CAN and UDS, Chrono, CAD, ROS 2, SQLite, 3D, charts, reinforcement learning, numerics and Claude.
+- **Adapters** in 16 packages for CAN and UDS, Chrono, CAD, ROS 2, SQLite, 3D, charts, maps, vision, reinforcement learning, sentence models, numerics and Claude.
 - **Two galleries** with the same 41 working samples: web (Blazor and Three.js) and desktop (Avalonia and ThreeNet). Every sample shows the code that produced its result.
 - **A command line tool**, `automotive`, and four `dotnet new` templates.
 - **An operations application** for workshop, factory and fleet, with data in one SQLite file.
