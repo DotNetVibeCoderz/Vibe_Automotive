@@ -36,9 +36,11 @@ defaults:
     working-directory: Automotive.Net
 
 jobs:
-  native:
+  # Kernels are built and tested in one job, so a busy runner type does not hold up the other systems.
+  test:
     if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'automotive-net-v')
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { name: windows, os: windows-latest, targets: 'win-x64=x86_64-pc-windows-msvc' }
@@ -46,7 +48,7 @@ jobs:
           - { name: linux, os: ubuntu-22.04, targets: 'linux-x64=x86_64-unknown-linux-gnu' }
           - { name: macos, os: macos-latest, targets: 'osx-arm64=aarch64-apple-darwin osx-x64=x86_64-apple-darwin' }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - run: cargo test --release --manifest-path native/automotive-native/Cargo.toml
@@ -64,21 +66,9 @@ jobs:
           name: native-${{ matrix.name }}
           path: Automotive.Net/native-out
           if-no-files-found: error
-
-  test:
-    needs: native
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           global-json-file: Automotive.Net/global.json
-      - uses: ./.github/actions/native-libraries
       - run: dotnet build Automotive.Net.slnx -c Release
       - name: Domain tests with the Rust kernels
         run: dotnet test tests/Automotive.Net.Tests -c Release --no-build
