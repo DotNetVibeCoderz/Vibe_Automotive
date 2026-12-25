@@ -7,7 +7,6 @@
 - `AttentionMonitor` for driver tiredness and `CaseSearch` for similar repairs.
 - `CadExport.FitDefinition` starts a vehicle definition from a CAD shape.
 - `WorkshopService.NextStatuses` lists the allowed moves of a work order.
-- `IoTComDiagnosticLink` has a response timeout setting; the virtual vehicle waits longer on a busy computer.
 - Operations web application for workshop, factory and fleet.
 
 ## 0.1.0 (25 December 2026)
