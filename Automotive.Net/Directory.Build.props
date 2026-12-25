@@ -11,6 +11,8 @@
     <VersionPrefix>0.1.0</VersionPrefix>
     <Authors>Gravicode Studios (Kang Fadhil)</Authors>
     <Company>Gravicode Studios</Company>
+    <!-- The prefix Automotive.* is reserved by somebody else on nuget.org. Assemblies and namespaces keep the short name. -->
+    <PackageId>Gravicode.$(MSBuildProjectName)</PackageId>
     <Product>Automotive.Net</Product>
     <Copyright>Copyright (c) 2026 Gravicode Studios. Created by Gravicode Studios, led by Kang Fadhil.</Copyright>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

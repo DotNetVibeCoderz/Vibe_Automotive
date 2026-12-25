@@ -1,54 +1,56 @@
 # Modules and adapters
 
-`Automotive.Net` references every module in this table. You can also install them one by one.
+Package names start with `Gravicode.`; namespaces and assemblies do not. The package `Gravicode.Automotive.Net.EV` contains the namespace `Automotive.Net.EV`.
+
+`Gravicode.Automotive.Net` references every module in this table. You can also install them one by one.
 
 | Package | Layer | Content |
 |---|---|---|
-| `Automotive.Net.Units` | Foundation | Allocation-free quantities with conversion, parsing and JSON |
-| `Automotive.Net.Abstractions` | Foundation | Events, repositories, operation modes, safety policy, audit trail |
-| `Automotive.Net.Core` | Foundation | VIN, money, event bus, outbox, validation, serialization |
-| `Automotive.Net.Signals` | Foundation | Time series, resampling, statistics, CSV |
-| `Automotive.Net.Vehicles` | Foundation | Vehicle definitions, physical vehicles, reference catalogue |
-| `Automotive.Net.Components` | Foundation | Components, revisions, bills of materials, materials |
-| `Automotive.Net.Native` | Foundation | Rust kernels with managed fallbacks |
-| `Automotive.Net.Design` | Engineering | Parametric geometry, suspension kinematics, packaging |
-| `Automotive.Net.Mechanics` | Engineering | Stress, beams, fatigue, vibration, ride, heat |
-| `Automotive.Net.Engine` | Engineering | Combustion cycles, heat release, performance and fuel maps |
-| `Automotive.Net.Powertrain` | Engineering | Gearing, traction, shifting, hybrid energy management |
-| `Automotive.Net.EV` | Engineering | Battery packs, SOC and SOH, charging, motors, ageing, range |
-| `Automotive.Net.Simulation` | Simulation | Scenarios, drive cycles, runners, metrics, sweeps |
-| `Automotive.Net.Simulation.Replay` | Simulation | Compact run files and replay |
-| `Automotive.Net.Ecu` | Electronics | CAN signals (DBC), codecs, diagnostic contracts, virtual vehicle |
-| `Automotive.Net.Diagnostics` | Electronics | Sessions, trouble code knowledge, health score, reports |
-| `Automotive.Net.Telematics` | Electronics | Trips, geofences, driver behaviour, offline buffer |
-| `Automotive.Net.Manufacturing` | Manufacturing | Orders, OEE, line balancing, scheduling |
-| `Automotive.Net.Manufacturing.MES` | Manufacturing | Shop-floor execution, serial traceability |
-| `Automotive.Net.Manufacturing.Quality` | Manufacturing | Process control, capability, inspections, defects |
-| `Automotive.Net.Manufacturing.Robotics` | Manufacturing | Arm kinematics, trajectories, welding cells |
-| `Automotive.Net.Parts` | Business | Catalogue, supersession, fitment, inventory, procurement |
-| `Automotive.Net.Workshop` | Business | Bookings, work orders, estimates, warranty, service reports |
-| `Automotive.Net.Dealer` | Business | Stock, quotations, finance, trade-in, sales pipeline |
-| `Automotive.Net.Fleet` | Business | Utilisation, maintenance planning, cost, routing |
-| `Automotive.Net.AI` | Intelligence | Diagnostic assistant, model clients, predictive maintenance, anomalies |
-| `Automotive.Net.AI.Forecasting` | Intelligence | Demand forecasting with backtesting |
-| `Automotive.Net.AI.Vision` | Intelligence | Surface inspection pipeline and contracts |
-| `Automotive.Net.AI.RL` | Intelligence | Learning environments and safety supervisor |
-| `Automotive.Net.Visualization` | Visualization | Charts and 3D scenes without a renderer, SVG output |
+| `Gravicode.Automotive.Net.Units` | Foundation | Allocation-free quantities with conversion, parsing and JSON |
+| `Gravicode.Automotive.Net.Abstractions` | Foundation | Events, repositories, operation modes, safety policy, audit trail |
+| `Gravicode.Automotive.Net.Core` | Foundation | VIN, money, event bus, outbox, validation, serialization |
+| `Gravicode.Automotive.Net.Signals` | Foundation | Time series, resampling, statistics, CSV |
+| `Gravicode.Automotive.Net.Vehicles` | Foundation | Vehicle definitions, physical vehicles, reference catalogue |
+| `Gravicode.Automotive.Net.Components` | Foundation | Components, revisions, bills of materials, materials |
+| `Gravicode.Automotive.Net.Native` | Foundation | Rust kernels with managed fallbacks |
+| `Gravicode.Automotive.Net.Design` | Engineering | Parametric geometry, suspension kinematics, packaging |
+| `Gravicode.Automotive.Net.Mechanics` | Engineering | Stress, beams, fatigue, vibration, ride, heat |
+| `Gravicode.Automotive.Net.Engine` | Engineering | Combustion cycles, heat release, performance and fuel maps |
+| `Gravicode.Automotive.Net.Powertrain` | Engineering | Gearing, traction, shifting, hybrid energy management |
+| `Gravicode.Automotive.Net.EV` | Engineering | Battery packs, SOC and SOH, charging, motors, ageing, range |
+| `Gravicode.Automotive.Net.Simulation` | Simulation | Scenarios, drive cycles, runners, metrics, sweeps |
+| `Gravicode.Automotive.Net.Simulation.Replay` | Simulation | Compact run files and replay |
+| `Gravicode.Automotive.Net.Ecu` | Electronics | CAN signals (DBC), codecs, diagnostic contracts, virtual vehicle |
+| `Gravicode.Automotive.Net.Diagnostics` | Electronics | Sessions, trouble code knowledge, health score, reports |
+| `Gravicode.Automotive.Net.Telematics` | Electronics | Trips, geofences, driver behaviour, offline buffer |
+| `Gravicode.Automotive.Net.Manufacturing` | Manufacturing | Orders, OEE, line balancing, scheduling |
+| `Gravicode.Automotive.Net.Manufacturing.MES` | Manufacturing | Shop-floor execution, serial traceability |
+| `Gravicode.Automotive.Net.Manufacturing.Quality` | Manufacturing | Process control, capability, inspections, defects |
+| `Gravicode.Automotive.Net.Manufacturing.Robotics` | Manufacturing | Arm kinematics, trajectories, welding cells |
+| `Gravicode.Automotive.Net.Parts` | Business | Catalogue, supersession, fitment, inventory, procurement |
+| `Gravicode.Automotive.Net.Workshop` | Business | Bookings, work orders, estimates, warranty, service reports |
+| `Gravicode.Automotive.Net.Dealer` | Business | Stock, quotations, finance, trade-in, sales pipeline |
+| `Gravicode.Automotive.Net.Fleet` | Business | Utilisation, maintenance planning, cost, routing |
+| `Gravicode.Automotive.Net.AI` | Intelligence | Diagnostic assistant, model clients, predictive maintenance, anomalies |
+| `Gravicode.Automotive.Net.AI.Forecasting` | Intelligence | Demand forecasting with backtesting |
+| `Gravicode.Automotive.Net.AI.Vision` | Intelligence | Surface inspection pipeline and contracts |
+| `Gravicode.Automotive.Net.AI.RL` | Intelligence | Learning environments and safety supervisor |
+| `Gravicode.Automotive.Net.Visualization` | Visualization | Charts and 3D scenes without a renderer, SVG output |
 
 ## Adapters
 
 | Package | Library | Purpose |
 |---|---|---|
-| `Automotive.Net.Adapters.IoTCom` | IoTCom.Net | OBD-II and UDS over CAN, virtual ECU on a CAN bus |
-| `Automotive.Net.Adapters.Chrono` | Chrono.Net | Multibody vehicle dynamics (Windows x64) |
-| `Automotive.Net.Adapters.GravicodeScience` | Gravicode.Science | Filters, spectra, road-load identification |
-| `Automotive.Net.Adapters.RLNet` | Gravicode.RLNet | Agent training for the RL environments |
-| `Automotive.Net.Adapters.CAD` | Gravicode.CAD | STEP, STL and glTF exchange |
-| `Automotive.Net.Adapters.Three` | ThreeNet | 3D rendering of scenes |
-| `Automotive.Net.Adapters.Charts` | Gravicode.Matplotlib.Net | PNG, SVG and PDF charts |
-| `Automotive.Net.Adapters.ROS2` | ROS2.Net | Robot joint trajectories |
-| `Automotive.Net.Adapters.Sqlite` | Microsoft.Data.Sqlite | Offline repositories and outbox |
-| `Automotive.Net.Adapters.Anthropic` | Anthropic | Claude for the diagnostic assistant |
+| `Gravicode.Automotive.Net.Adapters.IoTCom` | IoTCom.Net | OBD-II and UDS over CAN, virtual ECU on a CAN bus |
+| `Gravicode.Automotive.Net.Adapters.Chrono` | Chrono.Net | Multibody vehicle dynamics (Windows x64) |
+| `Gravicode.Automotive.Net.Adapters.GravicodeScience` | Gravicode.Science | Filters, spectra, road-load identification |
+| `Gravicode.Automotive.Net.Adapters.RLNet` | Gravicode.RLNet | Agent training for the RL environments |
+| `Gravicode.Automotive.Net.Adapters.CAD` | Gravicode.CAD | STEP, STL and glTF exchange |
+| `Gravicode.Automotive.Net.Adapters.Three` | ThreeNet | 3D rendering of scenes |
+| `Gravicode.Automotive.Net.Adapters.Charts` | Gravicode.Matplotlib.Net | PNG, SVG and PDF charts |
+| `Gravicode.Automotive.Net.Adapters.ROS2` | ROS2.Net | Robot joint trajectories |
+| `Gravicode.Automotive.Net.Adapters.Sqlite` | Microsoft.Data.Sqlite | Offline repositories and outbox |
+| `Gravicode.Automotive.Net.Adapters.Anthropic` | Anthropic | Claude for the diagnostic assistant |
 
 `Adapters.IoTCom` is a preview package because IoTCom.Net is one. `Adapters.ROS2` uses the wire format of ROS2.Net 0.1.0; it was tested between two contexts of that library, not with a physical robot.
 

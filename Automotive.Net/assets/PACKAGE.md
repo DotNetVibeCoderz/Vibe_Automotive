@@ -3,7 +3,7 @@
 Modular .NET 10 framework for vehicle engineering, simulation, diagnostics, manufacturing, AI and automotive business.
 
 ```powershell
-dotnet add package Automotive.Net
+dotnet add package Gravicode.Automotive.Net
 ```
 
 ```csharp
@@ -15,9 +15,9 @@ var run = new SimulationRunner().Run(VehicleScenario.AccelerationAndBraking(car,
 foreach (var m in run.Metrics) Console.WriteLine($"{m.Name}: {m.Value:0.0} {m.Unit}");
 ```
 
-`Automotive.Net` contains all domain modules and has no third-party dependencies. Every module is also available as its own package. Packages named `Automotive.Net.Adapters.*` connect other libraries: CAN and UDS, CAD, SQLite, ROS 2, charts, 3D, reinforcement learning and Claude.
+`Gravicode.Automotive.Net` contains all domain modules and has no third-party dependencies. Every module is also available as its own package. Packages named `Gravicode.Automotive.Net.Adapters.*` connect other libraries: CAN and UDS, CAD, SQLite, ROS 2, charts, 3D, reinforcement learning and Claude.
 
-Start a project with `dotnet new install Automotive.Net.Templates`, or try `dotnet tool install -g Automotive.Net.Cli`.
+Start a project with `dotnet new install Gravicode.Automotive.Net.Templates`, or try `dotnet tool install -g Gravicode.Automotive.Net.Cli`.
 
 Results support engineering work. They are not a certification, and AI output is a recommendation.
 
