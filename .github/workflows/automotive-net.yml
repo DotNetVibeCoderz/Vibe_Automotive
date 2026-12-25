@@ -83,6 +83,10 @@ jobs:
       - run: dotnet test tests/Automotive.Net.Adapters.Tests -c Release --no-build --filter "FullyQualifiedName!~Three_renders"
       - name: Web gallery answers
         run: ./tools/check-web.ps1 -Project Automotive.Net.Gallery.Web -Paths '/,/sample/lane-change,/js/viewer.js,/_framework/blazor.web.js'
+      - name: Operations application answers
+        run: ./tools/check-web.ps1 -Project Automotive.Net.Operations -Paths '/workshop,/factory,/fleet'
+        env:
+          Operations__Database: ':memory:'
 
   pack:
     needs: test

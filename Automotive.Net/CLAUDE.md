@@ -19,11 +19,13 @@ Automotive.Net is a modular .NET 10 framework (many NuGet packages, one reposito
 dotnet build Automotive.Net.slnx
 dotnet test tests/Automotive.Net.Tests                       # fast, domain modules
 dotnet test tests/Automotive.Net.Gallery.Tests               # samples and code blocks in the docs
+$env:AUTOMOTIVE_MODEL_TESTS = '1'                             # adapter tests also download and run the face and sentence models
 dotnet test tests/Automotive.Net.Adapters.Tests              # external libraries, about 40 s, needs a GPU
 dotnet test tests/<Project> --filter "FullyQualifiedName~ClassName.MethodName"
 $env:AUTOMOTIVE_NATIVE = '0'                                 # run without the Rust kernels
 dotnet run --project apps/Automotive.Net.Gallery.Web         # http://localhost:5210
 dotnet run --project apps/Automotive.Net.Gallery.Desktop -- --check   # opens every sample; also --sample, --theme, --lang, --screenshot
+dotnet run --project apps/Automotive.Net.Operations          # http://localhost:5220, no sign-in, localhost only
 dotnet run --project tools/Automotive.Net.ApiDocs -- docs/api         # regenerate the API reference
 ./pack.ps1; ./tools/verify-packages.ps1                      # pack to artifacts/packages, then build new projects from it
 ./build-native.ps1                                           # Rust kernels

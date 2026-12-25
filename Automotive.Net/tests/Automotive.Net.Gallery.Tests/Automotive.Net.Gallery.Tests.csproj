@@ -13,6 +13,9 @@
     <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Anthropic\Automotive.Net.Adapters.Anthropic.csproj" />
     <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.CAD\Automotive.Net.Adapters.CAD.csproj" />
     <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Chrono\Automotive.Net.Adapters.Chrono.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.GDAL\Automotive.Net.Adapters.GDAL.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.GeoPandas\Automotive.Net.Adapters.GeoPandas.csproj" />
+    <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.MediaPipe\Automotive.Net.Adapters.MediaPipe.csproj" />
     <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.IoTCom\Automotive.Net.Adapters.IoTCom.csproj" />
     <ProjectReference Include="..\..\src\Adapters\Automotive.Net.Adapters.Sqlite\Automotive.Net.Adapters.Sqlite.csproj" />
   </ItemGroup>

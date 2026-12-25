@@ -24,8 +24,9 @@ The roadmap follows `solution-design.md` section 17. [Progress.md](Progress.md) 
 
 ## Later
 
-- Adapters for HF.Net and MediaPipeNet (learned vision models), GDAL.Net, GeoPandas.Net and Cesium.Net (maps), and Visual.Net (interactive charts). Routing and inspection work without them today.
-- Separate workshop, factory and fleet applications. The desktop gallery covers their views as workspaces.
-- CAD import into parametric vehicle definitions.
+- Sign-in and roles for the operations application, and synchronisation between sites through the outbox.
+- One-way streets in route planning.
+- Learned surface-defect models behind `IDefectDetector`; this needs labelled images.
+- Gallery samples for the 0.2.0 adapters.
 
 Created by Gravicode Studios, led by Kang Fadhil. Dibuat oleh Gravicode Studios dipimpin oleh Kang Fadhil.

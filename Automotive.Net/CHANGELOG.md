@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 (not published yet)
+
+- Adapters for Plotly.Net, GeoPandas.Net, GDAL.Net, Cesium.Net, MediaPipe.NET and HF.Net.
+- `RoutePlanner.Plan` accepts any distance function.
+- `AttentionMonitor` for driver tiredness and `CaseSearch` for similar repairs.
+- `CadExport.FitDefinition` starts a vehicle definition from a CAD shape.
+- `WorkshopService.NextStatuses` lists the allowed moves of a work order.
+- Operations web application for workshop, factory and fleet.
+
 ## 0.1.0 (not published yet)
 
 - 30 domain packages, the `Automotive.Net` meta package and 10 adapters.

@@ -31,12 +31,14 @@ Paket belum tersedia di nuget.org. Sementara itu, bangun dari repositori ini sep
 - **Adaptor** dalam 10 paket untuk CAN dan UDS, Chrono, CAD, ROS 2, SQLite, 3D, grafik, reinforcement learning, numerik, dan Claude.
 - **Dua galeri** dengan 41 contoh yang sama: web (Blazor dan Three.js) dan desktop (Avalonia dan ThreeNet). Setiap contoh menampilkan kode yang menghasilkan hasilnya.
 - **Alat baris perintah** `automotive` dan empat template `dotnet new`.
+- **Aplikasi operasional** untuk bengkel, pabrik, dan armada, dengan data dalam satu berkas SQLite.
 - **Simulator untuk semua perangkat keras**: kendaraan virtual, bus CAN virtual, dan tautan robot simulasi.
 
 | Web | Desktop |
 |---|---|
 | ![Pindah lajur di galeri web](docs/images/web-lane-change.png) | ![Sel las titik di galeri desktop](docs/images/desktop-weld-cell.png) |
 | ![Pengisian cepat di galeri web](docs/images/web-charging.png) | ![Model kendaraan di galeri desktop](docs/images/desktop-vehicle.png) |
+| ![Papan bengkel di aplikasi operasional](docs/images/operations-workshop.png) | ![Halaman armada di aplikasi operasional](docs/images/operations-fleet.png) |
 
 ## Menjalankan dari kode sumber
 
@@ -47,6 +49,7 @@ dotnet build Automotive.Net.slnx
 dotnet test Automotive.Net.slnx
 dotnet run --project apps/Automotive.Net.Gallery.Web        # http://localhost:5210
 dotnet run --project apps/Automotive.Net.Gallery.Desktop
+dotnet run --project apps/Automotive.Net.Operations         # http://localhost:5220
 ```
 
 ## Dokumentasi

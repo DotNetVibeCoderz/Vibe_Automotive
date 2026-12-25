@@ -13,3 +13,4 @@ Exports vehicle geometry to CAD formats. Automotive.Net is Y-up in metres; CAD f
 | `CadModel ToCad(VehicleDefinition vehicle)` |  |
 | `Mesh ToMesh(MeshData mesh)` |  |
 | `MeshData Import(string path)` | Reads any format Gravicode.CAD supports back into scene coordinates. |
+| `VehicleDefinition FitDefinition(MeshData mesh, VehicleDefinition template, string id)` | Makes a vehicle definition with the outer size of an imported shape. |

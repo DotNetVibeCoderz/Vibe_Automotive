@@ -2,6 +2,34 @@
 
 [All packages](README.md)
 
+## AttentionMonitor
+
+`class` in `Automotive.Net.Telematics`
+
+Estimates tiredness from eye closure over a sliding window. It assists a driver and is not a safety system.
+
+| Member | Description |
+|---|---|
+| `new AttentionMonitor(TimeSpan? window = default, double tiredShare = 0.15, TimeSpan? microsleep = default)` | Estimates tiredness from eye closure over a sliding window. It assists a driver and is not a safety system. |
+| `AttentionState Add(EyeSample sample)` |  |
+
+## AttentionState
+
+`record` in `Automotive.Net.Telematics`
+
+| Member | Description |
+|---|---|
+| `new AttentionState(DriverAttention Attention, double ClosedShare, TimeSpan ClosedFor)` |  |
+| `DriverAttention Attention` |  |
+| `double ClosedShare` | Share of the visible time with eyes at least 80% closed (PERCLOS). |
+| `TimeSpan ClosedFor` |  |
+
+## DriverAttention
+
+`enum` in `Automotive.Net.Telematics`
+
+Values: `Unknown`, `Alert`, `Tired`, `Microsleep`
+
 ## DriverBehavior
 
 `record` in `Automotive.Net.Telematics`
@@ -18,6 +46,19 @@ Driving events per 100 km and a 0–100 score.
 | `double IdleMinutes` |  |
 | `double DistanceKm` |  |
 | `double Score` |  |
+
+## EyeSample
+
+`struct` in `Automotive.Net.Telematics`
+
+Eye state at one moment.
+
+| Member | Description |
+|---|---|
+| `new EyeSample(DateTimeOffset Time, double Closure, bool FaceVisible = true)` | Eye state at one moment. |
+| `DateTimeOffset Time` |  |
+| `double Closure` | 0 for open eyes, 1 for closed eyes. Ignored when no face is visible. |
+| `bool FaceVisible` |  |
 
 ## GeoFence
 
@@ -46,6 +87,16 @@ WGS84 position in degrees.
 | `double Latitude` |  |
 | `double Longitude` |  |
 | `double DistanceKm(GeoPoint other)` | Great-circle distance in kilometres. |
+
+## IEyeTracker
+
+`interface` in `Automotive.Net.Telematics`
+
+Reads eye samples from camera frames.
+
+| Member | Description |
+|---|---|
+| `EyeSample Read(ReadOnlySpan<byte> rgb, int width, int height, DateTimeOffset time)` |  |
 
 ## TelemetryBuffer
 

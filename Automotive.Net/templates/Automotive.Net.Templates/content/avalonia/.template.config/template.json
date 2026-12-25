@@ -10,5 +10,5 @@
   "preferNameDirectory": true,
   "defaultName": "VehicleDesk",
   "tags": { "language": "C#", "type": "project" },
-  "symbols": { "AutomotiveVersion": { "type": "parameter", "datatype": "string", "defaultValue": "0.1.0", "replaces": "AUTOMOTIVE_VERSION", "description": "Version of the Automotive.Net packages" } }
+  "symbols": { "AutomotiveVersion": { "type": "parameter", "datatype": "string", "defaultValue": "0.2.0", "replaces": "AUTOMOTIVE_VERSION", "description": "Version of the Automotive.Net packages" } }
 }

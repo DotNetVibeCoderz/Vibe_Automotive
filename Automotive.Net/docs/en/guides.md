@@ -103,6 +103,81 @@ Set `ANTHROPIC_WORKSPACE_ID` as well when the key is not tied to a workspace. `C
 
 `OpenAiCompatibleModel` connects Azure OpenAI, DeepSeek and local servers such as Ollama.
 
+## Use real roads
+
+```csharp
+using Automotive.Net.Adapters.GDAL;
+using Automotive.Net.Adapters.GeoPandas;
+using Automotive.Net.Fleet;
+using Automotive.Net.Simulation;
+using Automotive.Net.Telematics;
+using Automotive.Net.Vehicles;
+
+GeoPoint depot = new(-6.200, 106.800);
+Stop[] stops = [new("S-1", new(-6.210, 106.820), 300), new("S-2", new(-6.190, 106.830), 450)];
+
+// Road lines from GeoJSON, Shapefile or GeoPackage give real distances.
+var roads = RoadNetwork.Load("roads.geojson");
+RoutePlan plan = RoutePlanner.Plan(depot, stops, capacityKg: 1000, roads.DistanceKm);
+
+// An elevation map gives the gradients along a path.
+var road = ElevationRoad.FromPath("elevation.tif", [depot, stops[0].Position]);
+var run = new SimulationRunner().Run(VehicleScenario.Cruise(VehicleCatalog.Truck, 50) with { Road = road });
+```
+
+`RoutePlanner` assumes the same distance in both directions, so one-way streets are not considered. Places more than 1 km from a road count as unreachable; change this with `maxSnapKm`.
+
+## Watch for a tired driver
+
+```csharp
+using Automotive.Net.Adapters.MediaPipe;
+using Automotive.Net.Telematics;
+
+using var tracker = new FaceEyeTracker();
+var monitor = new AttentionMonitor();
+
+byte[] frame = new byte[640 * 480 * 3]; // RGB pixels from your camera
+AttentionState state = monitor.Add(tracker.Read(frame, 640, 480, DateTimeOffset.UtcNow));
+if (state.Attention is DriverAttention.Tired or DriverAttention.Microsleep) Console.WriteLine("Take a break.");
+```
+
+The monitor measures how much of the last minute the eyes were closed. It needs ten seconds of video before it gives an answer. The first use downloads the face model; after that, frames are processed on the device and are not stored. This is an aid and not a safety system: it was tested with artificial samples and one photo, not with drivers.
+
+## Find similar repairs
+
+```csharp
+using Automotive.Net.AI;
+
+var search = new CaseSearch();
+search.Add(new("WO-17", "Engine shakes at idle", "Replaced ignition coil 1"));
+foreach (CaseMatch match in search.Find("the engine is shaking")) Console.WriteLine($"{match.Case.Resolution} ({match.Similarity:P0})");
+```
+
+The default search compares spelling and works offline. For meaning across languages, pass `SentenceEmbedder.Load()` from `Automotive.Net.Adapters.HFNet`. It downloads a model of about 470 MB once. Short phrases can still match the wrong case, so show the results as suggestions.
+
+## Start a definition from CAD
+
+```csharp
+using Automotive.Net.Adapters.CAD;
+using Automotive.Net.Vehicles;
+
+VehicleDefinition fitted = CadExport.FitDefinition(CadExport.Import("body.step"), VehicleCatalog.Sedan, "my-car");
+```
+
+A shape only gives length, width and height. Wheelbase, track, ground clearance and frontal area are scaled from the template, and mass and drivetrain are copied from it. Check them before engineering use.
+
+## Run the operations application
+
+`apps/Automotive.Net.Operations` is a web application for a workshop, a battery pack line and a fleet. A service booked for a vehicle becomes a work order, and completing it restarts the service interval. Data is kept in one SQLite file.
+
+![Workshop board](../images/operations-workshop.png)
+
+```powershell
+dotnet run --project apps/Automotive.Net.Operations      # http://localhost:5220
+```
+
+Settings are in `appsettings.json`: `Areas` selects the applications of this host, for example only `factory`; `Database` sets the file; `SampleData` fills an empty database. **There is no sign-in**, so it listens on localhost only. Add authentication before you open it to a network.
+
 ## Add samples to the galleries
 
 Reference `Automotive.Net.Gallery.Core`, implement `IGalleryPlugin` and put the DLL in the `plugins` folder beside the gallery. Plugins run with full trust, so install only those you trust.
