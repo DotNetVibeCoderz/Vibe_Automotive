@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (not published yet)
+## 0.2.0 (25 December 2026)
 
 - Adapters for Plotly.Net, GeoPandas.Net, GDAL.Net, Cesium.Net, MediaPipe.NET and HF.Net.
 - `RoutePlanner.Plan` accepts any distance function.

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Version 0.1.0 is on nuget.org. Package IDs are `Gravicode.<project name>`, because the prefix `Automotive.*` is reserved by another owner; namespaces and assemblies stay `Automotive.Net.*`. `Progress.md` lists what was verified and how, and `PLAN.md` what comes next.
+Version 0.2.0 is on nuget.org. Package IDs are `Gravicode.<project name>`, because the prefix `Automotive.*` is reserved by another owner; namespaces and assemblies stay `Automotive.Net.*`. `Progress.md` lists what was verified and how, and `PLAN.md` what comes next.
 
 - `Automotive.Net.txt`: the product brief (Indonesian).
 - `solution-design.md`: the original design (Indonesian). Its ~100 packages were combined into about 40; `docs/en/migration.md` maps the names. Where they differ, the code is right.

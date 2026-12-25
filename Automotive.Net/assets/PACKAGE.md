@@ -15,7 +15,7 @@ var run = new SimulationRunner().Run(VehicleScenario.AccelerationAndBraking(car,
 foreach (var m in run.Metrics) Console.WriteLine($"{m.Name}: {m.Value:0.0} {m.Unit}");
 ```
 
-`Gravicode.Automotive.Net` contains all domain modules and has no third-party dependencies. Every module is also available as its own package. Packages named `Gravicode.Automotive.Net.Adapters.*` connect other libraries: CAN and UDS, CAD, SQLite, ROS 2, charts, 3D, reinforcement learning and Claude.
+`Gravicode.Automotive.Net` contains all domain modules and has no third-party dependencies. Every module is also available as its own package. Packages named `Gravicode.Automotive.Net.Adapters.*` connect other libraries: CAN and UDS, CAD, SQLite, ROS 2, charts, 3D, maps, vision, reinforcement learning, sentence models and Claude.
 
 Start a project with `dotnet new install Gravicode.Automotive.Net.Templates`, or try `dotnet tool install -g Gravicode.Automotive.Net.Cli`.
 
