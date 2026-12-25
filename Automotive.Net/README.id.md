@@ -23,12 +23,12 @@ var run = new SimulationRunner().Run(VehicleScenario.AccelerationAndBraking(car,
 foreach (var m in run.Metrics) Console.WriteLine($"{m.Name}: {m.Value:0.0} {m.Unit}");
 ```
 
-Nama paket diawali `Gravicode.`, namespace diawali `Gravicode.Automotive.Net`. Templat proyek dijelaskan di [Memulai](docs/id/getting-started.md).
+Nama paket diawali `Gravicode.`, namespace diawali `Automotive.Net`. Templat proyek dijelaskan di [Memulai](docs/id/getting-started.md).
 
 ## Isi
 
 - **Modul domain** dalam 30 paket tanpa dependensi pihak ketiga. `Gravicode.Automotive.Net` memuat semuanya.
-- **Adaptor** dalam 10 paket untuk CAN dan UDS, Chrono, CAD, ROS 2, SQLite, 3D, grafik, reinforcement learning, numerik, dan Claude.
+- **Adaptor** dalam 16 paket untuk CAN dan UDS, Chrono, CAD, ROS 2, SQLite, 3D, grafik, reinforcement learning, numerik, dan Claude.
 - **Dua galeri** dengan 41 contoh yang sama: web (Blazor dan Three.js) dan desktop (Avalonia dan ThreeNet). Setiap contoh menampilkan kode yang menghasilkan hasilnya.
 - **Alat baris perintah** `automotive` dan empat template `dotnet new`.
 - **Aplikasi operasional** untuk bengkel, pabrik, dan armada, dengan data dalam satu berkas SQLite.

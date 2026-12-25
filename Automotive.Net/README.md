@@ -23,12 +23,12 @@ var run = new SimulationRunner().Run(VehicleScenario.AccelerationAndBraking(car,
 foreach (var m in run.Metrics) Console.WriteLine($"{m.Name}: {m.Value:0.0} {m.Unit}");
 ```
 
-Package names start with `Gravicode.`, namespaces with `Gravicode.Automotive.Net`. [Getting started](docs/en/getting-started.md) shows the project templates.
+Package names start with `Gravicode.`, namespaces with `Automotive.Net`. [Getting started](docs/en/getting-started.md) shows the project templates.
 
 ## What is in it
 
 - **Domain modules** in 30 packages without third-party dependencies. `Gravicode.Automotive.Net` brings them all.
-- **Adapters** in 10 packages for CAN and UDS, Chrono, CAD, ROS 2, SQLite, 3D, charts, reinforcement learning, numerics and Claude.
+- **Adapters** in 16 packages for CAN and UDS, Chrono, CAD, ROS 2, SQLite, 3D, charts, reinforcement learning, numerics and Claude.
 - **Two galleries** with the same 41 working samples: web (Blazor and Three.js) and desktop (Avalonia and ThreeNet). Every sample shows the code that produced its result.
 - **A command line tool**, `automotive`, and four `dotnet new` templates.
 - **An operations application** for workshop, factory and fleet, with data in one SQLite file.
